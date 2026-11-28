@@ -5,10 +5,10 @@
 // the files so the layout never shifts.
 const sizes = {
   calendar: { file: 'calendar.webp', width: 2400, height: 1350 },
-  weekRow: { file: 'crop-week-row.webp', width: 1400, height: 772 },
-  weekPlanner: { file: 'crop-load-forecast.webp', width: 820, height: 937 },
-  planWithCoach: { file: 'crop-plan-with-coach.webp', width: 1600, height: 1289 },
-  sessionAlternatives: { file: 'crop-session-alternatives.webp', width: 1277, height: 1376 },
+  weekRow: { file: 'crop-week-row.webp', width: 1400, height: 753 },
+  weekPlanner: { file: 'crop-load-forecast.webp', width: 835, height: 830 },
+  planWithCoach: { file: 'crop-plan-with-coach.webp', width: 1600, height: 1264 },
+  sessionAlternatives: { file: 'crop-session-alternatives.webp', width: 1276, height: 545 },
 } as const;
 
 export type WebAppImageKey = keyof typeof sizes;

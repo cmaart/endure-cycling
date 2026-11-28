@@ -175,7 +175,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     'training-planning': {
       beta: true,
       datePublished: '2026-10-28',
-      dateModified: '2026-10-29',
+      dateModified: '2026-11-21',
       seoTitle: 'Training Planning with an AI Cycling Coach | ENDURE',
       seoDescription:
         'The ENDURE AI coach plans your coming weeks in a calendar, aimed at your goal event: planned vs. done, a load forecast per week, a coach verdict, lighter and harder options. You apply every draft.',
@@ -186,8 +186,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       directAnswerLabel: 'SHORT ANSWER',
       directAnswer:
         'ENDURE’s AI coach plans your coming weeks of training in your calendar when you tap Plan with coach. It builds the weeks from your recent rides, your training load and your free days, and aims them at your goal event if you have set one. You see the draft first, change it in a chat with the coach and then apply it. Each week shows planned against done, a load forecast rated on track, borderline, too little or too much, and a short verdict from the coach. Every planned ride comes with a lighter and a harder alternative. Training planning works in the ENDURE apps for iOS, Android and Windows and in the web app.',
-      heroImageAlt: 'ENDURE web app calendar with two completed weeks, a coach draft for the coming weeks and the Week planner with Apply and Discard',
-      heroCaption: 'The calendar in the ENDURE web app: completed weeks with the coach verdict, and the coach’s draft for the coming weeks next to the Week planner.',
+      heroImageAlt: 'ENDURE web app calendar with a completed week, the current week, a coach draft for the coming week and the draft panel with Apply and Discard',
+      heroCaption: 'The calendar in the ENDURE web app: completed and planned weeks, and the coach’s draft for the coming week with its summary.',
       stepsTitle: 'How it works',
       steps: [
         { title: 'Set your days', body: 'Mark the days you can train and how long. A goal event with its date is optional; with one, the plan aims at it.' },
@@ -204,7 +204,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
             '<strong>Weekly verdict</strong> from the coach in one or two sentences.'
           ],
           image: 'weekRow',
-          imageAlt: 'Two weeks in the ENDURE calendar with planned and completed time, training load, the rating On track or Too little and the coach verdict'
+          imageAlt: 'Two weeks in the ENDURE calendar: a completed week and the current Step-up week with planned and completed time, training load, the rating On track and the Plan with coach button'
         },
         {
           title: 'Week planner: set each week, then check it',
@@ -215,7 +215,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
             '<strong>With reasons:</strong> the sessions that tip a week over are marked in the calendar.'
           ],
           image: 'weekPlanner',
-          imageAlt: 'The ENDURE Week planner with the week type Maintain, a target of 330 TSS and the rating On track'
+          imageAlt: 'The ENDURE Week planner with the week type Step up, a target of 394 TSS and the rating On track'
         },
         {
           title: 'Plan with coach',
@@ -226,7 +226,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
             '<strong>Change it in chat</strong> until the week fits.'
           ],
           image: 'planWithCoach',
-          imageAlt: 'A coach draft for two weeks in the ENDURE calendar, with the session list, the coach’s summary and the Apply and Discard buttons'
+          imageAlt: 'A coach draft for the coming week in the ENDURE calendar, with the session list, the coach’s summary and the Apply and Discard buttons'
         },
         {
           title: 'A lighter and a harder option for every ride',
@@ -714,7 +714,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     'training-planning': {
       beta: true,
       datePublished: '2026-10-28',
-      dateModified: '2026-10-29',
+      dateModified: '2026-11-21',
       seoTitle: 'Trainingsplanung mit KI-Coach fürs Radtraining | ENDURE',
       seoDescription:
         'Der KI-Coach von ENDURE plant deine kommenden Wochen im Kalender, ausgerichtet auf dein Zielevent: Geplant vs. absolviert, Belastungsprognose pro Woche, Fazit des Coaches, leichtere und härtere Optionen. Jeden Entwurf übernimmst du selbst.',
@@ -725,8 +725,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       directAnswerLabel: 'KURZ GESAGT',
       directAnswer:
         'Der KI-Coach von ENDURE plant deine kommenden Trainingswochen in deinem Kalender, wenn du auf „Mit Coach planen“ tippst. Er baut die Wochen aus deinen letzten Fahrten, deiner Trainingsbelastung und deinen freien Tagen und richtet sie auf dein Zielevent aus, wenn du eines eingetragen hast. Du siehst zuerst den Entwurf, änderst ihn im Chat mit dem Coach und übernimmst ihn dann. Jede Woche zeigt Geplant neben Absolviert, eine Belastungsprognose mit der Bewertung Im Rahmen, Grenzwertig, Zu wenig oder Zu viel und ein kurzes Fazit des Coaches. Zu jeder geplanten Fahrt gibt es eine leichtere und eine härtere Alternative. Die Trainingsplanung läuft in den ENDURE-Apps für iOS, Android und Windows und in der Web-App.',
-      heroImageAlt: 'Kalender der ENDURE-Web-App mit zwei absolvierten Wochen, einem Entwurf des Coaches für die kommenden Wochen und dem Wochenplaner mit Übernehmen und Verwerfen',
-      heroCaption: 'Der Kalender in der ENDURE-Web-App: absolvierte Wochen mit dem Fazit des Coaches und sein Entwurf für die kommenden Wochen neben dem Wochenplaner.',
+      heroImageAlt: 'Kalender der ENDURE-Web-App mit einer absolvierten Woche, der laufenden Woche, einem Entwurf des Coaches für die kommende Woche und dem Entwurfs-Panel mit Übernehmen und Verwerfen',
+      heroCaption: 'Der Kalender in der ENDURE-Web-App: absolvierte und geplante Wochen und der Entwurf des Coaches für die kommende Woche mit seiner Zusammenfassung.',
       stepsTitle: 'So funktioniert es',
       steps: [
         { title: 'Tage festlegen', body: 'Markier die Tage, an denen du trainieren kannst, und wie lange. Ein Zielevent mit Datum ist optional; mit einem richtet sich der Plan danach.' },
@@ -743,7 +743,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
             '<strong>Wochenfazit</strong> des Coaches in ein, zwei Sätzen.'
           ],
           image: 'weekRow',
-          imageAlt: 'Zwei Wochen im ENDURE-Kalender mit geplanter und absolvierter Zeit, Trainingsbelastung, der Bewertung Im Rahmen oder Zu wenig und dem Fazit des Coaches'
+          imageAlt: 'Zwei Wochen im ENDURE-Kalender: eine absolvierte Woche und die laufende Steigern-Woche mit geplanter und absolvierter Zeit, Trainingsbelastung, der Bewertung Im Rahmen und dem Button Mit Coach planen'
         },
         {
           title: 'Wochenplaner: jede Woche festlegen und prüfen',
@@ -754,7 +754,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
             '<strong>Mit Begründung:</strong> Die Einheiten, die eine Woche kippen lassen, sind im Kalender markiert.'
           ],
           image: 'weekPlanner',
-          imageAlt: 'Der ENDURE-Wochenplaner mit dem Wochentyp Erhalt, einem Ziel von 330 TSS und der Bewertung Passend'
+          imageAlt: 'Der ENDURE-Wochenplaner mit dem Wochentyp Steigern, einem Ziel von 394 TSS und der Bewertung Passend'
         },
         {
           title: 'Mit Coach planen',
@@ -765,7 +765,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
             '<strong>Im Chat anpassen,</strong> bis die Woche passt.'
           ],
           image: 'planWithCoach',
-          imageAlt: 'Ein Entwurf des Coaches für zwei Wochen im ENDURE-Kalender, mit Liste der Einheiten, Zusammenfassung des Coaches und den Buttons Übernehmen und Verwerfen'
+          imageAlt: 'Ein Entwurf des Coaches für die kommende Woche im ENDURE-Kalender, mit Liste der Einheiten, Zusammenfassung des Coaches und den Buttons Übernehmen und Verwerfen'
         },
         {
           title: 'Eine leichtere und eine härtere Option für jede Fahrt',

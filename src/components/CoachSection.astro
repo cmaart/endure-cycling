@@ -21,12 +21,12 @@ const dir = `/assets/coach/${lang}`;
 
 // Per step: the phone screenshot, its pixel size and the card beside it.
 const shots = [
-  { phone: 'week-planner.webp', h: 1600, card: { img: 'card-week.webp', w: 800, h: lang === 'de' ? 494 : 496 }, beta: true },
-  { phone: 'plan-change.webp', h: 1600, card: { img: 'card-change.webp', w: 800, h: 917, narrow: true }, beta: true },
+  { phone: 'week-planner.webp', h: 1600, card: { img: 'card-week.webp', w: 800, h: 465 }, beta: true },
+  { phone: 'plan-change.webp', h: 1600, card: { img: 'card-change.webp', w: 800, h: lang === 'de' ? 756 : 803, narrow: true }, beta: true },
   { phone: 'today.webp', h: 1600, quote: 'today' as const },
-  { phone: 'ride.webp', h: 1575 },
-  { phone: 'activity_detail.webp', h: 2364, app: true, quote: 'review' as const },
-  { phone: 'vo2max_detail.webp', h: 2364, app: true, progress: true },
+  { phone: 'ride.webp', h: 1600 },
+  { phone: 'review.webp', h: 1600, quote: 'review' as const },
+  { phone: 'vo2max_detail.webp', h: 2400, app: true, progress: true },
 ];
 const steps = t.steps.map((step, i) => ({ ...step, ...shots[i] }));
 ---

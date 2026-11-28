@@ -53,19 +53,19 @@ export const translations = {
         caption: "VO2max estimated from your rides without a lab test, with age-group benchmark"
       },
       zones: {
-        label: "Time in zones",
-        alt: "ENDURE weekly training time split into ride and run, with the overall zone distribution",
-        caption: "Time in Zones: where your training time actually goes, week by week"
+        label: "Where your time goes",
+        alt: "ENDURE weekly training time split into ride and run, day by day",
+        caption: "Where your training time goes, week by week"
       },
       coaching: {
-        label: "Coach session",
-        alt: "ENDURE session detail of a threshold workout the coach built, with its intervals and a lighter and a harder alternative",
-        caption: "A session the coach built, with a lighter and a harder alternative"
+        label: "Today",
+        alt: "ENDURE today screen with recovery, load balance and week goal, the morning check-in, the coach’s note and today’s confirmed session with its workout profile",
+        caption: "Today’s planned session, with the coach’s note on why it fits"
       },
       activity: {
         label: "Activity detail",
-        alt: "ENDURE activity detail with route map, weather along the route and the power and heart rate chart",
-        caption: "Every ride in detail: NP, IF, TSS, Pw:Hr and efficiency factor"
+        alt: "ENDURE activity detail of an indoor tempo ride with average power, intensity, TSS, distance and all ride stats",
+        caption: "Every ride in detail: NP, IF, TSS, VI and efficiency factor"
       },
       today: {
         label: "Today view",
@@ -73,7 +73,7 @@ export const translations = {
       },
       kpis: {
         label: "KPI dashboard",
-        alt: "ENDURE KPI dashboard with form, fitness, weekly TSS, eFTP, VO2max and lactate threshold"
+        alt: "ENDURE KPI dashboard with form, weekly TSS, VO2max, FTP, Z2 share, fitness, 20-minute power and week streak"
       },
       library: {
         label: "Workout library",
@@ -211,17 +211,17 @@ export const translations = {
         {
           title: "Week planner",
           body: "Set the type and the TSS target of each coming week. The load forecast rates every week before you ride it: On track, Borderline, Too little or Too much.",
-          imageAlt: "The ENDURE calendar for November 2026: a planned week of 6:20 h and 357 TSS rated On track, the coach’s summary of the week, the Plan with coach button and the sessions per day"
+          imageAlt: "The ENDURE calendar for November 2026: a logged swim, today’s VO2max session rated Push, an easy run and an easy ride for the weekend and the load check for the next week"
         },
         {
           title: "Plan with coach",
           body: "Tap Plan with coach and the coach drafts the coming weeks against your targets, aimed at your goal event if you have one. Change it in the chat: can’t ride tomorrow, and the coach moves the session. Nothing lands in your calendar until you accept.",
-          imageAlt: "A chat with the ENDURE coach: the rider can’t train tomorrow, the coach moves the 30/30 session to Thursday and shows the calendar change with Accept and Keep plan"
+          imageAlt: "A chat with the ENDURE coach: the rider can’t train tomorrow, the coach moves the 30/30 session to Monday and shows the calendar change with Accept and Keep plan"
         },
         {
           title: "Every session explained",
           body: "Every morning the coach reads your check-in and your recent rides, picks today’s session and tells you why. Two alternatives are one tap away: a lighter one if your legs feel heavy, a harder one if you feel fresh.",
-          imageAlt: "The ENDURE today screen: the morning check-in, the coach’s reason for today’s 30/30 micro-intervals, the confirmed session with its workout profile and the Start button"
+          imageAlt: "The ENDURE today screen: recovery, load balance and week goal, the morning check-in, the coach’s note on today’s plan and the confirmed VO2max session with its workout profile and the Start button"
         },
         {
           title: "Ride it in the app",
@@ -231,7 +231,7 @@ export const translations = {
         {
           title: "Review your ride",
           body: "See your route, weather along the way and your ride data together. The AI coach reviews your pacing and execution and explains what the session trained.",
-          imageAlt: "Ride details with route map, weather along the route and power and heart-rate chart"
+          imageAlt: "The coach’s review of a VO2max interval ride: tags for workout type, execution and pacing, a summary of the efforts, the key strength and the area for improvement"
         },
         {
           title: "See your training pay off",
@@ -241,8 +241,8 @@ export const translations = {
       ],
       // Cards that pop out of the phone in steps 3 and 4, quoting the app.
       cards: {
-        today: { label: "COACH · PLAN FROM 08:17", text: "The 30/30 fits: your legs are fresh and your last VO2max work was over three weeks ago. Skip the run today: yesterday was already 115 TSS.", tag: "Hard" },
-        review: { label: "AI COACHING INSIGHTS", text: "You held the hard 30-second efforts at 120 to 133% of FTP, with no average power drop within the reps.", tags: ["Anaerobic", "Execution 8/10", "Strong pacing"] }
+        today: { label: "COACH · PLAN FROM 6:17 PM", text: "You landed fresh today. Keep the planned hard ride, then leave the weekend easy.", tag: "Hard" },
+        review: { label: "AI COACHING INSIGHTS", text: "You held the 30-second hard efforts at roughly 333 to 370 W, with no average power drop within reps.", tags: ["VO2max Intervals", "Execution 8/10", "Strong pacing"] }
       },
       // Accessible name of the phone screenshots, which open full size; {name} is the step title.
       enlarge: "Enlarge the {name} screenshot",
@@ -653,19 +653,19 @@ export const translations = {
         caption: "VO2max aus deinen Rides geschätzt, ohne Labortest und mit Altersklassen-Vergleich"
       },
       zones: {
-        label: "Zeit in Zonen",
-        alt: "ENDURE Trainingszeit der Woche, aufgeteilt nach Rad und Laufen, mit der Zonenverteilung insgesamt",
-        caption: "Zeit in Zonen: wo deine Trainingszeit wirklich landet, Woche für Woche"
+        label: "Wohin geht meine Zeit",
+        alt: "ENDURE Trainingszeit der Woche, aufgeteilt nach Rad und Laufen, Tag für Tag",
+        caption: "Wohin deine Trainingszeit geht, Woche für Woche"
       },
       coaching: {
-        label: "Coach-Einheit",
-        alt: "ENDURE Session-Detail einer Schwellen-Einheit, die der Coach gebaut hat, mit ihren Intervallen und einer leichteren und einer härteren Alternative",
-        caption: "Eine Einheit, die der Coach gebaut hat, mit leichterer und härterer Alternative"
+        label: "Heute",
+        alt: "Der Heute-Screen von ENDURE mit Erholung, Belastung und Wochenziel, dem Morgen-Check-in, der Notiz des Coaches und der bestätigten Einheit mit Workout-Profil",
+        caption: "Die geplante Einheit für heute, mit der Notiz des Coaches, warum sie passt"
       },
       activity: {
         label: "Aktivitätsdetail",
-        alt: "ENDURE Aktivitätsdetail mit Streckenkarte, Wetter entlang der Strecke und Leistungs- und Herzfrequenzkurve",
-        caption: "Jede Einheit im Detail: NP, IF, TSS, Pw:Hr und Efficiency Factor"
+        alt: "ENDURE Aktivitätsdetail einer Indoor-Tempofahrt mit Durchschnittsleistung, Intensität, TSS, Distanz und allen Fahrtwerten",
+        caption: "Jede Einheit im Detail: NP, IF, TSS, VI und Efficiency Factor"
       },
       today: {
         label: "Tagesansicht",
@@ -673,7 +673,7 @@ export const translations = {
       },
       kpis: {
         label: "KPI-Dashboard",
-        alt: "ENDURE KPI-Dashboard mit Form, Fitness, Wochen-TSS, eFTP, VO2max und Laktatschwelle"
+        alt: "ENDURE KPI-Dashboard mit Form, Wochen-TSS, VO2max, FTP, Z2-Anteil, Fitness, 20-min-Leistung und Wochenserie"
       },
       library: {
         label: "Workout-Bibliothek",
@@ -809,17 +809,17 @@ export const translations = {
         {
           title: "Wochenplaner",
           body: "Leg für jede kommende Woche den Wochentyp und das TSS-Ziel fest. Die Belastungsprognose bewertet jede Woche, bevor du sie fährst: Im Rahmen, Grenzwertig, Zu wenig oder Zu viel.",
-          imageAlt: "Der ENDURE-Kalender für November 2026: eine geplante Woche mit 6:20 h und 357 TSS, bewertet mit Im Rahmen, die Zusammenfassung des Coaches, der Button „Mit Coach planen“ und die Einheiten pro Tag"
+          imageAlt: "Der ENDURE-Kalender für November 2026: eine absolvierte Schwimmeinheit, die VO2max-Einheit für heute mit der Bewertung Push, ein lockerer Lauf und eine lockere Ausfahrt am Wochenende und der Belastungscheck für die nächste Woche"
         },
         {
           title: "Mit Coach planen",
           body: "Tipp auf „Mit Coach planen“, und der Coach entwirft die kommenden Wochen nach deinen Zielen, ausgerichtet auf dein Zielevent, wenn du eines hast. Ändern geht im Chat: Morgen klappt es nicht, und der Coach verschiebt die Einheit. In deinen Kalender kommt erst etwas, wenn du zustimmst.",
-          imageAlt: "Ein Chat mit dem ENDURE-Coach: Morgen klappt das Training nicht, der Coach verschiebt die 30/30-Einheit auf Donnerstag und zeigt die Kalenderänderung zum Übernehmen oder Beibehalten"
+          imageAlt: "Ein Chat mit dem ENDURE-Coach: Morgen klappt das Training nicht, der Coach verschiebt die 30/30-Einheit auf Montag und zeigt die Kalenderänderung zum Übernehmen oder Beibehalten"
         },
         {
           title: "Jede Einheit begründet",
           body: "Jeden Morgen liest der Coach deinen Check-in und deine letzten Fahrten, wählt die Einheit für heute und sagt dir, warum. Zwei Alternativen sind einen Fingertipp entfernt: eine leichtere, wenn die Beine schwer sind, eine härtere, wenn du frisch bist.",
-          imageAlt: "Der Heute-Screen von ENDURE: der Morgen-Check-in, die Begründung des Coaches für die 30/30-Micro-Intervals, die bestätigte Einheit mit Workout-Profil und der Starten-Button"
+          imageAlt: "Der Heute-Screen von ENDURE: Erholung, Belastung und Wochenziel, der Morgen-Check-in, die Notiz des Coaches zum heutigen Plan und die bestätigte VO2max-Einheit mit Workout-Profil und Starten-Button"
         },
         {
           title: "In der App fahren",
@@ -829,7 +829,7 @@ export const translations = {
         {
           title: "Fahrt auswerten",
           body: "Sieh deine Strecke, das Wetter entlang der Route und deine Fahrtdaten auf einen Blick. Der KI-Coach bewertet Pacing und Ausführung und erklärt, was die Einheit trainiert hat.",
-          imageAlt: "Fahrtdetails mit Streckenkarte, Wetter entlang der Route sowie Leistungs- und Herzfrequenzkurve"
+          imageAlt: "Die Auswertung des Coaches zu einer VO2max-Intervalleinheit: Tags für Einheitstyp, Ausführung und Pacing, eine Zusammenfassung der Belastungen, die Stärke und das Verbesserungspotenzial"
         },
         {
           title: "Sieh, ob dein Training wirkt",
@@ -839,8 +839,8 @@ export const translations = {
       ],
       // Karten, die in Schritt 3 und 4 aus dem Handy herausragen; sie zitieren die App.
       cards: {
-        today: { label: "COACH · PLAN VON 08:01", text: "Die 30/30 passen: Deine Beine sind frisch, und dein letzter VO2max-Reiz ist über drei Wochen her. Den Lauf lässt du heute weg: Gestern waren es schon 115 TSS.", tag: "Hart" },
-        review: { label: "AI COACHING INSIGHTS", text: "Die 30-Sekunden-Belastungen lagen bei 333 bis 370 W und trafen damit den hochintensiven Bereich.", tags: ["VO2max Intervals", "Ausführung 8/10", "Gutes Pacing"] }
+        today: { label: "COACH · PLAN VON 17:41", text: "Du wirkst heute frisch. Die geplante harte Einheit passt nach dem freien Donnerstag, also bleibt sie stehen.", tag: "Hart" },
+        review: { label: "AI COACHING INSIGHTS", text: "Die 30-Sekunden-Belastungen lagen meist bei 349 bis 370 W und blieben innerhalb der Wiederholungen stabil.", tags: ["Anaerobic", "Ausführung 8/10", "Gutes Pacing"] }
       },
       // Accessible Name der Handy-Screenshots, die sich groß öffnen; {name} ist der Schritt-Titel.
       enlarge: "Screenshot „{name}“ vergrößern",
