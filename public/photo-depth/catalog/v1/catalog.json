@@ -252,6 +252,131 @@
     "source": "https://commons.wikimedia.org/wiki/File:Banana_tree_image.jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/4/47/Banana_tree_image.jpg"
    }
+  },
+  {
+   "id": "hiker-desert-trail",
+   "theme": "people",
+   "free": false,
+   "label": {
+    "en": "Hiker on a desert trail",
+    "de": "Wandern auf einem Wüstenpfad",
+    "es": "Excursionista en un sendero del desierto",
+    "pt": "Caminhada numa trilha no deserto",
+    "fr": "Randonnée sur un sentier du désert",
+    "it": "Escursionista su un sentiero nel deserto",
+    "hi": "रेगिस्तानी पगडंडी पर हाइकर",
+    "in": "Pendaki di jalur gurun",
+    "tr": "Çöl patikasında yürüyüşçü",
+    "ja": "砂漠の道を歩くハイカー",
+    "id": "Pendaki di jalur gurun"
+   },
+   "subjectTop": 0.35,
+   "credit": {
+    "creator": "Joshua Tree National Park",
+    "license": "Public domain (US government, National Park Service)",
+    "source": "https://commons.wikimedia.org/wiki/File:Hiking_the_Bajada_Trail_(26006717092).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/7/74/Hiking_the_Bajada_Trail_%2826006717092%29.jpg"
+   }
+  },
+  {
+   "id": "bobcat-snow",
+   "theme": "animals",
+   "free": false,
+   "label": {
+    "en": "Bobcat in the snow",
+    "de": "Rotluchs im Schnee",
+    "es": "Lince rojo en la nieve",
+    "pt": "Lince-pardo na neve",
+    "fr": "Lynx roux dans la neige",
+    "it": "Lince rossa nella neve",
+    "hi": "बर्फ़ में बॉबकैट",
+    "in": "Bobcat di salju",
+    "tr": "Karda vaşak",
+    "ja": "雪の中のボブキャット",
+    "id": "Bobcat di salju"
+   },
+   "subjectTop": 0.349,
+   "credit": {
+    "creator": "Yellowstone National Park",
+    "license": "Public domain (US government, National Park Service)",
+    "source": "https://commons.wikimedia.org/wiki/File:Bobcat_along_the_Madison_River_(39070739915).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/9/97/Bobcat_along_the_Madison_River_%2839070739915%29.jpg"
+   }
+  },
+  {
+   "id": "rock-climber",
+   "theme": "people",
+   "free": false,
+   "label": {
+    "en": "Rock climber",
+    "de": "Klettern am Fels",
+    "es": "Escalador en la roca",
+    "pt": "Escalador na rocha",
+    "fr": "Grimpeur sur le rocher",
+    "it": "Arrampicatore sulla roccia",
+    "hi": "चट्टान पर पर्वतारोही",
+    "in": "Pemanjat tebing",
+    "tr": "Kaya tırmanıcısı",
+    "ja": "岩を登るクライマー",
+    "id": "Pemanjat tebing"
+   },
+   "subjectTop": 0.351,
+   "credit": {
+    "creator": "Joshua Tree National Park",
+    "license": "Public domain (US government, National Park Service)",
+    "source": "https://commons.wikimedia.org/wiki/File:Climber_in_Indian_Cove_(24551264294).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Climber_in_Indian_Cove_%2824551264294%29.jpg"
+   }
+  },
+  {
+   "id": "bluebird-post",
+   "theme": "animals",
+   "free": false,
+   "label": {
+    "en": "Bluebird on a post",
+    "de": "Hüttensänger auf einem Pfosten",
+    "es": "Azulejo sobre un poste",
+    "pt": "Azulão num poste",
+    "fr": "Merlebleu sur un poteau",
+    "it": "Uccello azzurro su un palo",
+    "hi": "खंभे पर नीली चिड़िया",
+    "in": "Burung biru di tiang",
+    "tr": "Direkte mavi ardıç",
+    "ja": "杭にとまるルリツグミ",
+    "id": "Burung biru di tiang"
+   },
+   "subjectTop": 0.325,
+   "credit": {
+    "creator": "Yellowstone National Park",
+    "license": "Public domain (US government, National Park Service)",
+    "source": "https://commons.wikimedia.org/wiki/File:Bluebirds_nesting_in_horse_rail_(28291479017).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/1/17/Bluebirds_nesting_in_horse_rail_%2828291479017%29.jpg"
+   }
+  },
+  {
+   "id": "winter-photographer",
+   "theme": "people",
+   "free": false,
+   "label": {
+    "en": "Photographer in the snow",
+    "de": "Fotografieren im Schnee",
+    "es": "Fotografiando en la nieve",
+    "pt": "Fotografando na neve",
+    "fr": "Photographe dans la neige",
+    "it": "Fotografia nella neve",
+    "hi": "बर्फ़ में फ़ोटोग्राफ़र",
+    "in": "Fotografer di salju",
+    "tr": "Karda fotoğrafçı",
+    "ja": "雪の中の写真家",
+    "id": "Fotografer di salju"
+   },
+   "subjectTop": 0.349,
+   "credit": {
+    "creator": "Yellowstone National Park",
+    "license": "Public domain (US government, National Park Service)",
+    "source": "https://commons.wikimedia.org/wiki/File:Visitor_photographing_a_coyote_fishing_in_Madison_River_(32628606776).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Visitor_photographing_a_coyote_fishing_in_Madison_River_%2832628606776%29.jpg"
+   }
   }
  ]
 }
