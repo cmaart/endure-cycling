@@ -1,0 +1,257 @@
+{
+ "version": 1,
+ "width": 1440,
+ "height": 3120,
+ "items": [
+  {
+   "id": "lighthouse-coast",
+   "theme": "places",
+   "free": true,
+   "label": {
+    "en": "Coastal lighthouse",
+    "de": "Küstenleuchtturm",
+    "es": "Faro en la costa",
+    "pt": "Farol no litoral",
+    "fr": "Phare sur la côte",
+    "it": "Faro sulla costa",
+    "hi": "तट पर लाइटहाउस",
+    "in": "Mercusuar di pantai",
+    "tr": "Kıyıda deniz feneri",
+    "ja": "海辺の灯台",
+    "id": "Mercusuar di pantai"
+   },
+   "subjectTop": 0.281,
+   "credit": {
+    "creator": "Rogars",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cape_Disappointment_Lighthouse,_in_Washington_State.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Cape_Disappointment_Lighthouse%2C_in_Washington_State.jpg"
+   }
+  },
+  {
+   "id": "eagle-owl",
+   "theme": "animals",
+   "free": true,
+   "label": {
+    "en": "Eagle owl",
+    "de": "Uhu",
+    "es": "Búho real",
+    "pt": "Bufo-real",
+    "fr": "Grand-duc d'Europe",
+    "it": "Gufo reale",
+    "hi": "ईगल उल्लू",
+    "in": "Burung hantu elang",
+    "tr": "Puhu",
+    "ja": "ワシミミズク",
+    "id": "Burung hantu elang"
+   },
+   "subjectTop": 0.34,
+   "credit": {
+    "creator": "Sangyam adventurer",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Eagle_owl_Portrait.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Eagle_owl_Portrait.jpg"
+   }
+  },
+  {
+   "id": "purple-flower-rain",
+   "theme": "nature",
+   "free": true,
+   "label": {
+    "en": "Flower in the rain",
+    "de": "Blume im Regen",
+    "es": "Flor bajo la lluvia",
+    "pt": "Flor na chuva",
+    "fr": "Fleur sous la pluie",
+    "it": "Fiore sotto la pioggia",
+    "hi": "बारिश में फूल",
+    "in": "Bunga di tengah hujan",
+    "tr": "Yağmurda çiçek",
+    "ja": "雨の中の花",
+    "id": "Bunga di tengah hujan"
+   },
+   "subjectTop": 0.281,
+   "credit": {
+    "creator": "DKDEVS",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_flower_showered_in_rain.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/7/7b/A_flower_showered_in_rain.jpg"
+   }
+  },
+  {
+   "id": "white-tiger",
+   "theme": "animals",
+   "free": false,
+   "label": {
+    "en": "White tiger",
+    "de": "Weißer Tiger",
+    "es": "Tigre blanco",
+    "pt": "Tigre-branco",
+    "fr": "Tigre blanc",
+    "it": "Tigre bianca",
+    "hi": "सफ़ेद बाघ",
+    "in": "Harimau putih",
+    "tr": "Beyaz kaplan",
+    "ja": "ホワイトタイガー",
+    "id": "Harimau putih"
+   },
+   "subjectTop": 0.346,
+   "credit": {
+    "creator": "Nikhilmore nimo",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:White_Tiger_Yawning_1_(2)_03.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/c/ce/White_Tiger_Yawning_1_%282%29_03.jpg"
+   }
+  },
+  {
+   "id": "rose-orange",
+   "theme": "nature",
+   "free": false,
+   "label": {
+    "en": "Orange rose",
+    "de": "Orange Rose",
+    "es": "Rosa naranja",
+    "pt": "Rosa laranja",
+    "fr": "Rose orange",
+    "it": "Rosa arancione",
+    "hi": "नारंगी गुलाब",
+    "in": "Mawar oranye",
+    "tr": "Turuncu gül",
+    "ja": "オレンジのバラ",
+    "id": "Mawar oranye"
+   },
+   "subjectTop": 0.258,
+   "credit": {
+    "creator": "Abraham",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20230818_rose_flower_father_Miron%27s_name_day_bouquet_03.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/f/fd/20230818_rose_flower_father_Miron%27s_name_day_bouquet_03.jpg"
+   }
+  },
+  {
+   "id": "rose-red-drops",
+   "theme": "nature",
+   "free": false,
+   "label": {
+    "en": "Red rose with raindrops",
+    "de": "Rote Rose mit Regentropfen",
+    "es": "Rosa roja con gotas de lluvia",
+    "pt": "Rosa vermelha com gotas de chuva",
+    "fr": "Rose rouge avec des gouttes de pluie",
+    "it": "Rosa rossa con gocce di pioggia",
+    "hi": "बारिश की बूँदों वाला लाल गुलाब",
+    "in": "Mawar merah dengan tetesan hujan",
+    "tr": "Yağmur damlalı kırmızı gül",
+    "ja": "雨粒のついた赤いバラ",
+    "id": "Mawar merah dengan tetesan hujan"
+   },
+   "subjectTop": 0.294,
+   "credit": {
+    "creator": "Kaushlendrapathe",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beautiful_deep_red_rose_with_raindrops.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Beautiful_deep_red_rose_with_raindrops.jpg"
+   }
+  },
+  {
+   "id": "cactus-flower",
+   "theme": "nature",
+   "free": false,
+   "label": {
+    "en": "Cactus flower",
+    "de": "Kaktusblüte",
+    "es": "Flor de cactus",
+    "pt": "Flor de cacto",
+    "fr": "Fleur de cactus",
+    "it": "Fiore di cactus",
+    "hi": "कैक्टस का फूल",
+    "in": "Bunga kaktus",
+    "tr": "Kaktüs çiçeği",
+    "ja": "サボテンの花",
+    "id": "Bunga kaktus"
+   },
+   "subjectTop": 0.332,
+   "credit": {
+    "creator": "cogdogblog",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beavertail_Cactus_Flower_Crazy_(2547547776).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/7/78/Beavertail_Cactus_Flower_Crazy_%282547547776%29.jpg"
+   }
+  },
+  {
+   "id": "rose-pink",
+   "theme": "nature",
+   "free": false,
+   "label": {
+    "en": "Pink rose",
+    "de": "Rosa Rose",
+    "es": "Rosa rosada",
+    "pt": "Rosa cor-de-rosa",
+    "fr": "Rose rose",
+    "it": "Rosa rosa",
+    "hi": "गुलाबी गुलाब",
+    "in": "Mawar merah muda",
+    "tr": "Pembe gül",
+    "ja": "ピンクのバラ",
+    "id": "Mawar merah muda"
+   },
+   "subjectTop": 0.318,
+   "credit": {
+    "creator": "Alequihdez",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Giardino_delle_Rose_(april_2026)_01.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Giardino_delle_Rose_%28april_2026%29_01.jpg"
+   }
+  },
+  {
+   "id": "daisy-bee",
+   "theme": "nature",
+   "free": false,
+   "label": {
+    "en": "Daisy with a bee",
+    "de": "Gänseblümchen mit Biene",
+    "es": "Margarita con una abeja",
+    "pt": "Margarida com uma abelha",
+    "fr": "Marguerite avec une abeille",
+    "it": "Margherita con un'ape",
+    "hi": "मधुमक्खी के साथ डेज़ी",
+    "in": "Bunga aster dengan lebah",
+    "tr": "Arılı papatya",
+    "ja": "ハチのとまったデイジー",
+    "id": "Bunga aster dengan lebah"
+   },
+   "subjectTop": 0.35,
+   "credit": {
+    "creator": "Fikiri-jenly",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fav_flower.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/4/42/Fav_flower.jpg"
+   }
+  },
+  {
+   "id": "banana-plant",
+   "theme": "nature",
+   "free": false,
+   "label": {
+    "en": "Banana plant",
+    "de": "Bananenstaude",
+    "es": "Planta de plátano",
+    "pt": "Bananeira",
+    "fr": "Bananier",
+    "it": "Pianta di banano",
+    "hi": "केले का पौधा",
+    "in": "Pohon pisang",
+    "tr": "Muz bitkisi",
+    "ja": "バナナの木",
+    "id": "Pohon pisang"
+   },
+   "subjectTop": 0.35,
+   "credit": {
+    "creator": "Mohanraj55",
+    "license": "CC0 1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_tree_image.jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/4/47/Banana_tree_image.jpg"
+   }
+  }
+ ]
+}
