@@ -81,7 +81,7 @@
   {
    "id": "white-tiger",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "White tiger",
     "de": "Weißer Tiger",
@@ -106,7 +106,7 @@
   {
    "id": "rose-orange",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Orange rose",
     "de": "Orange Rose",
@@ -131,7 +131,7 @@
   {
    "id": "rose-red-drops",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Red rose with raindrops",
     "de": "Rote Rose mit Regentropfen",
@@ -156,7 +156,7 @@
   {
    "id": "cactus-flower",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Cactus flower",
     "de": "Kaktusblüte",
@@ -181,7 +181,7 @@
   {
    "id": "rose-pink",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Pink rose",
     "de": "Rosa Rose",
@@ -206,7 +206,7 @@
   {
    "id": "daisy-bee",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Daisy with a bee",
     "de": "Gänseblümchen mit Biene",
@@ -231,7 +231,7 @@
   {
    "id": "banana-plant",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Banana plant",
     "de": "Bananenstaude",
@@ -256,7 +256,7 @@
   {
    "id": "hiker-desert-trail",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Hiker on a desert trail",
     "de": "Wandern auf einem Wüstenpfad",
@@ -281,7 +281,7 @@
   {
    "id": "bobcat-snow",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Bobcat in the snow",
     "de": "Rotluchs im Schnee",
@@ -306,7 +306,7 @@
   {
    "id": "rock-climber",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Rock climber",
     "de": "Klettern am Fels",
@@ -331,7 +331,7 @@
   {
    "id": "bluebird-post",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Bluebird on a post",
     "de": "Hüttensänger auf einem Pfosten",
@@ -356,7 +356,7 @@
   {
    "id": "winter-photographer",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Photographer in the snow",
     "de": "Fotografieren im Schnee",
@@ -381,7 +381,7 @@
   {
    "id": "windsurfers",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Windsurfers",
     "de": "Windsurfer",
@@ -406,7 +406,7 @@
   {
    "id": "beach-angler",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Fishing at the beach",
     "de": "Angeln am Strand",
@@ -431,7 +431,7 @@
   {
    "id": "shiba-dog",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Shiba Inu",
     "de": "Shiba Inu",
@@ -456,7 +456,7 @@
   {
    "id": "white-lighthouse",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "White lighthouse",
     "de": "Weißer Leuchtturm",
@@ -481,7 +481,7 @@
   {
    "id": "cloud-peak",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Peak in the clouds",
     "de": "Gipfel in den Wolken",
@@ -506,7 +506,7 @@
   {
    "id": "frozen-falls-hiker",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Hiker at a frozen waterfall",
     "de": "Am gefrorenen Wasserfall",
@@ -531,7 +531,7 @@
   {
    "id": "little-owl",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Owl among blossoms",
     "de": "Eule zwischen Blüten",
@@ -556,7 +556,7 @@
   {
    "id": "chania-lighthouse",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Lighthouse in Chania",
     "de": "Leuchtturm von Chania",
@@ -581,7 +581,7 @@
   {
    "id": "papayas",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Papayas on the tree",
     "de": "Papayas am Baum",
@@ -606,7 +606,7 @@
   {
    "id": "dusk-silhouette",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Silhouette at dusk",
     "de": "Silhouette in der Dämmerung",
@@ -631,7 +631,7 @@
   {
    "id": "lioness",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Resting lioness",
     "de": "Ruhende Löwin",
@@ -656,7 +656,7 @@
   {
    "id": "lighthouse-close",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Lighthouse up close",
     "de": "Leuchtturm aus der Nähe",
@@ -681,7 +681,7 @@
   {
    "id": "night-boulder",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Boulder under the stars",
     "de": "Felsen unter Sternen",
@@ -706,7 +706,7 @@
   {
    "id": "mountain-biker",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "On a mountain bike",
     "de": "Mit dem Mountainbike unterwegs",
@@ -731,7 +731,7 @@
   {
    "id": "lion-grass",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Lion in the grass",
     "de": "Löwe im Gras",
@@ -756,7 +756,7 @@
   {
    "id": "ocracoke-lighthouse",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Ocracoke Lighthouse",
     "de": "Leuchtturm von Ocracoke",
@@ -781,7 +781,7 @@
   {
    "id": "stone-cairn",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Stone cairn",
     "de": "Steinmännchen",
@@ -806,7 +806,7 @@
   {
    "id": "forest-hiker",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Hiking in the forest",
     "de": "Wandern im Wald",
@@ -831,7 +831,7 @@
   {
    "id": "green-snake",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Green snake on a leaf",
     "de": "Grüne Schlange auf einem Blatt",
@@ -856,7 +856,7 @@
   {
    "id": "japan-lighthouse",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Lighthouse in Japan",
     "de": "Leuchtturm in Japan",
@@ -881,7 +881,7 @@
   {
    "id": "lit-joshua-tree",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Joshua tree lit at night",
     "de": "Beleuchtete Josua-Palmlilie",
@@ -906,7 +906,7 @@
   {
    "id": "rocky-trail-hiker",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Hiking a rocky trail",
     "de": "Auf dem steinigen Pfad",
@@ -931,7 +931,7 @@
   {
    "id": "quetzal",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Resplendent quetzal",
     "de": "Quetzal",
@@ -956,7 +956,7 @@
   {
    "id": "lighthouse-stars",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Lighthouse under the stars",
     "de": "Leuchtturm unter Sternen",
@@ -981,7 +981,7 @@
   {
    "id": "flower-jar",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Flowers in a jar",
     "de": "Blumen im Glas",
@@ -1006,7 +1006,7 @@
   {
    "id": "field-walk",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Walking through a field",
     "de": "Durchs Feld",
@@ -1031,7 +1031,7 @@
   {
    "id": "koala",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Koala",
     "de": "Koala",
@@ -1056,7 +1056,7 @@
   {
    "id": "eiffel-tower",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Eiffel Tower",
     "de": "Eiffelturm",
@@ -1081,7 +1081,7 @@
   {
    "id": "palm-tree",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Palm tree",
     "de": "Palme",
@@ -1106,7 +1106,7 @@
   {
    "id": "lake-louise",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "At Lake Louise",
     "de": "Am Lake Louise",
@@ -1131,7 +1131,7 @@
   {
    "id": "spotted-turtle",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Yellow-spotted turtle",
     "de": "Gelbgefleckte Schildkröte",
@@ -1156,7 +1156,7 @@
   {
    "id": "eiffel-tower-night",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Eiffel Tower at night",
     "de": "Eiffelturm bei Nacht",
@@ -1181,7 +1181,7 @@
   {
    "id": "pineapple",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Pineapple against the sky",
     "de": "Ananas vor dem Himmel",
@@ -1206,7 +1206,7 @@
   {
    "id": "sparkler",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Sparkler at night",
     "de": "Wunderkerze in der Nacht",
@@ -1231,7 +1231,7 @@
   {
    "id": "snow-monkey",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Snow monkey",
     "de": "Rotgesichtsmakak",
@@ -1256,7 +1256,7 @@
   {
    "id": "tower-telescope",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Viewing telescope",
     "de": "Aussichtsfernrohr",
@@ -1281,7 +1281,7 @@
   {
    "id": "sunflowers",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Sunflowers",
     "de": "Sonnenblumen",
@@ -1306,7 +1306,7 @@
   {
    "id": "chain-bridge",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "On the Chain Bridge in Budapest",
     "de": "Auf der Kettenbrücke in Budapest",
@@ -1331,7 +1331,7 @@
   {
    "id": "laughing-horse",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Laughing horse",
     "de": "Lachendes Pferd",
@@ -1356,7 +1356,7 @@
   {
    "id": "coit-tower",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Coit Tower in San Francisco",
     "de": "Coit Tower in San Francisco",
@@ -1381,7 +1381,7 @@
   {
    "id": "yellow-leaf",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Yellow leaf",
     "de": "Gelbes Blatt",
@@ -1406,7 +1406,7 @@
   {
    "id": "ice-climber",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Ice climber",
     "de": "Beim Eisklettern",
@@ -1431,7 +1431,7 @@
   {
    "id": "red-fox",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Red fox",
     "de": "Rotfuchs",
@@ -1456,7 +1456,7 @@
   {
    "id": "lifeguard-tower",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Lifeguard tower at sunset",
     "de": "Rettungsturm bei Sonnenuntergang",
@@ -1481,7 +1481,7 @@
   {
    "id": "spiky-palm",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Spiky palm from below",
     "de": "Stachelige Palme von unten",
@@ -1506,7 +1506,7 @@
   {
    "id": "dune-walker",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Walking on a dune",
     "de": "Auf der Düne",
@@ -1531,7 +1531,7 @@
   {
    "id": "cormorant",
    "theme": "animals",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Cormorant",
     "de": "Kormoran",
@@ -1556,7 +1556,7 @@
   {
    "id": "chrysler-building",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Chrysler Building",
     "de": "Chrysler Building",
@@ -1581,7 +1581,7 @@
   {
    "id": "daisy-red",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Flower on red",
     "de": "Blume vor Rot",
@@ -1606,7 +1606,7 @@
   {
    "id": "hat-silhouette",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Silhouette with a hat",
     "de": "Silhouette mit Hut",
@@ -1631,7 +1631,7 @@
   {
    "id": "skyscraper",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Glass skyscraper",
     "de": "Gläserner Wolkenkratzer",
@@ -1656,7 +1656,7 @@
   {
    "id": "pink-lotus",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Pink lotus",
     "de": "Rosa Lotusblüte",
@@ -1681,7 +1681,7 @@
   {
    "id": "vintage-camera",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Vintage camera",
     "de": "Alte Kamera",
@@ -1706,7 +1706,7 @@
   {
    "id": "hiroshima-castle",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Hiroshima Castle",
     "de": "Burg Hiroshima",
@@ -1731,7 +1731,7 @@
   {
    "id": "starry-tree",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Tree under the stars",
     "de": "Baum unter Sternen",
@@ -1756,7 +1756,7 @@
   {
    "id": "city-backpacker",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Backpacker in the city",
     "de": "Mit Rucksack in der Stadt",
@@ -1781,7 +1781,7 @@
   {
    "id": "blue-bridge-night",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Bridge lit blue at night",
     "de": "Blau beleuchtete Brücke",
@@ -1806,7 +1806,7 @@
   {
    "id": "pink-flowers-vase",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Pink flowers in a vase",
     "de": "Rosa Blüten in der Vase",
@@ -1831,7 +1831,7 @@
   {
    "id": "starry-couple",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Couple under the stars",
     "de": "Paar unter Sternen",
@@ -1856,7 +1856,7 @@
   {
    "id": "temple-debod",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Temple of Debod in Madrid",
     "de": "Tempel von Debod in Madrid",
@@ -1881,7 +1881,7 @@
   {
    "id": "paper-bouquet",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Bouquet in paper",
     "de": "Blumenstrauß in Papier",
@@ -1906,7 +1906,7 @@
   {
    "id": "clear-umbrella",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Clear umbrella in the rain",
     "de": "Durchsichtiger Schirm im Regen",
@@ -1931,7 +1931,7 @@
   {
    "id": "ferris-wheel",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Illuminated Ferris wheel",
     "de": "Beleuchtetes Riesenrad",
@@ -1956,7 +1956,7 @@
   {
    "id": "autumn-leaf",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Red autumn leaf",
     "de": "Rotes Herbstblatt",
@@ -1981,7 +1981,7 @@
   {
    "id": "kimono-walk",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Walking in kimonos",
     "de": "Im Kimono unterwegs",
@@ -2006,7 +2006,7 @@
   {
    "id": "space-needle",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Space Needle in Seattle",
     "de": "Space Needle in Seattle",
@@ -2031,7 +2031,7 @@
   {
    "id": "sea-stack",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Sea stack in Iceland",
     "de": "Felsnadel vor Island",
@@ -2056,7 +2056,7 @@
   {
    "id": "lake-angler",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Fishing by the lake",
     "de": "Angeln am See",
@@ -2081,7 +2081,7 @@
   {
    "id": "st-pauls",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "St Paul's Cathedral",
     "de": "St Paul's Cathedral",
@@ -2106,7 +2106,7 @@
   {
    "id": "leaf-mushrooms",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Oak leaf with mushrooms",
     "de": "Eichenblatt mit Pilzen",
@@ -2131,7 +2131,7 @@
   {
    "id": "black-sand-beach",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "On a black sand beach",
     "de": "Am schwarzen Sandstrand",
@@ -2156,7 +2156,7 @@
   {
    "id": "big-ben-dusk",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Big Ben at dusk",
     "de": "Big Ben in der Dämmerung",
@@ -2181,7 +2181,7 @@
   {
    "id": "pumpkin",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Small pumpkin",
     "de": "Kleiner Kürbis",
@@ -2206,7 +2206,7 @@
   {
    "id": "dune-path",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Path through the dunes",
     "de": "Pfad durch die Dünen",
@@ -2231,7 +2231,7 @@
   {
    "id": "manhattan-bridge",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Manhattan Bridge",
     "de": "Manhattan Bridge",
@@ -2256,7 +2256,7 @@
   {
    "id": "zebra-succulent",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Succulent in a white pot",
     "de": "Sukkulente im weißen Topf",
@@ -2281,7 +2281,7 @@
   {
    "id": "sea-view",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Looking out to sea",
     "de": "Blick aufs Meer",
@@ -2306,7 +2306,7 @@
   {
    "id": "old-barn",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Old wooden barn",
     "de": "Alte Holzscheune",
@@ -2331,7 +2331,7 @@
   {
    "id": "blue-water-lily",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Water lily at night",
     "de": "Seerose bei Nacht",
@@ -2356,7 +2356,7 @@
   {
    "id": "summit-fog",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "On a summit above the fog",
     "de": "Auf dem Gipfel über dem Nebel",
@@ -2381,7 +2381,7 @@
   {
    "id": "striped-lighthouse",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Red and white lighthouse",
     "de": "Rot-weißer Leuchtturm",
@@ -2406,7 +2406,7 @@
   {
    "id": "white-lotus",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "White lotus",
     "de": "Weiße Lotusblüte",
@@ -2431,7 +2431,7 @@
   {
    "id": "string-lights",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "String lights at sunset",
     "de": "Lichterkette bei Sonnenuntergang",
@@ -2456,7 +2456,7 @@
   {
    "id": "kyoto-pagoda",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Pagoda in Kyoto",
     "de": "Pagode in Kyoto",
@@ -2481,7 +2481,7 @@
   {
    "id": "green-apple",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Green apple in two hands",
     "de": "Grüner Apfel in zwei Händen",
@@ -2506,7 +2506,7 @@
   {
    "id": "couple-walk",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Walking hand in hand",
     "de": "Hand in Hand",
@@ -2531,7 +2531,7 @@
   {
    "id": "cathedral-tower",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Cathedral tower in Segovia",
     "de": "Kathedralturm in Segovia",
@@ -2556,7 +2556,7 @@
   {
    "id": "white-rose",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "White rose",
     "de": "Weiße Rose",
@@ -2581,7 +2581,7 @@
   {
    "id": "hat-denim",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Hat and denim jacket",
     "de": "Hut und Jeansjacke",
@@ -2606,7 +2606,7 @@
   {
    "id": "onion-dome",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Church tower with onion dome",
     "de": "Kirchturm mit Zwiebelhaube",
@@ -2631,7 +2631,7 @@
   {
    "id": "fly-agaric",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Fly agaric",
     "de": "Fliegenpilz",
@@ -2656,7 +2656,7 @@
   {
    "id": "field-friends",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Friends in a field",
     "de": "Freundinnen im Feld",
@@ -2681,7 +2681,7 @@
   {
    "id": "empire-state",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Empire State Building",
     "de": "Empire State Building",
@@ -2706,7 +2706,7 @@
   {
    "id": "cosmos-flowers",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Cosmos flowers",
     "de": "Schmuckkörbchen",
@@ -2731,7 +2731,7 @@
   {
    "id": "lake-braid",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Braid by the lake",
     "de": "Mit Zopf am See",
@@ -2756,7 +2756,7 @@
   {
    "id": "tokyo-tower",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Tokyo Tower",
     "de": "Tokyo Tower",
@@ -2781,7 +2781,7 @@
   {
    "id": "orange-half",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Half an orange",
     "de": "Halbe Orange",
@@ -2806,7 +2806,7 @@
   {
    "id": "light-jar",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Fairy lights in a jar",
     "de": "Lichterkette im Glas",
@@ -2831,7 +2831,7 @@
   {
    "id": "art-deco-tower",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Art deco skyscraper",
     "de": "Art-déco-Hochhaus",
@@ -2856,7 +2856,7 @@
   {
    "id": "yellow-roses",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Yellow roses in a gold vase",
     "de": "Gelbe Rosen in goldener Vase",
@@ -2881,7 +2881,7 @@
   {
    "id": "flashlight-night",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Flashlight at night",
     "de": "Taschenlampe in der Nacht",
@@ -2906,7 +2906,7 @@
   {
    "id": "dinosaur-skeleton",
    "theme": "places",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Dinosaur skeleton in a museum",
     "de": "Dinosaurierskelett im Museum",
@@ -2931,7 +2931,7 @@
   {
    "id": "pampas-grass",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Pampas grass on pink",
     "de": "Pampasgras vor Rosa",
@@ -2956,7 +2956,7 @@
   {
    "id": "ballerina",
    "theme": "people",
-   "free": false,
+   "free": true,
    "label": {
     "en": "Ballerina",
     "de": "Ballerina",
@@ -2981,7 +2981,7 @@
   {
    "id": "white-blossom",
    "theme": "nature",
-   "free": false,
+   "free": true,
    "label": {
     "en": "White blossom",
     "de": "Weiße Blüte",
