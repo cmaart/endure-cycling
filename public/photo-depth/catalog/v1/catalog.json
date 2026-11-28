@@ -377,6 +377,56 @@
     "source": "https://commons.wikimedia.org/wiki/File:Visitor_photographing_a_coyote_fishing_in_Madison_River_(32628606776).jpg",
     "file": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Visitor_photographing_a_coyote_fishing_in_Madison_River_%2832628606776%29.jpg"
    }
+  },
+  {
+   "id": "windsurfers",
+   "theme": "people",
+   "free": false,
+   "label": {
+    "en": "Windsurfers",
+    "de": "Windsurfer",
+    "es": "Windsurfistas",
+    "pt": "Praticantes de windsurf",
+    "fr": "Véliplanchistes",
+    "it": "Windsurfisti",
+    "hi": "विंडसर्फ़र",
+    "in": "Peselancar angin",
+    "tr": "Rüzgâr sörfçüleri",
+    "ja": "ウィンドサーファー",
+    "id": "Peselancar angin"
+   },
+   "subjectTop": 0.276,
+   "credit": {
+    "creator": "National Marine Sanctuaries",
+    "license": "Public domain (US government, NOAA)",
+    "source": "https://commons.wikimedia.org/wiki/File:MBNMS_-_Wind_Sailing_(27551308752).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/1/1a/MBNMS_-_Wind_Sailing_%2827551308752%29.jpg"
+   }
+  },
+  {
+   "id": "beach-angler",
+   "theme": "people",
+   "free": false,
+   "label": {
+    "en": "Fishing at the beach",
+    "de": "Angeln am Strand",
+    "es": "Pescando en la playa",
+    "pt": "Pescando na praia",
+    "fr": "Pêche sur la plage",
+    "it": "Pesca sulla spiaggia",
+    "hi": "समुद्र तट पर मछली पकड़ना",
+    "in": "Memancing di pantai",
+    "tr": "Sahilde balık tutmak",
+    "ja": "浜辺での釣り",
+    "id": "Memancing di pantai"
+   },
+   "subjectTop": 0.4,
+   "credit": {
+    "creator": "National Marine Sanctuaries",
+    "license": "Public domain (US government, NOAA)",
+    "source": "https://commons.wikimedia.org/wiki/File:Recreational_Fisherman_at_Santa_Rosa_Island_(36968817423).jpg",
+    "file": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Recreational_Fisherman_at_Santa_Rosa_Island_%2836968817423%29.jpg"
+   }
   }
  ]
 }
