@@ -5,7 +5,7 @@ const h2 = 'text-2xl font-bold text-slate-900 pt-6';
 
 <PhotoDepthLayout
   title="Privacy Policy | Photo Depth"
-  description="How the Photo Depth app handles data: photos are cut out on your phone and never uploaded. Crash reports contain no personal data, and the app has no account, ads or tracking."
+  description="How the Photo Depth app handles data: photos are cut out on your phone and never uploaded. The weather element sends only your approximate location to MET Norway. Crash reports contain no personal data, and the app has no account, ads or tracking."
 >
   <main class="container mx-auto px-6 pt-10 pb-24 max-w-4xl text-slate-800">
     <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-8">PRIVACY POLICY</h1>
@@ -17,7 +17,8 @@ const h2 = 'text-2xl font-bold text-slate-900 pt-6';
         <code>com.cmart.photodepth</code>, “Photo Depth”, “we”, “us”) handles data. Photo Depth turns a photo into a
         live wallpaper with a clock behind the subject. In short: your photos never leave your phone. There is no
         account and no own server. We receive crash reports without personal data, and Google's on-device image tools
-        send Google usage statistics.
+        send Google usage statistics. If you add the weather to a wallpaper, your approximate location goes to the
+        weather service MET Norway.
       </p>
 
       <h2 class={h2}>1. Controller / Contact</h2>
@@ -46,7 +47,8 @@ const h2 = 'text-2xl font-bold text-slate-900 pt-6';
 
       <h2 class={h2}>3. Data stored on your phone</h2>
       <ul class="list-disc pl-6 space-y-2">
-        <li>Your wallpapers and their clock settings, motion and shuffle settings</li>
+        <li>Your wallpapers and what you placed on them (clock, date, weather, your own text, battery), motion and shuffle settings</li>
+        <li>For the weather element only: your approximate location, rounded to about one kilometre, and the latest forecast</li>
         <li>Catalog images you downloaded</li>
         <li>Whether you own the Lifetime Unlock (a cache of what Google Play reports)</li>
       </ul>
@@ -70,7 +72,33 @@ const h2 = 'text-2xl font-bold text-slate-900 pt-6';
         We do not log which images you download.
       </p>
 
-      <h2 class={h2}>6. Crash and error reports (Sentry)</h2>
+      <h2 class={h2}>6. Weather (MET Norway)</h2>
+      <p>
+        The weather element is optional. Only when you add it to a wallpaper and allow Android's approximate location
+        permission does Photo Depth use your location:
+      </p>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>
+          Photo Depth reads the approximate location (about the city) only while the app is open. It does not request
+          precise location or location in the background.
+        </li>
+        <li>
+          It rounds the coordinates to two decimal places (about one kilometre) and sends them over HTTPS to the
+          Locationforecast service of the Norwegian Meteorological Institute (MET Norway, Oslo, Norway), together with
+          the app name and version. MET Norway sees the IP address of the connection. While the wallpaper is visible,
+          the app asks for a new forecast for the stored location about every 30 minutes.
+        </li>
+        <li>
+          Location and forecast are stored only on your phone. Removing the last weather element deletes both. You can
+          withdraw the permission at any time in Android's settings.
+        </li>
+      </ul>
+      <p>
+        Legal basis: providing the feature you turned on (GDPR Art. 6(1)(b)). The weather data comes from MET Norway
+        under the CC BY 4.0 licence.
+      </p>
+
+      <h2 class={h2}>7. Crash and error reports (Sentry)</h2>
       <p>
         When Photo Depth crashes, freezes (ANR) or hits an error, it sends a report to Sentry (Functional Software,
         Inc.; data stored in the EU, Frankfurt) so we can fix the problem. A report contains:
@@ -87,30 +115,31 @@ const h2 = 'text-2xl font-bold text-slate-900 pt-6';
         90 days.
       </p>
 
-      <h2 class={h2}>7. Purchases (Google Play)</h2>
+      <h2 class={h2}>8. Purchases (Google Play)</h2>
       <p>
         The Lifetime Unlock is sold through Google Play Billing. Google processes the payment as an independent
         controller under its own privacy policy. Photo Depth only receives from Google Play whether you own the product
         and the purchase confirmation needed to unlock it. We do not receive your name, email address or payment details.
       </p>
 
-      <h2 class={h2}>8. Sensors and system state</h2>
+      <h2 class={h2}>9. Sensors and system state</h2>
       <p>
         While the wallpaper is visible, Photo Depth reads the accelerometer to move the picture with the tilt of the
-        phone, and checks whether the phone is locked so the subject can lift when you unlock. These values are used in
-        the moment and are not stored or sent.
+        phone, and checks whether the phone is locked so the subject can lift when you unlock. If a wallpaper shows the
+        battery, it reads the charge level. These values are used in the moment and are not stored or sent.
       </p>
 
-      <h2 class={h2}>9. What we do not do</h2>
+      <h2 class={h2}>10. What we do not do</h2>
       <ul class="list-disc pl-6 space-y-2">
         <li>No account, no login, no own server</li>
         <li>No analytics, no advertising, no tracking SDKs</li>
         <li>No upload of your photos</li>
         <li>No sale or sharing of data with third parties for their own purposes</li>
-        <li>No collection of location, contacts, messages or other personal content</li>
+        <li>No precise or background location; the approximate location is used only for the weather element as described above</li>
+        <li>No collection of contacts, messages or other personal content</li>
       </ul>
 
-      <h2 class={h2}>10. Your rights (EEA/UK/Switzerland)</h2>
+      <h2 class={h2}>11. Your rights (EEA/UK/Switzerland)</h2>
       <p>
         You have the right to access, rectification, erasure, restriction, objection and data portability, and the right
         to lodge a complaint with a supervisory authority (in Austria: Datenschutzbehörde, dsb.gv.at). Because crash
@@ -123,16 +152,16 @@ const h2 = 'text-2xl font-bold text-slate-900 pt-6';
         after 90 days, or earlier on request.
       </p>
 
-      <h2 class={h2}>11. This website</h2>
+      <h2 class={h2}>12. This website</h2>
       <p>
         The Photo Depth pages on endure-cycling.com set no cookies and load no analytics. The site is hosted on GitHub
         Pages (GitHub, Inc., USA), which processes your IP address to deliver the pages.
       </p>
 
-      <h2 class={h2}>12. Children</h2>
-      <p>Photo Depth is not directed at children under 13 and collects no personal data from anyone.</p>
+      <h2 class={h2}>13. Children</h2>
+      <p>Photo Depth is not directed at children under 13 and collects no personal data beyond what this policy describes.</p>
 
-      <h2 class={h2}>13. Changes</h2>
+      <h2 class={h2}>14. Changes</h2>
       <p>We may update this Privacy Policy. The “Last updated” date above shows the current version.</p>
     </div>
   </main>
