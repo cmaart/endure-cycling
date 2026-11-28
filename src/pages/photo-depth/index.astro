@@ -1,0 +1,57 @@
+---
+import PhotoDepthLayout from '../../layouts/PhotoDepthLayout.astro';
+
+const playUrl = 'https://play.google.com/store/apps/details?id=com.cmart.photodepth';
+const h2 = 'text-2xl font-bold text-slate-900 pt-6';
+---
+
+<PhotoDepthLayout
+  title="Photo Depth: a clock behind the subject of your photo"
+  description="Photo Depth cuts out the subject of your photo on the phone and puts a big clock behind it, as a live wallpaper. One-time purchase, no ads, no account."
+>
+  <main class="container mx-auto px-6 pt-12 pb-24 max-w-4xl text-slate-800">
+    <h1 class="text-4xl md:text-6xl font-bold text-slate-900 mb-6">Photo Depth</h1>
+    <p class="text-xl text-slate-600 mb-10 max-w-2xl">
+      A live wallpaper for Android with a big clock behind the person, pet or object in your photo. The app cuts out the
+      subject on your phone, so the photo is never uploaded.
+    </p>
+
+    <a
+      href={playUrl}
+      class="inline-block rounded-full bg-slate-900 text-white px-6 py-3 font-semibold hover:bg-slate-700 transition-colors"
+    >
+      Get it on Google Play
+    </a>
+
+    <div class="space-y-6 text-lg mt-16">
+      <h2 class="text-2xl font-bold text-slate-900">How it works</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Pick a photo or a catalog image. The app finds the subject; a brush fixes the edge if needed.</li>
+        <li>Move and resize the clock, choose a style and a colour, and set it as your wallpaper.</li>
+        <li>
+          In the full version the subject lifts when the screen turns on, when you unlock and in the app overview, and
+          the layers move slightly with the tilt of the phone. Which of these moments your phone reports depends on its
+          launcher.
+        </li>
+      </ul>
+
+      <h2 class={h2}>Price</h2>
+      <p>
+        Free with one of your own photos, three catalog images and the standard clock. A one-time purchase through Google
+        Play unlocks all photos, the whole catalog, every clock style, motion and shuffle. No subscription, no ads.
+      </p>
+
+      <h2 class={h2}>Wallpaper not showing?</h2>
+      <p>
+        Open the app and tap “Set as wallpaper”. After an update or a restart some phones go back to their default
+        wallpaper; setting it again fixes that. Battery saver turns off the tilt motion.
+      </p>
+
+      <h2 class={h2}>Support</h2>
+      <p>
+        Questions or bug reports: write to
+        <a href="mailto:info@endure-cycling.com?subject=Photo%20Depth" class="text-accent hover:underline">info@endure-cycling.com</a>.
+      </p>
+    </div>
+  </main>
+</PhotoDepthLayout>
