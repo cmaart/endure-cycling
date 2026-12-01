@@ -1,0 +1,2460 @@
+[
+ {
+  "slug": "sa-calobra",
+  "name": {
+   "en": "Sa Calobra",
+   "de": "Sa Calobra"
+  },
+  "start": "Port de Sa Calobra",
+  "startEn": "Port de Sa Calobra",
+  "region": {
+   "en": "Mallorca",
+   "de": "Mallorca"
+  },
+  "country": "ES",
+  "lengthKm": 10.2,
+  "gainM": 709,
+  "avgGradePct": 7.0,
+  "maxGradePct": 10.0,
+  "startAltM": 14,
+  "topAltM": 723,
+  "kmGrades": [
+   5.5,
+   6.4,
+   5.8,
+   7.2,
+   6.9,
+   7.3,
+   6.4,
+   6.4,
+   7.1,
+   8.6,
+   7.7
+  ],
+  "firstKmLength": 0.2,
+  "sources": [
+   "https://www.cyclingcols.com/col/cals-reis",
+   "https://cyclingcols.b-cdn.net/p/CalsReisN.png",
+   "https://climbfinder.com/en/climbs/sa-calobra-port-de-sa-calobra",
+   "https://www.doogal.co.uk/Segment?id=17574019",
+   "https://www.doogal.co.uk/Segment?id=653262",
+   "https://pjammcycling.com/climb/1155.Sa-Calobra",
+   "https://mycols.app/col/sa-calobra-coll-dels-reis",
+   "https://www.cols-cyclisme.com/sierra-de-tramontana/espagne/coll-dels-reis-depuis-sa-calobra-c2137.htm",
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/sa-calobra.htm"
+  ]
+ },
+ {
+  "slug": "puig-major-soller",
+  "name": {
+   "en": "Puig Major",
+   "de": "Puig Major"
+  },
+  "start": "Sóller",
+  "startEn": "Sóller",
+  "region": {
+   "en": "Mallorca",
+   "de": "Mallorca"
+  },
+  "country": "ES",
+  "lengthKm": 14.5,
+  "gainM": 859,
+  "avgGradePct": 5.9,
+  "maxGradePct": 7.7,
+  "startAltM": 17,
+  "topAltM": 876,
+  "kmGrades": [
+   6.0,
+   5.9,
+   6.4,
+   6.8,
+   6.8,
+   5.6,
+   5.8,
+   4.7,
+   2.9,
+   6.1,
+   5.5,
+   7.1,
+   7.1,
+   6.0,
+   6.4
+  ],
+  "lastKmLength": 0.5,
+  "sources": [
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/puig-major.htm",
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/images/puig-major-soller-profile.png",
+   "https://www.cyclingcols.com/col/puig-major",
+   "https://climbfinder.com/en/climbs/puig-major-soller",
+   "https://pjammcycling.com/climb/1156.Puig-Major",
+   "https://www.doogal.co.uk/Segment?id=11577825",
+   "https://www.rouleur.cc/en-us/blogs/rouleur-explore/the-best-cycling-climbs-in-mallorca"
+  ]
+ },
+ {
+  "slug": "coll-de-soller",
+  "name": {
+   "en": "Coll de Sóller",
+   "de": "Coll de Sóller"
+  },
+  "start": "Sóller",
+  "startEn": "Sóller",
+  "region": {
+   "en": "Mallorca",
+   "de": "Mallorca"
+  },
+  "country": "ES",
+  "lengthKm": 8.0,
+  "gainM": 436,
+  "avgGradePct": 5.5,
+  "maxGradePct": 9.3,
+  "startAltM": 60,
+  "topAltM": 496,
+  "kmGrades": [
+   4.2,
+   5.5,
+   6.5,
+   5.9,
+   5.9,
+   5.5,
+   5.5,
+   4.6
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/soller",
+   "https://cyclingcols.b-cdn.net/profiles/SollerN.gif",
+   "https://www.doogal.co.uk/Segment?id=19052443",
+   "https://climbfinder.com/en/climbs/coll-de-soller-soller",
+   "https://cyclefiesta.com/multimedia/climbs/mallorca/coll-de-soller.htm",
+   "https://pjammcycling.com/climb/4929.Coll-de-Soller-"
+  ]
+ },
+ {
+  "slug": "puig-de-randa",
+  "name": {
+   "en": "Puig de Randa",
+   "de": "Puig de Randa"
+  },
+  "start": "Randa",
+  "startEn": "Randa",
+  "region": {
+   "en": "Mallorca",
+   "de": "Mallorca"
+  },
+  "country": "ES",
+  "lengthKm": 5.5,
+  "gainM": 287,
+  "avgGradePct": 5.2,
+  "maxGradePct": 8.3,
+  "startAltM": 254,
+  "topAltM": 541,
+  "kmGrades": [
+   5.4,
+   6.1,
+   6.8,
+   5.2,
+   4.6,
+   3.3
+  ],
+  "firstKmLength": 0.5,
+  "sources": [
+   "https://www.cyclingcols.com/col/cura",
+   "https://cyclingcols.b-cdn.net/profiles/CuraW.gif",
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/puig-de-randa.htm",
+   "https://climbfinder.com/en/climbs/puig-de-randa-santuari-de-cura",
+   "https://pjammcycling.com/climb/4912.Puig-de-Randa",
+   "https://www.doogal.co.uk/Segment?id=640925"
+  ]
+ },
+ {
+  "slug": "coll-de-femenia",
+  "name": {
+   "en": "Coll de Femenia",
+   "de": "Coll de Femenia"
+  },
+  "start": "Pollença",
+  "startEn": "Pollença",
+  "region": {
+   "en": "Mallorca",
+   "de": "Mallorca"
+  },
+  "country": "ES",
+  "lengthKm": 7.5,
+  "gainM": 410,
+  "avgGradePct": 5.5,
+  "maxGradePct": 7.7,
+  "startAltM": 128,
+  "topAltM": 538,
+  "kmGrades": [
+   6.2,
+   6.3,
+   6.4,
+   6.5,
+   5.5,
+   3.3,
+   4.4,
+   5.5
+  ],
+  "firstKmLength": 0.5,
+  "sources": [
+   "https://www.cyclingcols.com/col/femenia",
+   "https://cyclingcols.b-cdn.net/profiles/FemeniaE.gif",
+   "https://bikeclimbs.com/climb/spain/balearic-islands/serra-de-tramuntana/pollenca/coll-de-femenia-7-65-km-letrero-a-letrero",
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/coll-de-femenia.htm",
+   "https://climbfinder.com/en/climbs/coll-de-femenia-pollenca",
+   "https://www.cafeducycliste.com/en-us/blogs/rouler/mallorca-colls-climbs-coll-de-femenia"
+  ]
+ },
+ {
+  "slug": "formentor-port-de-pollenca",
+  "name": {
+   "en": "Formentor (Mirador d'es Colomer)",
+   "de": "Formentor (Mirador d'es Colomer)"
+  },
+  "start": "Port de Pollença",
+  "startEn": "Port de Pollença",
+  "region": {
+   "en": "Mallorca",
+   "de": "Mallorca"
+  },
+  "country": "ES",
+  "lengthKm": 3.6,
+  "gainM": 202,
+  "avgGradePct": 5.6,
+  "maxGradePct": 8.2,
+  "startAltM": 7,
+  "topAltM": 209,
+  "kmGrades": [
+   3.6,
+   5.9,
+   7.1,
+   6.0
+  ],
+  "lastKmLength": 0.6,
+  "sources": [
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/cap-de-formentor.htm",
+   "https://www.cyclefiesta.com/multimedia/climbs/mallorca/images/cap-de-formentor-profile.png",
+   "https://www.cyclingcols.com/col/formentor",
+   "https://climbfinder.com/en/climbs/col-de-la-creueta-port-de-pollenca",
+   "https://bikeclimbs.com/climb/spain/balearic-islands/serra-de-tramuntana/port-de-pollenca/mirador-de-formentor-official-climb",
+   "https://www.dgt.es/conoce-el-estado-del-trafico/rutas-de-interes/trafico-acceso-faro-de-formentor/"
+  ]
+ },
+ {
+  "slug": "teide-los-cristianos",
+  "name": {
+   "en": "Teide",
+   "de": "Teide"
+  },
+  "start": "Los Cristianos",
+  "startEn": "Los Cristianos",
+  "region": {
+   "en": "Tenerife",
+   "de": "Teneriffa"
+  },
+  "country": "ES",
+  "lengthKm": 34.0,
+  "gainM": 2145,
+  "avgGradePct": 6.3,
+  "maxGradePct": 11.0,
+  "startAltM": 22,
+  "topAltM": 2167,
+  "kmGrades": [
+   6.3,
+   7.3,
+   5.8,
+   6.2,
+   6.2,
+   7.0,
+   6.4,
+   6.9,
+   7.9,
+   7.1,
+   6.5,
+   6.5,
+   6.5,
+   6.7,
+   5.1,
+   5.1,
+   6.7,
+   6.2,
+   3.7,
+   4.8,
+   5.5,
+   5.4,
+   6.0,
+   5.7,
+   7.4,
+   7.4,
+   8.3,
+   7.8,
+   5.3,
+   6.4,
+   6.9,
+   7.3,
+   5.3,
+   4.9
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/retamar",
+   "https://cyclingcols.b-cdn.net/profiles/RetamarSW.gif",
+   "https://pjammcycling.com/climb/1278.Teide-Las-Cristianos",
+   "https://pjammcycling.com/climb/1887.Mount-Teide-Los-Cristianos",
+   "https://www.doogal.co.uk/Segment?id=707733",
+   "https://www.cyclingcols.com/col/teide",
+   "https://climbfinder.com/en/climbs/el-retamar-nirador-de-boca-tauce"
+  ]
+ },
+ {
+  "slug": "pico-de-las-nieves-maspalomas",
+  "name": {
+   "en": "Pico de las Nieves",
+   "de": "Pico de las Nieves"
+  },
+  "start": "Maspalomas",
+  "startEn": "Maspalomas",
+  "region": {
+   "en": "Gran Canaria",
+   "de": "Gran Canaria"
+  },
+  "country": "ES",
+  "lengthKm": 45.2,
+  "gainM": 1859,
+  "avgGradePct": 4.1,
+  "maxGradePct": 21.0,
+  "startAltM": 71,
+  "topAltM": 1930,
+  "kmGrades": [
+   5.5,
+   4.7,
+   3.9,
+   7.2,
+   8.9,
+   6.9,
+   4.0,
+   -0.4,
+   -3.9,
+   1.9,
+   -6.4,
+   -0.1,
+   7.4,
+   4.0,
+   4.9,
+   6.6,
+   6.0,
+   7.5,
+   7.7,
+   6.6,
+   5.5,
+   0.8,
+   -4.8,
+   2.6,
+   6.9,
+   7.1,
+   5.9,
+   6.4,
+   6.7,
+   -3.3,
+   0.1,
+   2.9,
+   2.2,
+   2.5,
+   7.1,
+   8.1,
+   9.0,
+   7.7,
+   2.6,
+   -0.6,
+   4.6,
+   2.3,
+   6.9,
+   4.7,
+   7.5,
+   6.0
+  ],
+  "firstKmLength": 0.2,
+  "sources": [
+   "https://www.cyclingcols.com/col/pico-de-las-nieves",
+   "https://cyclingcols.b-cdn.net/profiles/NievesS.gif",
+   "https://climbfinder.com/en/climbs/pico-de-las-nieves-maspalomas",
+   "https://pjammcycling.com/climb/1283.Pico-de-Las-Nieves-Maspalomas",
+   "https://www.doogal.co.uk/Segment?id=1144873"
+  ]
+ },
+ {
+  "slug": "angliru-la-vega",
+  "name": {
+   "en": "Alto de l'Angliru",
+   "de": "Alto de l'Angliru"
+  },
+  "start": "La Vega",
+  "startEn": "La Vega",
+  "region": {
+   "en": "Asturias",
+   "de": "Asturien"
+  },
+  "country": "ES",
+  "lengthKm": 12.7,
+  "gainM": 1257,
+  "avgGradePct": 9.9,
+  "maxGradePct": 23.0,
+  "startAltM": 316,
+  "topAltM": 1573,
+  "kmGrades": [
+   3.9,
+   7.4,
+   8.5,
+   8.6,
+   7.8,
+   3.0,
+   9.3,
+   13.7,
+   11.8,
+   12.2,
+   15.7,
+   14.7,
+   10.3
+  ],
+  "firstKmLength": 0.7,
+  "sources": [
+   "https://www.cyclingcols.com/col/angliru",
+   "https://cyclingcols.b-cdn.net/p/AngliruS.png",
+   "https://en.wikipedia.org/wiki/Alto_de_l%27Angliru",
+   "https://climbfinder.com/en/climbs/alto-del-angliru-la-vega-riosa",
+   "https://www.cols-cyclisme.com/monts-cantabriques/espagne/alto-de-l-angliru-depuis-la-vega-c189.htm",
+   "https://www.doogal.co.uk/Segment?id=5316413",
+   "https://pjammcycling.com/climb/16.Alto-de-l'Angliru"
+  ]
+ },
+ {
+  "slug": "lagos-de-covadonga",
+  "name": {
+   "en": "Lagos de Covadonga",
+   "de": "Lagos de Covadonga"
+  },
+  "start": "Covadonga",
+  "startEn": "Covadonga",
+  "region": {
+   "en": "Asturias",
+   "de": "Asturien"
+  },
+  "country": "ES",
+  "lengthKm": 12.5,
+  "gainM": 875,
+  "avgGradePct": 7.0,
+  "maxGradePct": 15.6,
+  "startAltM": 245,
+  "topAltM": 1120,
+  "kmGrades": [
+   7.4,
+   10.1,
+   9.3,
+   7.0,
+   9.6,
+   11.7,
+   11.3,
+   6.8,
+   6.9,
+   2.4,
+   6.9,
+   -2.0,
+   3.8
+  ],
+  "firstKmLength": 0.5,
+  "sources": [
+   "https://www.cyclingcols.com/col/covadonga",
+   "https://cyclingcols.b-cdn.net/profiles/Covadonga.gif",
+   "https://www.cyclingnews.com/races/vuelta-a-espana-2024/stage-16/preview",
+   "https://zwiftinsider.com/portal/lagos-de-covadonga/",
+   "https://climbfinder.com/en/climbs/lagos-de-covadonga-cangas-de-onis",
+   "https://www.cols-cyclisme.com/monts-cantabriques/espagne/lagos-de-covadonga-depuis-soto-de-cangas-c479.htm",
+   "https://www.turismoasturias.es/es/organiza-tu-viaje/como-llegar/acceso-a-lagos"
+  ]
+ },
+ {
+  "slug": "grossglockner-hochtor-bruck",
+  "name": {
+   "en": "Grossglockner to Hochtor",
+   "de": "Großglockner bis Hochtor"
+  },
+  "start": "Bruck",
+  "startEn": "Bruck",
+  "region": {
+   "en": "Salzburg",
+   "de": "Salzburg"
+  },
+  "country": "AT",
+  "lengthKm": 33.6,
+  "gainM": 1745,
+  "avgGradePct": 5.2,
+  "maxGradePct": 13.0,
+  "startAltM": 759,
+  "topAltM": 2504,
+  "kmGrades": [
+   1.0,
+   0.7,
+   0.8,
+   1.1,
+   1.3,
+   0.3,
+   0.8,
+   0.7,
+   1.4,
+   2.1,
+   7.7,
+   9.7,
+   6.6,
+   4.9,
+   3.4,
+   10.8,
+   10.9,
+   9.7,
+   8.8,
+   8.8,
+   10.0,
+   9.7,
+   8.8,
+   11.2,
+   9.4,
+   10.1,
+   9.1,
+   7.5,
+   -9.5,
+   -6.1,
+   4.8,
+   5.7,
+   6.7,
+   6.0
+  ],
+  "firstKmLength": 0.6,
+  "sources": [
+   "https://www.cyclingcols.com/col/hochtor",
+   "https://cyclingcols.b-cdn.net/profiles/HochtorN.gif",
+   "https://cycloclimbing.com/alpspass1700paved/11hochtor.html",
+   "https://www.grossglockner.at/en/the-high-alpine-road/on-the-road/cycling",
+   "https://www.grossglockner.at/en/for-your-visit/prices-opening-times",
+   "https://www.grossglockner.at/en/article/radfahrer-interview_a676",
+   "https://www.radsport-news.com/freizeit/freizeitnews_67589.htm"
+  ]
+ },
+ {
+  "slug": "grossglockner-fuscher-toerl-bruck",
+  "name": {
+   "en": "Grossglockner to Fuscher Törl",
+   "de": "Großglockner bis Fuscher Törl"
+  },
+  "start": "Bruck",
+  "startEn": "Bruck",
+  "region": {
+   "en": "Salzburg",
+   "de": "Salzburg"
+  },
+  "country": "AT",
+  "lengthKm": 27.6,
+  "gainM": 1669,
+  "avgGradePct": 6.0,
+  "maxGradePct": 13.0,
+  "startAltM": 759,
+  "topAltM": 2428,
+  "kmGrades": [
+   1.0,
+   0.7,
+   0.8,
+   1.1,
+   1.3,
+   0.3,
+   0.8,
+   0.7,
+   1.4,
+   2.1,
+   7.7,
+   9.7,
+   6.6,
+   4.9,
+   3.4,
+   10.8,
+   10.9,
+   9.7,
+   8.8,
+   8.8,
+   10.0,
+   9.7,
+   8.8,
+   11.2,
+   9.4,
+   10.1,
+   9.1,
+   7.5
+  ],
+  "firstKmLength": 0.6,
+  "sources": [
+   "https://www.cyclingcols.com/col/hochtor",
+   "https://cyclingcols.b-cdn.net/profiles/HochtorN.gif",
+   "https://www.tour-magazin.de/event/jedermann-rennen/glocknerkonig-2026-mit-drei-streckenrekorden/",
+   "https://www.radsport-rennrad.de/race/glocknerkoenig/",
+   "https://cycloclimbing.com/alpspass1700paved/11hochtor.html",
+   "https://www.cyclingcols.com/col/edelweissspitze",
+   "https://climbfinder.com/en/climbs/grossglockner-hochalpenstrasse-edelweissspitze",
+   "https://www.grossglockner.at/en/the-high-alpine-road/on-the-road/cycling",
+   "https://www.grossglockner.at/en/for-your-visit/prices-opening-times"
+  ]
+ },
+ {
+  "slug": "kitzbueheler-horn",
+  "name": {
+   "en": "Kitzbüheler Horn",
+   "de": "Kitzbüheler Horn"
+  },
+  "start": "Kitzbühel",
+  "startEn": "Kitzbühel",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 10.3,
+  "gainM": 1253,
+  "avgGradePct": 12.2,
+  "maxGradePct": 17.0,
+  "startAltM": 737,
+  "topAltM": 1990,
+  "kmGrades": [
+   5.3,
+   8.0,
+   12.0,
+   11.9,
+   12.1,
+   12.5,
+   12.3,
+   15.1,
+   11.8,
+   13.5,
+   14.5
+  ],
+  "firstKmLength": 0.3,
+  "sources": [
+   "https://www.cyclingcols.com/col/kitzbuheler-horn",
+   "https://cyclingcols.b-cdn.net/p/KitzbuhelerHorn.png",
+   "https://climbfinder.com/en/climbs/kitzbuheler-horn",
+   "https://www.salite.ch/000151.asp",
+   "https://www.kitzbuehel.com/en/tours/kitzbueheler-horn-tour-nr-4/",
+   "https://www.tour-magazin.de/touren/oesterreich/kitzbuheler-horn-saisoneroffnung-der-supersteilen-panoramastrasse/"
+  ]
+ },
+ {
+  "slug": "timmelsjoch-soelden",
+  "name": {
+   "en": "Timmelsjoch",
+   "de": "Timmelsjoch"
+  },
+  "start": "Sölden",
+  "startEn": "Sölden",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 23.8,
+  "gainM": 1117,
+  "avgGradePct": 4.7,
+  "maxGradePct": 13.0,
+  "startAltM": 1357,
+  "topAltM": 2474,
+  "kmGrades": [
+   0.7,
+   2.7,
+   6.9,
+   2.7,
+   -1.7,
+   7.7,
+   10.0,
+   1.3,
+   3.9,
+   5.1,
+   4.3,
+   1.5,
+   5.9,
+   8.6,
+   9.5,
+   7.2,
+   5.3,
+   -5.9,
+   -6.9,
+   5.7,
+   8.8,
+   9.9,
+   9.0,
+   9.6
+  ],
+  "firstKmLength": 0.8,
+  "sources": [
+   "https://www.cyclingcols.com/col/rombo-timmelsjoch",
+   "https://cyclingcols.b-cdn.net/profiles/RomboW.gif",
+   "https://climbfinder.com/en/climbs/timmelsjoch-solden",
+   "https://www.timmelsjoch.com/en/rates/"
+  ]
+ },
+ {
+  "slug": "timmelsjoch-st-leonhard",
+  "name": {
+   "en": "Timmelsjoch",
+   "de": "Timmelsjoch"
+  },
+  "start": "St. Leonhard in Passeier",
+  "startEn": "St. Leonhard in Passeier",
+  "region": {
+   "en": "South Tyrol",
+   "de": "Südtirol"
+  },
+  "country": "IT",
+  "lengthKm": 29.0,
+  "gainM": 1793,
+  "avgGradePct": 6.2,
+  "maxGradePct": 12.7,
+  "startAltM": 681,
+  "topAltM": 2474,
+  "kmGrades": [
+   5.1,
+   3.8,
+   2.2,
+   7.8,
+   5.4,
+   6.4,
+   8.4,
+   9.8,
+   8.7,
+   10.2,
+   5.0,
+   7.1,
+   7.2,
+   8.0,
+   3.9,
+   1.8,
+   2.2,
+   1.5,
+   3.0,
+   5.9,
+   8.7,
+   9.6,
+   5.9,
+   10.0,
+   9.1,
+   9.5,
+   7.0,
+   2.2,
+   3.9
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/rombo-timmelsjoch",
+   "https://cyclingcols.b-cdn.net/profiles/RomboE.gif",
+   "https://climbfinder.com/en/climbs/passo-del-rombo-st-leonhard-in-passeier",
+   "https://www.timmelsjoch.com/en/rates/"
+  ]
+ },
+ {
+  "slug": "kuehtai-oetz",
+  "name": {
+   "en": "Kühtai",
+   "de": "Kühtai"
+  },
+  "start": "Oetz",
+  "startEn": "Oetz",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 17.7,
+  "gainM": 1235,
+  "avgGradePct": 7.0,
+  "maxGradePct": 14.0,
+  "startAltM": 782,
+  "topAltM": 2017,
+  "kmGrades": [
+   9.3,
+   5.9,
+   7.6,
+   8.0,
+   8.9,
+   9.0,
+   7.8,
+   9.5,
+   9.0,
+   2.2,
+   3.1,
+   6.0,
+   10.5,
+   3.4,
+   6.9,
+   8.2,
+   4.1,
+   6.9
+  ],
+  "firstKmLength": 0.7,
+  "sources": [
+   "https://www.cyclingcols.com/col/kuhtai",
+   "https://cyclingcols.b-cdn.net/profiles/KuhtaiW.gif",
+   "https://climbfinder.com/en/climbs/kuhtai-sattel-oetz",
+   "https://www.tour-magazin.de/touren/oesterreich/kitzbuheler-horn-saisoneroffnung-der-supersteilen-panoramastrasse/"
+  ]
+ },
+ {
+  "slug": "kaunertaler-gletscherstrasse-prutz",
+  "name": {
+   "en": "Kaunertal Glacier Road",
+   "de": "Kaunertaler Gletscherstraße"
+  },
+  "start": "Prutz",
+  "startEn": "Prutz",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 38.7,
+  "gainM": 1885,
+  "avgGradePct": 4.9,
+  "maxGradePct": 13.6,
+  "startAltM": 865,
+  "topAltM": 2750,
+  "kmGrades": [
+   2.0,
+   2.4,
+   2.8,
+   3.3,
+   4.4,
+   5.8,
+   9.3,
+   5.7,
+   1.8,
+   3.8,
+   0.4,
+   1.6,
+   1.0,
+   3.6,
+   4.4,
+   4.4,
+   7.2,
+   1.5,
+   4.1,
+   9.0,
+   10.0,
+   3.8,
+   0.0,
+   -0.2,
+   -0.3,
+   0.9,
+   -1.4,
+   8.6,
+   4.8,
+   4.4,
+   10.5,
+   8.8,
+   5.5,
+   11.1,
+   6.7,
+   7.8,
+   10.2,
+   10.2,
+   9.2
+  ],
+  "firstKmLength": 0.7,
+  "sources": [
+   "https://www.cyclingcols.com/col/kaunertal",
+   "https://cyclingcols.b-cdn.net/profiles/Kaunertal.gif",
+   "https://www.cols-cyclisme.com/alpes-de-l-tztal/autriche/kaunertaler-gletscherstrasse-depuis-prutz-c2267.htm",
+   "https://climbfinder.com/en/climbs/kaunertaler-gletscherstrasse-prutz",
+   "https://www.kaunertaler-gletscher.at/media/2026_kt_fo_gletscherstrasse_de_lo7.pdf"
+  ]
+ },
+ {
+  "slug": "rettenbachferner-soelden",
+  "name": {
+   "en": "Rettenbach Glacier",
+   "de": "Rettenbachferner"
+  },
+  "start": "Sölden",
+  "startEn": "Sölden",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 14.7,
+  "gainM": 1442,
+  "avgGradePct": 9.8,
+  "maxGradePct": 15.0,
+  "startAltM": 1353,
+  "topAltM": 2795,
+  "kmGrades": [
+   0.7,
+   2.9,
+   11.3,
+   11.6,
+   12.0,
+   12.2,
+   11.4,
+   5.9,
+   10.0,
+   13.0,
+   10.7,
+   11.2,
+   9.1,
+   10.5,
+   11.9
+  ],
+  "firstKmLength": 0.7,
+  "sources": [
+   "https://www.cyclingcols.com/col/rettenbachferner",
+   "https://cyclingcols.b-cdn.net/profiles/Rettenbachferner.gif",
+   "https://www.oetztal.com/en/activities/all-routes-tours/road-cycling-route-soelden-oetztal-glacier-road-to-rettenbach-glacier.r-26244258",
+   "https://climbfinder.com/en/climbs/rettenbachferner-otztaler-gletscherstrasse",
+   "https://www.cyclingcols.com/col/tiefenbachferner",
+   "https://www.salite.ch/000213.asp"
+  ]
+ },
+ {
+  "slug": "nockalmstrasse-schiestlscharte-ebene-reichenau",
+  "name": {
+   "en": "Nockalm Road",
+   "de": "Nockalmstraße"
+  },
+  "start": "Ebene Reichenau",
+  "startEn": "Ebene Reichenau",
+  "region": {
+   "en": "Carinthia",
+   "de": "Kärnten"
+  },
+  "country": "AT",
+  "lengthKm": 13.6,
+  "gainM": 964,
+  "avgGradePct": 7.1,
+  "maxGradePct": 13.3,
+  "startAltM": 1060,
+  "topAltM": 2024,
+  "sources": [
+   "https://climbfinder.com/en/climbs/schiestelscharte-ebene-reichenau",
+   "https://www.salite.ch/000078.asp",
+   "https://www.salite.ch/Grafici/000078.gif",
+   "https://www.nockalmstrasse.at/en/",
+   "https://climbfinder.com/en/climbs/eisenthalhohe-kremsbrucke",
+   "https://www.salite.ch/000077.asp"
+  ],
+  "kmGrades": null
+ },
+ {
+  "slug": "zillertaler-hoehenstrasse-ried",
+  "name": {
+   "en": "Zillertal High Road",
+   "de": "Zillertaler Höhenstraße"
+  },
+  "start": "Ried im Zillertal",
+  "startEn": "Ried im Zillertal",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 12.4,
+  "gainM": 1242,
+  "avgGradePct": 10.0,
+  "maxGradePct": 16.3,
+  "startAltM": 552,
+  "topAltM": 1794,
+  "sources": [
+   "https://climbfinder.com/en/climbs/zirmstadl-ried-zillertaler-hohenstrasse",
+   "https://pjammcycling.com/climb/6215.Zilertaler-Hohenstrasse",
+   "https://www.tour-magazin.de/touren/oesterreich/anstiege-in-oesterreich-zillertaler-hoehenstrasse-zillertaler-hoehenstrasse-viel-ruhe-und-tolle-aussichten/",
+   "https://climbfinder.com/en/climbs/zirmstadl-kaltenbach-zillertaler-hohenstrasse",
+   "https://climbfinder.com/en/climbs/zirmstadl-aschau-zillertaler-hohenstrasse",
+   "https://www.salite.ch/struttura/salite.asp?stato=Austria"
+  ],
+  "kmGrades": null
+ },
+ {
+  "slug": "hahntennjoch-imst",
+  "name": {
+   "en": "Hahntennjoch",
+   "de": "Hahntennjoch"
+  },
+  "start": "Imst",
+  "startEn": "Imst",
+  "region": {
+   "en": "Tyrol",
+   "de": "Tirol"
+  },
+  "country": "AT",
+  "lengthKm": 14.0,
+  "gainM": 1094,
+  "avgGradePct": 7.8,
+  "maxGradePct": 14.2,
+  "startAltM": 800,
+  "topAltM": 1894,
+  "kmGrades": [
+   6.5,
+   9.7,
+   5.9,
+   3.8,
+   7.7,
+   9.6,
+   7.6,
+   11.0,
+   11.2,
+   6.6,
+   2.3,
+   10.3,
+   10.7,
+   6.5
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/hahntennjoch",
+   "https://cyclingcols.b-cdn.net/profiles/HahntennE.gif",
+   "https://climbfinder.com/en/climbs/hahntennjoch-immst",
+   "https://www.cols-cyclisme.com/alpes-d-allgau/autriche/hahntennjoch-depuis-imst-c3181.htm",
+   "https://www.cycloclimbing.com/alpspass1700paved/107hahntennjoch.html"
+  ]
+ },
+ {
+  "slug": "stelvio-prato",
+  "name": {
+   "en": "Stelvio Pass",
+   "de": "Stilfser Joch"
+  },
+  "start": "Prad",
+  "startEn": "Prato allo Stelvio",
+  "region": {
+   "en": "South Tyrol",
+   "de": "Südtirol"
+  },
+  "country": "IT",
+  "lengthKm": 24.8,
+  "gainM": 1846,
+  "avgGradePct": 7.4,
+  "maxGradePct": 12.0,
+  "startAltM": 911,
+  "topAltM": 2757,
+  "kmGrades": [
+   1.5,
+   3.3,
+   6.4,
+   6.3,
+   5.3,
+   7.7,
+   6.0,
+   5.3,
+   7.8,
+   7.4,
+   7.6,
+   7.7,
+   9.0,
+   7.7,
+   9.1,
+   8.8,
+   8.9,
+   9.1,
+   8.5,
+   8.6,
+   8.7,
+   8.4,
+   8.7,
+   8.3,
+   8.8
+  ],
+  "firstKmLength": 0.8,
+  "sources": [
+   "https://www.cyclingcols.com/col/stelvio-stilfserjoch",
+   "https://climbfinder.com/en/climbs/passe-dello-stelvio",
+   "http://www.salite.ch/004685.asp"
+  ]
+ },
+ {
+  "slug": "stelvio-bormio",
+  "name": {
+   "en": "Stelvio Pass",
+   "de": "Stilfser Joch"
+  },
+  "start": "Bormio",
+  "startEn": "Bormio",
+  "region": {
+   "en": "Lombardy",
+   "de": "Lombardei"
+  },
+  "country": "IT",
+  "lengthKm": 21.3,
+  "gainM": 1560,
+  "avgGradePct": 7.3,
+  "maxGradePct": 14.0,
+  "startAltM": 1198,
+  "topAltM": 2758,
+  "kmGrades": [
+   3.3,
+   5.8,
+   6.3,
+   8.2,
+   8.4,
+   6.7,
+   6.0,
+   8.0,
+   8.0,
+   7.7,
+   8.3,
+   8.2,
+   7.9,
+   7.9,
+   8.6,
+   6.4,
+   3.1,
+   6.3,
+   6.8,
+   9.5,
+   8.7,
+   8.2
+  ],
+  "firstKmLength": 0.3,
+  "sources": [
+   "https://www.cyclingcols.com/col/stelvio-stilfserjoch",
+   "https://climbfinder.com/en/climbs/passo-dello-stelvio-bormio",
+   "http://www.salite.ch/004684.asp"
+  ]
+ },
+ {
+  "slug": "mortirolo-mazzo",
+  "name": {
+   "en": "Mortirolo",
+   "de": "Mortirolo"
+  },
+  "start": "Mazzo di Valtellina",
+  "startEn": "Mazzo di Valtellina",
+  "region": {
+   "en": "Lombardy",
+   "de": "Lombardei"
+  },
+  "country": "IT",
+  "lengthKm": 12.1,
+  "gainM": 1313,
+  "avgGradePct": 10.9,
+  "maxGradePct": 17.0,
+  "startAltM": 544,
+  "topAltM": 1857,
+  "kmGrades": [
+   2.0,
+   7.6,
+   9.6,
+   10.9,
+   13.0,
+   14.5,
+   12.8,
+   11.1,
+   12.5,
+   11.0,
+   9.7,
+   10.1,
+   8.3
+  ],
+  "firstKmLength": 0.1,
+  "sources": [
+   "https://www.cyclingcols.com/col/mortirolo",
+   "https://climbfinder.com/en/climbs/mortirolo",
+   "http://www.salite.ch/004118.asp",
+   "http://www.salite.ch/004120.asp",
+   "https://www.bormio.eu/en/itinerari/bici-da-corsa/mortirolo-pass-from-mazzo-di-valtellina"
+  ]
+ },
+ {
+  "slug": "gavia-ponte-di-legno",
+  "name": {
+   "en": "Gavia Pass",
+   "de": "Gaviapass"
+  },
+  "start": "Ponte di Legno",
+  "startEn": "Ponte di Legno",
+  "region": {
+   "en": "Lombardy",
+   "de": "Lombardei"
+  },
+  "country": "IT",
+  "lengthKm": 16.4,
+  "gainM": 1325,
+  "avgGradePct": 8.1,
+  "maxGradePct": 14.0,
+  "startAltM": 1296,
+  "topAltM": 2621,
+  "kmGrades": [
+   4.8,
+   5.0,
+   5.9,
+   7.6,
+   7.6,
+   7.1,
+   9.9,
+   10.5,
+   8.7,
+   8.6,
+   6.8,
+   8.9,
+   8.2,
+   9.0,
+   10.0,
+   9.8,
+   7.0
+  ],
+  "firstKmLength": 0.4,
+  "sources": [
+   "https://www.cyclingcols.com/col/gavia",
+   "https://climbfinder.com/en/climbs/passo-di-gavia-ponte-di-legno",
+   "http://www.salite.ch/004817.asp"
+  ]
+ },
+ {
+  "slug": "zoncolan-ovaro",
+  "name": {
+   "en": "Monte Zoncolan",
+   "de": "Monte Zoncolan"
+  },
+  "start": "Ovaro",
+  "startEn": "Ovaro",
+  "region": {
+   "en": "Friuli",
+   "de": "Friaul"
+  },
+  "country": "IT",
+  "lengthKm": 9.9,
+  "gainM": 1204,
+  "avgGradePct": 12.2,
+  "maxGradePct": 19.0,
+  "startAltM": 531,
+  "topAltM": 1735,
+  "kmGrades": [
+   8.8,
+   7.3,
+   12.3,
+   16.6,
+   15.8,
+   14.9,
+   15.2,
+   13.1,
+   8.0,
+   9.3
+  ],
+  "firstKmLength": 0.9,
+  "sources": [
+   "https://www.cyclingcols.com/col/zoncolan",
+   "https://climbfinder.com/en/climbs/monte-zoncolan-ovaro",
+   "http://www.salite.ch/003918.asp"
+  ]
+ },
+ {
+  "slug": "giau-selva-di-cadore",
+  "name": {
+   "en": "Passo Giau",
+   "de": "Passo Giau"
+  },
+  "start": "Selva di Cadore",
+  "startEn": "Selva di Cadore",
+  "region": {
+   "en": "Dolomites",
+   "de": "Dolomiten"
+  },
+  "country": "IT",
+  "lengthKm": 10.0,
+  "gainM": 908,
+  "avgGradePct": 9.1,
+  "maxGradePct": 13.0,
+  "startAltM": 1328,
+  "topAltM": 2236,
+  "kmGrades": [
+   5.7,
+   9.7,
+   9.3,
+   10.2,
+   9.0,
+   9.6,
+   9.3,
+   8.8,
+   9.8,
+   9.4
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/giau",
+   "https://climbfinder.com/en/climbs/passo-giau-selva-di-cadore",
+   "http://www.salite.ch/004821.asp",
+   "https://www.giroditalia.it/en/passo-giau/"
+  ]
+ },
+ {
+  "slug": "pordoi-canazei",
+  "name": {
+   "en": "Pordoi Pass",
+   "de": "Pordoijoch"
+  },
+  "start": "Canazei",
+  "startEn": "Canazei",
+  "region": {
+   "en": "Dolomites",
+   "de": "Dolomiten"
+  },
+  "country": "IT",
+  "lengthKm": 11.9,
+  "gainM": 792,
+  "avgGradePct": 6.7,
+  "maxGradePct": 9.0,
+  "startAltM": 1447,
+  "topAltM": 2239,
+  "kmGrades": [
+   5.6,
+   7.3,
+   6.1,
+   7.1,
+   6.3,
+   7.0,
+   6.9,
+   6.7,
+   6.5,
+   6.4,
+   7.4,
+   6.5
+  ],
+  "firstKmLength": 0.9,
+  "sources": [
+   "https://www.cyclingcols.com/col/pordoi",
+   "https://climbfinder.com/en/climbs/passo-pordoi-canazei",
+   "http://www.salite.ch/004861.asp"
+  ]
+ },
+ {
+  "slug": "fedaia-caprile",
+  "name": {
+   "en": "Fedaia Pass",
+   "de": "Fedaiapass"
+  },
+  "start": "Caprile",
+  "startEn": "Caprile",
+  "region": {
+   "en": "Dolomites",
+   "de": "Dolomiten"
+  },
+  "country": "IT",
+  "lengthKm": 14.0,
+  "gainM": 1055,
+  "avgGradePct": 7.5,
+  "maxGradePct": 15.0,
+  "startAltM": 1002,
+  "topAltM": 2057,
+  "kmGrades": [
+   3.8,
+   8.6,
+   4.5,
+   3.7,
+   2.7,
+   6.6,
+   8.0,
+   4.9,
+   7.1,
+   11.3,
+   11.7,
+   11.1,
+   10.6,
+   10.9
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/fedaia",
+   "http://www.salite.ch/004803.asp",
+   "https://climbfinder.com/en/climbs/passo-fedaia-caprille",
+   "https://mycols.app/col/passo-fedaia"
+  ]
+ },
+ {
+  "slug": "tre-cime-misurina",
+  "name": {
+   "en": "Tre Cime di Lavaredo",
+   "de": "Drei Zinnen"
+  },
+  "start": "Misurina",
+  "startEn": "Misurina",
+  "region": {
+   "en": "Dolomites",
+   "de": "Dolomiten"
+  },
+  "country": "IT",
+  "lengthKm": 7.4,
+  "gainM": 601,
+  "avgGradePct": 8.1,
+  "maxGradePct": 16.0,
+  "startAltM": 1756,
+  "topAltM": 2357,
+  "kmGrades": [
+   -0.2,
+   11.3,
+   -3.0,
+   2.4,
+   11.0,
+   13.8,
+   12.8,
+   11.9
+  ],
+  "firstKmLength": 0.4,
+  "sources": [
+   "https://www.cyclingcols.com/col/auronzo",
+   "http://www.salite.ch/006309.asp",
+   "https://climbfinder.com/en/climbs/tre-cime-di-lavaredo-misurina",
+   "https://www.dolomiti.it/en/auronzo-misurina/news/toll-road-tre-cime-di-lavaredo-open"
+  ]
+ },
+ {
+  "slug": "jaufenpass-sterzing",
+  "name": {
+   "en": "Jaufen Pass",
+   "de": "Jaufenpass"
+  },
+  "start": "Sterzing",
+  "startEn": "Sterzing (Vipiteno)",
+  "region": {
+   "en": "South Tyrol",
+   "de": "Südtirol"
+  },
+  "country": "IT",
+  "lengthKm": 15.9,
+  "gainM": 1136,
+  "avgGradePct": 7.1,
+  "maxGradePct": 10.0,
+  "startAltM": 958,
+  "topAltM": 2094,
+  "kmGrades": [
+   2.2,
+   7.3,
+   8.3,
+   7.3,
+   8.1,
+   7.4,
+   7.4,
+   6.8,
+   6.8,
+   7.1,
+   7.3,
+   7.1,
+   7.6,
+   7.9,
+   7.3,
+   7.9
+  ],
+  "firstKmLength": 0.9,
+  "sources": [
+   "https://www.cyclingcols.com/col/monte-giovo-jaufen",
+   "https://climbfinder.com/en/climbs/passo-giovo-jaufenpass-casateia-gasteig",
+   "http://www.salite.ch/004844.asp",
+   "http://www.salite.ch/004845.asp"
+  ]
+ },
+ {
+  "slug": "mendola-kaltern",
+  "name": {
+   "en": "Mendel Pass",
+   "de": "Mendelpass"
+  },
+  "start": "Kaltern",
+  "startEn": "Kaltern (Caldaro)",
+  "region": {
+   "en": "South Tyrol",
+   "de": "Südtirol"
+  },
+  "country": "IT",
+  "lengthKm": 15.3,
+  "gainM": 1001,
+  "avgGradePct": 6.5,
+  "maxGradePct": 12.0,
+  "startAltM": 362,
+  "topAltM": 1363,
+  "kmGrades": [
+   8.7,
+   8.5,
+   3.6,
+   5.7,
+   7.1,
+   6.3,
+   5.8,
+   7.0,
+   6.4,
+   7.0,
+   7.1,
+   7.1,
+   6.7,
+   6.5,
+   6.6,
+   6.1
+  ],
+  "firstKmLength": 0.3,
+  "sources": [
+   "https://www.cyclingcols.com/col/mendola-mendel",
+   "https://www.kalterersee.com/en/leisure-activities/mountain-biking-and-cycling/to-the-passo-della-mendola/",
+   "https://climbfinder.com/en/climbs/mendelpass-gand-ganda",
+   "http://www.salite.ch/004637.asp"
+  ]
+ },
+ {
+  "slug": "alpe-d-huez",
+  "name": {
+   "en": "Alpe d'Huez",
+   "de": "Alpe d'Huez"
+  },
+  "start": "Le Bourg-d'Oisans",
+  "startEn": "Le Bourg-d'Oisans",
+  "region": {
+   "en": "Isère",
+   "de": "Isère"
+  },
+  "country": "FR",
+  "lengthKm": 14.0,
+  "gainM": 1141,
+  "avgGradePct": 8.2,
+  "maxGradePct": 11.7,
+  "startAltM": 718,
+  "topAltM": 1859,
+  "kmGrades": [
+   8.3,
+   9.8,
+   9.2,
+   7.9,
+   9.0,
+   7.6,
+   8.9,
+   8.7,
+   7.8,
+   7.7,
+   8.8,
+   8.4,
+   6.3,
+   5.7
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/alpe-d-huez",
+   "https://cyclingcols.b-cdn.net/p/AlpeDHuezS.png",
+   "https://climbfinder.com/en/climbs/alpe-d-huez",
+   "https://www.cols-cyclisme.com/arves-et-grandes-rousses/france/station-de-l-alpe-d-huez-depuis-bourg-d-oisans-c1.htm",
+   "https://en.wikipedia.org/wiki/Alpe_d%27Huez",
+   "https://pjammcycling.com/climb/118.Alpe-dHuez"
+  ]
+ },
+ {
+  "slug": "mont-ventoux-bedoin",
+  "name": {
+   "en": "Mont Ventoux",
+   "de": "Mont Ventoux"
+  },
+  "start": "Bédoin",
+  "startEn": "Bédoin",
+  "region": {
+   "en": "Provence",
+   "de": "Provence"
+  },
+  "country": "FR",
+  "lengthKm": 21.3,
+  "gainM": 1603,
+  "avgGradePct": 7.5,
+  "maxGradePct": 12.1,
+  "startAltM": 308,
+  "topAltM": 1911,
+  "kmGrades": [
+   1.3,
+   2.4,
+   3.9,
+   4.9,
+   5.8,
+   4.9,
+   6.5,
+   9.3,
+   9.7,
+   10.4,
+   9.0,
+   10.1,
+   9.4,
+   9.0,
+   9.4,
+   6.9,
+   7.2,
+   6.5,
+   7.4,
+   7.7,
+   8.9,
+   10.6
+  ],
+  "firstKmLength": 0.3,
+  "sources": [
+   "https://www.cyclingcols.com/col/ventoux",
+   "https://cyclingcols.b-cdn.net/p/VentouxS.png",
+   "https://climbfinder.com/en/climbs/mont-ventoux-bedoin",
+   "https://pjammcycling.com/climb/40.Mont-Ventoux-Bedoin",
+   "https://en.wikipedia.org/wiki/Mont_Ventoux",
+   "https://www.ventouxprovence.fr/en/news/access-to-the-top-of-mont-ventoux.html"
+  ]
+ },
+ {
+  "slug": "mont-ventoux-malaucene",
+  "name": {
+   "en": "Mont Ventoux",
+   "de": "Mont Ventoux"
+  },
+  "start": "Malaucène",
+  "startEn": "Malaucène",
+  "region": {
+   "en": "Provence",
+   "de": "Provence"
+  },
+  "country": "FR",
+  "lengthKm": 21.1,
+  "gainM": 1582,
+  "avgGradePct": 7.5,
+  "maxGradePct": 11.9,
+  "startAltM": 329,
+  "topAltM": 1911,
+  "kmGrades": [
+   3.0,
+   6.1,
+   4.8,
+   9.2,
+   9.0,
+   7.8,
+   4.9,
+   6.9,
+   6.4,
+   4.8,
+   8.5,
+   9.8,
+   9.8,
+   10.9,
+   7.1,
+   3.7,
+   7.4,
+   6.8,
+   8.2,
+   9.0,
+   9.0,
+   7.8
+  ],
+  "firstKmLength": 0.1,
+  "sources": [
+   "https://www.cyclingcols.com/col/ventoux",
+   "https://cyclingcols.b-cdn.net/p/VentouxW.png",
+   "https://climbfinder.com/en/climbs/mont-ventoux-malaucene",
+   "https://pjammcycling.com/climb/65.Mont-Ventoux-Malaucene",
+   "https://en.wikipedia.org/wiki/Mont_Ventoux",
+   "https://www.ventouxprovence.fr/en/news/access-to-the-top-of-mont-ventoux.html"
+  ]
+ },
+ {
+  "slug": "mont-ventoux-sault",
+  "name": {
+   "en": "Mont Ventoux",
+   "de": "Mont Ventoux"
+  },
+  "start": "Sault",
+  "startEn": "Sault",
+  "region": {
+   "en": "Provence",
+   "de": "Provence"
+  },
+  "country": "FR",
+  "lengthKm": 25.5,
+  "gainM": 1152,
+  "avgGradePct": 4.5,
+  "maxGradePct": 11.4,
+  "startAltM": 759,
+  "topAltM": 1911,
+  "kmGrades": [
+   -6.2,
+   -1.3,
+   2.4,
+   5.3,
+   4.7,
+   4.4,
+   5.3,
+   5.3,
+   5.5,
+   5.7,
+   4.8,
+   5.8,
+   4.7,
+   3.3,
+   2.7,
+   3.0,
+   3.7,
+   1.9,
+   0.9,
+   1.9,
+   7.2,
+   6.5,
+   7.4,
+   7.7,
+   8.9,
+   10.6
+  ],
+  "firstKmLength": 0.5,
+  "sources": [
+   "https://www.cyclingcols.com/col/ventoux",
+   "https://cyclingcols.b-cdn.net/p/VentouxE.png",
+   "https://climbfinder.com/en/climbs/mont-ventoux-sault",
+   "https://en.wikipedia.org/wiki/Mont_Ventoux",
+   "https://pjammcycling.com/climb/105.Mt-Ventoux-Sault"
+  ]
+ },
+ {
+  "slug": "col-du-tourmalet-luz-saint-sauveur",
+  "name": {
+   "en": "Col du Tourmalet",
+   "de": "Col du Tourmalet"
+  },
+  "start": "Luz-Saint-Sauveur",
+  "startEn": "Luz-Saint-Sauveur",
+  "region": {
+   "en": "Pyrenees",
+   "de": "Pyrenäen"
+  },
+  "country": "FR",
+  "lengthKm": 18.9,
+  "gainM": 1404,
+  "avgGradePct": 7.4,
+  "maxGradePct": 11.5,
+  "startAltM": 711,
+  "topAltM": 2115,
+  "kmGrades": [
+   4.6,
+   6.7,
+   6.7,
+   8.1,
+   7.1,
+   7.2,
+   8.0,
+   7.3,
+   8.9,
+   5.7,
+   5.7,
+   7.6,
+   8.1,
+   8.5,
+   6.5,
+   8.6,
+   6.8,
+   8.4,
+   10.4
+  ],
+  "firstKmLength": 0.9,
+  "sources": [
+   "https://www.cyclingcols.com/col/tourmalet",
+   "https://cyclingcols.b-cdn.net/p/TourmaletW.png",
+   "https://climbfinder.com/en/climbs/col-du-tourmalet-luz-saint-sauveur-super-bareges",
+   "https://en.wikipedia.org/wiki/Col_du_Tourmalet",
+   "https://fr.wikipedia.org/wiki/Col_du_Tourmalet"
+  ]
+ },
+ {
+  "slug": "col-du-tourmalet-sainte-marie-de-campan",
+  "name": {
+   "en": "Col du Tourmalet",
+   "de": "Col du Tourmalet"
+  },
+  "start": "Sainte-Marie-de-Campan",
+  "startEn": "Sainte-Marie-de-Campan",
+  "region": {
+   "en": "Pyrenees",
+   "de": "Pyrenäen"
+  },
+  "country": "FR",
+  "lengthKm": 17.1,
+  "gainM": 1264,
+  "avgGradePct": 7.4,
+  "maxGradePct": 11.0,
+  "startAltM": 851,
+  "topAltM": 2115,
+  "kmGrades": [
+   4.0,
+   4.3,
+   4.1,
+   2.1,
+   4.2,
+   7.0,
+   7.9,
+   8.1,
+   8.4,
+   8.4,
+   8.6,
+   9.0,
+   9.7,
+   9.4,
+   8.6,
+   8.7,
+   8.5,
+   9.0
+  ],
+  "firstKmLength": 0.1,
+  "sources": [
+   "https://www.cyclingcols.com/col/tourmalet",
+   "https://cyclingcols.b-cdn.net/p/TourmaletE.png",
+   "https://climbfinder.com/en/climbs/col-du-tourmalet",
+   "https://fr.wikipedia.org/wiki/Col_du_Tourmalet"
+  ]
+ },
+ {
+  "slug": "col-du-galibier-valloire",
+  "name": {
+   "en": "Col du Galibier",
+   "de": "Col du Galibier"
+  },
+  "start": "Valloire",
+  "startEn": "Valloire",
+  "region": {
+   "en": "Savoie",
+   "de": "Savoyen"
+  },
+  "country": "FR",
+  "lengthKm": 18.0,
+  "gainM": 1233,
+  "avgGradePct": 6.9,
+  "maxGradePct": 11.0,
+  "startAltM": 1409,
+  "topAltM": 2642,
+  "kmGrades": [
+   5.0,
+   8.5,
+   2.4,
+   2.2,
+   4.9,
+   7.1,
+   7.3,
+   7.3,
+   8.1,
+   4.1,
+   7.8,
+   8.8,
+   8.9,
+   8.1,
+   7.6,
+   7.6,
+   8.2,
+   9.4
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/galibier",
+   "https://cyclingcols.b-cdn.net/p/GalibierN.png",
+   "https://en.wikipedia.org/wiki/Col_du_Galibier",
+   "https://fr.wikipedia.org/wiki/Col_du_Galibier",
+   "https://climbfinder.com/en/climbs/col-du-galibier-valloire",
+   "https://climbfinder.com/en/climbs/col-du-galibier",
+   "https://www.cyclingcols.com/col/telegraphe",
+   "https://climbfinder.com/en/climbs/col-du-telegraphe",
+   "https://pjammcycling.com/climb/112.Col-du-Galibier-Valloire-Cycling"
+  ]
+ },
+ {
+  "slug": "col-du-galibier-lautaret",
+  "name": {
+   "en": "Col du Galibier",
+   "de": "Col du Galibier"
+  },
+  "start": "Col du Lautaret",
+  "startEn": "Col du Lautaret",
+  "region": {
+   "en": "Hautes-Alpes",
+   "de": "Hautes-Alpes"
+  },
+  "country": "FR",
+  "lengthKm": 8.6,
+  "gainM": 585,
+  "avgGradePct": 6.8,
+  "maxGradePct": 11.3,
+  "startAltM": 2057,
+  "topAltM": 2642,
+  "kmGrades": [
+   6.0,
+   6.8,
+   7.3,
+   7.0,
+   6.4,
+   6.8,
+   6.0,
+   5.6,
+   9.0
+  ],
+  "firstKmLength": 0.6,
+  "sources": [
+   "https://www.cyclingcols.com/col/galibier",
+   "https://cyclingcols.b-cdn.net/p/GalibierSE.png",
+   "https://cyclingcols.b-cdn.net/p/GalibierSW.png",
+   "https://www.cyclingcols.com/col/lautaret",
+   "https://cyclingcols.b-cdn.net/p/LautaretW.png",
+   "https://climbfinder.com/en/climbs/col-du-galibier-lautaret",
+   "https://fr.wikipedia.org/wiki/Col_du_Galibier",
+   "https://en.wikipedia.org/wiki/Col_du_Galibier"
+  ]
+ },
+ {
+  "slug": "col-d-izoard-briancon",
+  "name": {
+   "en": "Col d'Izoard",
+   "de": "Col d'Izoard"
+  },
+  "start": "Briançon",
+  "startEn": "Briançon",
+  "region": {
+   "en": "Hautes-Alpes",
+   "de": "Hautes-Alpes"
+  },
+  "country": "FR",
+  "lengthKm": 19.1,
+  "gainM": 1151,
+  "avgGradePct": 6.0,
+  "maxGradePct": 10.0,
+  "startAltM": 1209,
+  "topAltM": 2360,
+  "kmGrades": [
+   5.0,
+   6.7,
+   6.2,
+   6.1,
+   4.0,
+   -1.8,
+   4.1,
+   6.4,
+   3.8,
+   3.5,
+   5.8,
+   7.2,
+   6.1,
+   7.6,
+   8.9,
+   8.3,
+   8.4,
+   8.1,
+   7.6,
+   7.6
+  ],
+  "firstKmLength": 0.1,
+  "sources": [
+   "https://www.cyclingcols.com/col/izoard",
+   "https://cyclingcols.b-cdn.net/profiles/IzoardN.gif",
+   "https://climbfinder.com/en/climbs/col-d-izoard-briancon",
+   "https://fr.wikipedia.org/wiki/Col_d%27Izoard",
+   "https://en.wikipedia.org/wiki/Col_d%27Izoard",
+   "https://climbfinder.com/en/climbs/col-d-izoard",
+   "https://cyclingcols.b-cdn.net/profiles/IzoardS.gif"
+  ]
+ },
+ {
+  "slug": "col-de-la-madeleine-la-chambre",
+  "name": {
+   "en": "Col de la Madeleine",
+   "de": "Col de la Madeleine"
+  },
+  "start": "La Chambre",
+  "startEn": "La Chambre",
+  "region": {
+   "en": "Savoie",
+   "de": "Savoyen"
+  },
+  "country": "FR",
+  "lengthKm": 19.3,
+  "gainM": 1521,
+  "avgGradePct": 7.9,
+  "maxGradePct": 11.0,
+  "startAltM": 472,
+  "topAltM": 1993,
+  "kmGrades": [
+   4.3,
+   6.7,
+   7.6,
+   8.7,
+   9.2,
+   8.6,
+   7.2,
+   8.3,
+   9.8,
+   7.3,
+   7.8,
+   8.2,
+   7.4,
+   7.7,
+   8.2,
+   7.6,
+   7.7,
+   7.4,
+   7.9,
+   7.5
+  ],
+  "firstKmLength": 0.3,
+  "sources": [
+   "https://www.cyclingcols.com/col/madeleine",
+   "https://cyclingcols.b-cdn.net/p/MadeleineS.png",
+   "https://climbfinder.com/en/climbs/col-de-la-madeleine-la-chambre",
+   "https://climbfinder.com/en/climbs/col-de-la-madeleine-feissons-sur-isere",
+   "https://pjammcycling.com/climb/48.Col-de-la-Madeleine-South"
+  ]
+ },
+ {
+  "slug": "col-de-la-croix-de-fer-rochetaillee",
+  "name": {
+   "en": "Col de la Croix de Fer",
+   "de": "Col de la Croix de Fer"
+  },
+  "start": "Rochetaillée",
+  "startEn": "Rochetaillée",
+  "region": {
+   "en": "Isère",
+   "de": "Isère"
+  },
+  "country": "FR",
+  "lengthKm": 32.1,
+  "gainM": 1354,
+  "avgGradePct": 4.2,
+  "maxGradePct": 12.3,
+  "startAltM": 710,
+  "topAltM": 2064,
+  "kmGrades": [
+   0.0,
+   0.3,
+   0.6,
+   0.5,
+   4.8,
+   0.2,
+   -0.2,
+   3.8,
+   -1.2,
+   8.3,
+   7.2,
+   7.5,
+   9.9,
+   9.8,
+   4.5,
+   0.6,
+   -5.2,
+   0.9,
+   7.4,
+   10.3,
+   6.9,
+   9.4,
+   6.7,
+   6.3,
+   3.4,
+   5.0,
+   -2.1,
+   -3.3,
+   7.0,
+   7.5,
+   6.7,
+   5.9,
+   6.0
+  ],
+  "firstKmLength": 0.1,
+  "sources": [
+   "https://www.cyclingcols.com/col/croix-de-fer",
+   "https://cyclingcols.b-cdn.net/p/CroixDeFerW.png",
+   "https://climbfinder.com/en/climbs/col-de-la-croix-de-fer-barrage-du-verney",
+   "https://fr.wikipedia.org/wiki/Col_de_la_Croix-de-Fer",
+   "https://pjammcycling.com/climb/117.Col-de-la-Croix-de-Fer-West",
+   "https://climbfinder.com/en/climbs/col-de-la-croix-de-fer",
+   "https://pjammcycling.com/climb/119.Col-de-la-Croix-de-Fer-East-Cycling"
+  ]
+ },
+ {
+  "slug": "col-de-la-madone-menton",
+  "name": {
+   "en": "Col de la Madone",
+   "de": "Col de la Madone"
+  },
+  "start": "Menton",
+  "startEn": "Menton",
+  "region": {
+   "en": "Côte d'Azur",
+   "de": "Côte d'Azur"
+  },
+  "country": "FR",
+  "lengthKm": 14.8,
+  "gainM": 922,
+  "avgGradePct": 6.2,
+  "maxGradePct": 8.8,
+  "startAltM": 3,
+  "topAltM": 925,
+  "kmGrades": [
+   1.9,
+   3.5,
+   4.2,
+   7.2,
+   7.9,
+   8.0,
+   7.8,
+   7.9,
+   7.7,
+   6.4,
+   6.9,
+   3.3,
+   6.2,
+   7.1,
+   6.6
+  ],
+  "firstKmLength": 0.8,
+  "sources": [
+   "https://www.cyclingcols.com/col/madone",
+   "https://cyclingcols.b-cdn.net/profiles/MadoneE.gif",
+   "https://climbfinder.com/en/climbs/col-de-la-madone-de-gorbio-menton",
+   "https://www.cols-cyclisme.com/alpes-maritimes/france/col-de-la-madone-de-gorbio-depuis-menton-c789.htm"
+  ]
+ },
+ {
+  "slug": "grimselpass-innertkirchen",
+  "name": {
+   "en": "Grimsel Pass",
+   "de": "Grimselpass"
+  },
+  "start": "Innertkirchen",
+  "startEn": "Innertkirchen",
+  "region": {
+   "en": "Bernese Oberland",
+   "de": "Berner Oberland"
+  },
+  "country": "CH",
+  "lengthKm": 26.3,
+  "gainM": 1538,
+  "avgGradePct": 5.8,
+  "maxGradePct": 12.0,
+  "startAltM": 626,
+  "topAltM": 2164,
+  "kmGrades": [
+   1.0,
+   1.9,
+   4.9,
+   4.9,
+   6.5,
+   5.1,
+   6.1,
+   7.2,
+   5.5,
+   3.7,
+   4.1,
+   5.3,
+   5.5,
+   6.2,
+   6.9,
+   5.0,
+   6.8,
+   10.4,
+   8.7,
+   8.0,
+   1.3,
+   4.4,
+   8.3,
+   3.6,
+   7.8,
+   8.0,
+   7.4
+  ],
+  "firstKmLength": 0.3,
+  "sources": [
+   "https://www.cyclingcols.com/col/grimsel",
+   "https://climbfinder.com/en/climbs/grimselpass-innertkirchen",
+   "https://pjammcycling.com/climb/132.Grimselpass",
+   "https://mycols.app/en/climb/grimselpass-innertkirchen",
+   "https://de.wikipedia.org/wiki/Grimselpass",
+   "https://alpenbrevet.ch/wp-content/uploads/SCAP2025_Routebook_EN.pdf"
+  ]
+ },
+ {
+  "slug": "furkapass-oberwald",
+  "name": {
+   "en": "Furka Pass",
+   "de": "Furkapass"
+  },
+  "start": "Oberwald",
+  "startEn": "Oberwald",
+  "region": {
+   "en": "Valais",
+   "de": "Wallis"
+  },
+  "country": "CH",
+  "lengthKm": 16.5,
+  "gainM": 1061,
+  "avgGradePct": 6.4,
+  "maxGradePct": 13.0,
+  "startAltM": 1368,
+  "topAltM": 2429,
+  "kmGrades": [
+   4.2,
+   7.0,
+   5.7,
+   7.4,
+   5.3,
+   8.7,
+   4.4,
+   6.8,
+   5.9,
+   6.9,
+   6.2,
+   5.0,
+   6.4,
+   10.2,
+   7.7,
+   8.1,
+   2.3
+  ],
+  "firstKmLength": 0.5,
+  "sources": [
+   "https://www.cyclingcols.com/col/furka",
+   "https://climbfinder.com/en/climbs/furkapass",
+   "https://climbfinder.com/en/climbs/furkapass-gletsch",
+   "https://climbfinder.com/en/climbs/furkapass-realp",
+   "https://mycols.app/en/climb/furkapass-oberwald",
+   "https://de.wikipedia.org/wiki/Furkapass",
+   "https://alpenbrevet.ch/wp-content/uploads/SCAP2025_Routebook_EN.pdf"
+  ]
+ },
+ {
+  "slug": "sustenpass-innertkirchen",
+  "name": {
+   "en": "Susten Pass",
+   "de": "Sustenpass"
+  },
+  "start": "Innertkirchen",
+  "startEn": "Innertkirchen",
+  "region": {
+   "en": "Bernese Oberland",
+   "de": "Berner Oberland"
+  },
+  "country": "CH",
+  "lengthKm": 27.9,
+  "gainM": 1599,
+  "avgGradePct": 5.7,
+  "maxGradePct": 10.0,
+  "startAltM": 625,
+  "topAltM": 2224,
+  "kmGrades": [
+   7.3,
+   5.5,
+   5.6,
+   4.1,
+   2.8,
+   2.9,
+   4.3,
+   5.4,
+   7.8,
+   7.0,
+   3.2,
+   2.9,
+   1.6,
+   4.9,
+   6.1,
+   8.1,
+   8.4,
+   6.7,
+   6.9,
+   5.9,
+   7.4,
+   6.1,
+   4.7,
+   7.7,
+   5.9,
+   8.8,
+   8.1,
+   4.5
+  ],
+  "firstKmLength": 0.9,
+  "sources": [
+   "https://www.cyclingcols.com/col/susten",
+   "https://climbfinder.com/en/climbs/sustenpass-innertkirchen",
+   "https://climbfinder.com/en/climbs/sustenpass-wassen",
+   "https://mycols.app/en/climb/sustenpass-innertkirchen",
+   "https://de.wikipedia.org/wiki/Sustenpass",
+   "https://alpenbrevet.ch/wp-content/uploads/SCAP2025_Routebook_EN.pdf"
+  ]
+ },
+ {
+  "slug": "kesselberg-kochel",
+  "name": {
+   "en": "Kesselberg",
+   "de": "Kesselberg"
+  },
+  "start": "Kochel am See",
+  "startEn": "Kochel am See",
+  "region": {
+   "en": "Upper Bavaria",
+   "de": "Oberbayern"
+  },
+  "country": "DE",
+  "lengthKm": 5.2,
+  "gainM": 263,
+  "avgGradePct": 5.1,
+  "maxGradePct": 8.4,
+  "startAltM": 595,
+  "topAltM": 858,
+  "sources": [
+   "https://mycols.app/en/climb/kesselberg",
+   "https://climbfinder.com/en/climbs/kesselberg-kochel-am-see",
+   "https://pjammcycling.com/climb/5511.Kesselberg",
+   "https://de.wikipedia.org/wiki/Kesselberg_(Pass)",
+   "https://www.motorradonline.de/ratgeber/streckensperrung-kesselberg-fahrverbot/"
+  ],
+  "kmGrades": null
+ },
+ {
+  "slug": "rossfeld-unterau",
+  "name": {
+   "en": "Rossfeld Panoramic Road",
+   "de": "Roßfeld-Panoramastraße"
+  },
+  "start": "Unterau",
+  "startEn": "Unterau",
+  "region": {
+   "en": "Berchtesgaden Land",
+   "de": "Berchtesgadener Land"
+  },
+  "country": "DE",
+  "lengthKm": 10.9,
+  "gainM": 1022,
+  "avgGradePct": 9.4,
+  "maxGradePct": 13.0,
+  "startAltM": 518,
+  "topAltM": 1540,
+  "kmGrades": [
+   10.2,
+   11.0,
+   7.7,
+   8.8,
+   7.1,
+   10.1,
+   11.1,
+   10.2,
+   10.5,
+   7.4,
+   9.1
+  ],
+  "firstKmLength": 0.9,
+  "sources": [
+   "https://www.cyclingcols.com/col/rossfeld",
+   "https://climbfinder.com/en/climbs/rossfeld-panoramastrasse-unterau",
+   "https://climbfinder.com/en/climbs/rossfeld-panoramastrasse-berchtesgaden",
+   "https://climbfinder.com/en/climbs/rossfeld-panoramastrasse-unterau-klaushohe",
+   "https://www.berchtesgaden.de/rossfeld-panoramastrasse",
+   "https://www.berchtesgaden.de/touren/rossfeld-rennrad-tour",
+   "https://de.wikipedia.org/wiki/Ro%C3%9Ffeldh%C3%B6henringstra%C3%9Fe"
+  ]
+ },
+ {
+  "slug": "schauinsland-guenterstal",
+  "name": {
+   "en": "Schauinsland",
+   "de": "Schauinsland"
+  },
+  "start": "Freiburg-Günterstal",
+  "startEn": "Freiburg-Günterstal",
+  "region": {
+   "en": "Black Forest",
+   "de": "Schwarzwald"
+  },
+  "country": "DE",
+  "lengthKm": 15.0,
+  "gainM": 883,
+  "avgGradePct": 5.9,
+  "maxGradePct": 12.5,
+  "startAltM": 317,
+  "topAltM": 1200,
+  "kmGrades": [
+   2.3,
+   3.7,
+   4.8,
+   5.5,
+   8.3,
+   7.2,
+   7.4,
+   6.8,
+   6.5,
+   7.1,
+   7.1,
+   6.3,
+   5.1,
+   4.7,
+   5.5
+  ],
+  "sources": [
+   "https://www.cyclingcols.com/col/schauinsland",
+   "https://climbfinder.com/en/climbs/schauinsland-freiburg",
+   "https://mycols.app/en/climb/schauinsland-freiburg-im-breisgau",
+   "https://www.tour-magazin.de/touren/deutschland/top-10-anstiege-schauinsland/",
+   "https://de.wikipedia.org/wiki/Schauinslandstra%C3%9Fe",
+   "https://de.wikipedia.org/wiki/Schauinsland"
+  ]
+ },
+ {
+  "slug": "feldbergpass-todtnau",
+  "name": {
+   "en": "Feldberg Pass",
+   "de": "Feldbergpass"
+  },
+  "start": "Todtnau",
+  "startEn": "Todtnau",
+  "region": {
+   "en": "Black Forest",
+   "de": "Schwarzwald"
+  },
+  "country": "DE",
+  "lengthKm": 10.1,
+  "gainM": 591,
+  "avgGradePct": 5.9,
+  "maxGradePct": 10.0,
+  "startAltM": 640,
+  "topAltM": 1231,
+  "kmGrades": [
+   2.0,
+   3.7,
+   3.5,
+   3.4,
+   4.9,
+   4.6,
+   6.2,
+   7.8,
+   8.4,
+   8.9,
+   7.5
+  ],
+  "firstKmLength": 0.1,
+  "sources": [
+   "https://www.cyclingcols.com/col/feldberg-pass",
+   "https://climbfinder.com/en/climbs/feldbergpass-todtnau",
+   "https://climbfinder.com/en/climbs/feldberg-todtnau",
+   "https://mycols.app/en/climb/feldbergpass",
+   "https://de.wikipedia.org/wiki/Feldbergpass"
+  ]
+ },
+ {
+  "slug": "riedbergpass-fischen",
+  "name": {
+   "en": "Riedberg Pass",
+   "de": "Riedbergpass"
+  },
+  "start": "Fischen im Allgäu",
+  "startEn": "Fischen im Allgäu",
+  "region": {
+   "en": "Allgäu",
+   "de": "Allgäu"
+  },
+  "country": "DE",
+  "lengthKm": 8.7,
+  "gainM": 633,
+  "avgGradePct": 7.3,
+  "maxGradePct": 16.3,
+  "startAltM": 774,
+  "topAltM": 1407,
+  "kmGrades": [
+   2.6,
+   3.0,
+   3.2,
+   4.9,
+   10.8,
+   12.4,
+   8.2,
+   8.0,
+   11.0
+  ],
+  "firstKmLength": 0.7,
+  "sources": [
+   "https://www.cyclingcols.com/col/riedberg",
+   "https://climbfinder.com/en/climbs/riedbergpass-fischen",
+   "https://mycols.app/en/climb/riedbergpass-obermaiselstein",
+   "https://de.wikipedia.org/wiki/Riedbergpass"
+  ]
+ }
+]

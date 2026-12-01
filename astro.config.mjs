@@ -6,6 +6,7 @@ import { englishOnlyRoutes } from './src/utils/paths';
 import { guides } from './src/i18n/guides';
 import { vsContent } from './src/i18n/vs';
 import { featurePages } from './src/i18n/features';
+import { calculatorPages } from './src/i18n/calculators';
 
 // Guides, comparison pages and feature pages carry a dateModified in their
 // content maps; surface it as <lastmod> so crawlers can prioritise recently
@@ -19,7 +20,8 @@ const datedEntries = (map, prefix) =>
 const guideLastmod = new Map([
   ...datedEntries(guides, 'guides'),
   ...datedEntries(vsContent, 'vs'),
-  ...datedEntries(featurePages, 'features')
+  ...datedEntries(featurePages, 'features'),
+  ...datedEntries(calculatorPages, 'calculators')
 ]);
 
 // https://astro.build/config

@@ -506,7 +506,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'ftp-vo2max-tracking': {
       datePublished: '2026-07-28',
-      dateModified: '2026-10-17',
+      dateModified: '2026-12-01',
       seoTitle: 'FTP & VO2max Tracking App for Cyclists | ENDURE',
       seoDescription:
         'FTP and VO2max as trends, not single tests. ENDURE models both from your power and heart-rate data, indoor and Strava- or intervals.icu-synced outdoor rides.',
@@ -559,7 +559,9 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       relatedTitle: 'Keep reading',
       related: [
         { href: '/features/lactate-lt1-lt2', label: 'Lactate thresholds alongside your power data' },
-        { href: '/guides/lactate-threshold-training', label: 'Guide: why LT1 and LT2 beat FTP alone' }
+        { href: '/guides/lactate-threshold-training', label: 'Guide: why LT1 and LT2 beat FTP alone' },
+        { href: '/calculators/vo2max', label: 'Calculator: VO2max from a 5-minute test' },
+        { href: '/calculators/power-zones', label: 'Calculator: power zones from your FTP' }
       ],
       ctaTitle: 'Start the trend',
       ctaBody:
@@ -568,7 +570,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'climbing-efficiency': {
       datePublished: '2026-07-28',
-      dateModified: '2026-10-17',
+      dateModified: '2026-12-01',
       seoTitle: 'Climbing Efficiency & VAM Score for Cyclists | ENDURE',
       seoDescription:
         'ENDURE detects the climbs in your outdoor rides automatically and scores how efficiently you turn watts into vertical metres, using your ascent rate (VAM).',
@@ -616,7 +618,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       relatedTitle: 'Keep reading',
       related: [
         { href: '/features/ftp-vo2max-tracking', label: 'FTP and VO2max trends' },
-        { href: '/vs/zwift', label: 'ENDURE as a Zwift alternative' }
+        { href: '/vs/zwift', label: 'ENDURE as a Zwift alternative' },
+        { href: '/calculators/climb-time', label: 'Calculator: your time on Sa Calobra, Alpe d’Huez and 50 more climbs' }
       ],
       ctaTitle: 'Score your climbs',
       ctaBody:
@@ -1045,7 +1048,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'ftp-vo2max-tracking': {
       datePublished: '2026-07-28',
-      dateModified: '2026-10-17',
+      dateModified: '2026-12-01',
       seoTitle: 'FTP- & VO2max-Tracking App für Radsportler | ENDURE',
       seoDescription:
         'FTP und VO2max als Trend statt Einzeltest. ENDURE modelliert beides aus Power- und Herzfrequenzdaten: indoor und Strava- oder intervals.icu-Outdoor-Fahrten.',
@@ -1098,7 +1101,9 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       relatedTitle: 'Weiterlesen',
       related: [
         { href: '/features/lactate-lt1-lt2', label: 'Laktatschwellen neben deinen Leistungsdaten' },
-        { href: '/guides/lactate-threshold-training', label: 'Guide: warum LT1 und LT2 mehr sagen als FTP allein' }
+        { href: '/guides/lactate-threshold-training', label: 'Guide: warum LT1 und LT2 mehr sagen als FTP allein' },
+        { href: '/calculators/vo2max', label: 'Rechner: VO2max aus einem 5-Minuten-Test' },
+        { href: '/calculators/power-zones', label: 'Rechner: Leistungszonen aus deiner FTP' }
       ],
       ctaTitle: 'Starte den Trend',
       ctaBody:
@@ -1107,7 +1112,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'climbing-efficiency': {
       datePublished: '2026-07-28',
-      dateModified: '2026-10-17',
+      dateModified: '2026-12-01',
       seoTitle: 'Climbing Efficiency & VAM-Score für Radsportler | ENDURE',
       seoDescription:
         'ENDURE erkennt Anstiege in deinen Outdoor-Fahrten automatisch und bewertet über die Aufstiegsgeschwindigkeit (VAM), wie effizient du Watt in Höhenmeter umsetzt.',
@@ -1155,7 +1160,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       relatedTitle: 'Weiterlesen',
       related: [
         { href: '/features/ftp-vo2max-tracking', label: 'FTP- und VO2max-Trends' },
-        { href: '/vs/zwift', label: 'ENDURE als Zwift Alternative' }
+        { href: '/vs/zwift', label: 'ENDURE als Zwift Alternative' },
+        { href: '/calculators/climb-time', label: 'Rechner: deine Zeit für Sa Calobra, Alpe d’Huez und 50 weitere Anstiege' }
       ],
       ctaTitle: 'Bewerte deine Anstiege',
       ctaBody:

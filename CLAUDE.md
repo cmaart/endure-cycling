@@ -32,6 +32,16 @@ A feature or guide entry that sets `hero` (an `ArticleImage` from `src/i18n/arti
 
 Every vs, feature and guide entry carries `datePublished` / `dateModified`. They feed a dated `WebPage` / `Article` JSON-LD block, the visible "Updated" line on vs pages and the sitemap `<lastmod>` (see `astro.config.mjs`). Bump `dateModified` whenever the copy changes; a new comparison page needs a route file under both `src/pages/vs/` and `src/pages/de/vs/`, its key in `vsKeys`, a footer label in `translations.ts` and a line in `public/llms.txt`.
 
+### Calculators (/calculators/*)
+
+Seven free calculators (since 2026-12-01) bring search traffic: `cycling-power`, `climb-time`, `gear-ratio`, `power-zones`, `watts-per-kg`, `heart-rate-zones`, `vo2max`, plus the hub `/calculators/`. Decisions are in `docs/calculators-spec.md`; every formula, coefficient and default is sourced in `docs/research/calculators-*.md` and `docs/research/climbs.md`. Do not change a number without a source there.
+
+- Pure logic lives in `src/calculators/*.ts` (no DOM). `physics.ts` is the Martin et al. (1998) power model shared by the power and climb calculators and by the tables computed at build time, so page copy and widget always agree. Numbers quoted in copy were computed with these modules; recompute them when the model or data changes.
+- Copy lives in `src/i18n/calculators/<slug>.ts` (en + de, `CalculatorEntry`), shared strings in `common.ts`, `calculatorPages` / `calculatorKeys` in `index.ts` (feeds the footer column, the hub, guide links, the sitemap lastmod and `llms-full.txt`).
+- Each page is `src/components/calculators/<Name>CalculatorPage.astro` inside `CalculatorShell.astro` (header with units toggle, article, FAQ, sources, download rail, other calculators, `WebApplication` + `FAQPage` JSON-LD). Widgets use the `c-` classes in `src/styles/calculators.css` and the helpers in `src/scripts/calculator-common.ts` (unit preference and a rider profile in `localStorage` key `endure-calc`, share links as query parameters, sticky result bar on phones). Nothing is sent to a server.
+- Climb data: `src/data/climbs.json`, curated from `docs/research/climbs.json` (per-km gradients mostly derived from cyclingcols.com profiles, credited on the page). Silvretta (closed until about 2029) and Puy de Dôme (cyclists only on event days) are left out on purpose.
+- The German power-calculator FAQ is the only place that names kreuzotter.de. Never copy its code or constants.
+
 ### llms.txt and the German redirect
 
 `public/llms.txt` is a hand-maintained index for AI crawlers and lists every public page; add new pages there too. `/llms-full.txt` is generated at build time by `src/pages/llms-full.txt.ts` from the English home FAQ, `features.ts`, `vs.ts` and `guides.ts`, so it needs no hand edits; a new content file (not a new entry) has to be added there. The former `/changelog/` page was removed on 2026-10-28 (`redirects` in `astro.config.mjs` send it to the homepage).

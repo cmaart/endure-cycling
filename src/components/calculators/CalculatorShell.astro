@@ -1,0 +1,165 @@
+---
+/**
+ * Page frame for every /calculators/* page: header with the units toggle, the
+ * widget (default slot), the article with tables computed at build time, FAQ,
+ * method and sources, the download rail and links to the other calculators.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Footer from '../Footer.astro';
+import ArticleAside from '../ArticleAside.astro';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import { calculatorKeys, type CalcTable, type CalculatorContent, type CalculatorKey } from '../../i18n/calculators/types';
+import { calculatorPages } from '../../i18n/calculators';
+import { localeHref, localeUrl, siteUrl } from '../../utils/paths';
+import { sectionId } from '../../i18n/article';
+import '../../styles/calculators.css';
+
+interface Props {
+  lang: 'en' | 'de';
+  calc: CalculatorKey;
+  /** Tables referenced by `section.table`, computed in the page frontmatter. */
+  tables?: Record<string, CalcTable>;
+  /** Show the metric/imperial toggle (not needed for pure physiology calculators). */
+  units?: boolean;
+}
+
+const { lang, calc, tables = {}, units = true } = Astro.props;
+const t: CalculatorContent = calculatorPages[lang][calc];
+const c = calculatorCommon[lang];
+const url = localeUrl(lang, `/calculators/${calc}`);
+const others = calculatorKeys.filter((k) => k !== calc);
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.h1,
+  description: t.seoDescription,
+  url,
+  inLanguage: lang,
+  applicationCategory: 'SportsApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requires JavaScript',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  datePublished: t.datePublished,
+  dateModified: t.dateModified,
+  publisher: { '@type': 'Organization', name: 'ENDURE', url: siteUrl },
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: t.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/<[^>]+>/g, '') } })),
+};
+const sectionTitles = [...t.sections.map((s) => s.title), c.faqTitle, c.methodTitle];
+---
+
+<Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.breadcrumb} breadcrumbParent={{ name: c.root, path: '/calculators' }}>
+  <script type="application/ld+json" set:html={JSON.stringify(appSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+
+  <main class="calc-app pb-8 text-slate-800">
+    <section class="page-container pt-6 md:pt-10">
+      <nav class="text-sm text-slate-500" aria-label="Breadcrumb">
+        <a href={localeHref(lang, '/calculators')} class="hover:text-slate-900">{c.root}</a>
+        <span aria-hidden="true"> / </span>
+        <span>{t.breadcrumb}</span>
+      </nav>
+      <div class="mt-3 mb-6 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+        <div>
+          <h1 class="text-[clamp(34px,4.6vw,52px)] font-bold leading-[1.05] tracking-[-0.025em] text-slate-900">{t.h1}</h1>
+          <p class="mt-3 max-w-[62ch] text-[17px] leading-relaxed text-slate-600">{t.lede}</p>
+        </div>
+        {units && (
+          <div class="c-units justify-self-start md:justify-self-end" role="group" aria-label={c.unitsLabel}>
+            <button type="button" data-c-units="metric" aria-pressed="true">{c.metric}</button>
+            <button type="button" data-c-units="imperial" aria-pressed="false">{c.imperial}</button>
+          </div>
+        )}
+      </div>
+      <slot />
+      <p class="mt-4 text-sm text-slate-500">{c.privacy}</p>
+    </section>
+
+    <section class="page-container mt-16 grid gap-x-16 lg:mt-20 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div class="max-w-3xl">
+        <p class="mb-12 rounded-2xl bg-accent/[0.06] px-6 py-5 text-lg font-medium leading-relaxed">{t.directAnswer}</p>
+
+        <div class="space-y-12">
+          {t.sections.map((s, i) => {
+            const table = s.table ? tables[s.table] : undefined;
+            return (
+              <section id={sectionId(i)} class="scroll-mt-24">
+                <h2 class="mb-4 text-2xl font-bold leading-tight tracking-[-0.02em] text-slate-900 md:text-3xl">{s.title}</h2>
+                <p class="text-[17px] leading-relaxed text-slate-700" set:html={s.body} />
+                {s.bullets && (
+                  <ul class="mt-4 list-disc space-y-2 pl-5 text-[17px] leading-relaxed text-slate-700">
+                    {s.bullets.map((b) => <li set:html={b} />)}
+                  </ul>
+                )}
+                {table && (
+                  <Fragment>
+                    <div class="c-tablewrap">
+                      <table class="c-table">
+                        <thead><tr>{table.head.map((h, j) => <th class:list={[table.numeric?.includes(j) && 'n']}>{h}</th>)}</tr></thead>
+                        <tbody>
+                          {table.rows.map((row) => (
+                            <tr>{row.map((cell, j) => <td class:list={[table.numeric?.includes(j) && 'n']} set:html={cell} />)}</tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                    {table.note && <p class="mt-2 text-sm text-slate-500">{table.note}</p>}
+                  </Fragment>
+                )}
+                {s.after && <p class="mt-4 text-[17px] leading-relaxed text-slate-700" set:html={s.after} />}
+              </section>
+            );
+          })}
+
+          <section id={sectionId(t.sections.length)} class="scroll-mt-24">
+            <h2 class="mb-2 text-2xl font-bold leading-tight tracking-[-0.02em] text-slate-900 md:text-3xl">{c.faqTitle}</h2>
+            <div class="divide-y divide-slate-900/10 border-b border-slate-900/10">
+              {t.faq.map((f, i) => (
+                <details class="group py-1" open={i === 0}>
+                  <summary class="flex cursor-pointer list-none items-start justify-between gap-4 py-4 text-[17px] font-semibold text-slate-900">
+                    <h3 class="font-semibold">{f.q}</h3>
+                    <span class="text-xl leading-none text-accent group-open:hidden" aria-hidden="true">+</span>
+                    <span class="hidden text-xl leading-none text-accent group-open:inline" aria-hidden="true">−</span>
+                  </summary>
+                  <p class="pb-4 text-[17px] leading-relaxed text-slate-700" set:html={f.a} />
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section id={sectionId(t.sections.length + 1)} class="scroll-mt-24">
+            <h2 class="mb-2 text-2xl font-bold leading-tight tracking-[-0.02em] text-slate-900 md:text-3xl">{c.methodTitle}</h2>
+            <p class="mb-4 text-sm text-slate-500">{c.checked}</p>
+            <ul class="space-y-2 text-[15px] leading-snug">
+              {t.sources.map((s) => (
+                <li><a href={s.url} class="text-slate-600 underline decoration-slate-300 underline-offset-[3px] hover:text-slate-900" rel="noopener">{s.label}</a></li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+      <ArticleAside lang={lang} sections={sectionTitles} title={c.railTitle} placement={`calc_${calc}_rail`} />
+    </section>
+
+    <section class="page-container mt-20">
+      <h2 class="mb-5 text-2xl font-bold tracking-[-0.02em] text-slate-900 md:text-3xl">{c.moreTitle}</h2>
+      <div class="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {others.map((k) => {
+          const o = calculatorPages[lang][k];
+          return (
+            <a href={localeHref(lang, `/calculators/${k}`)} class="block rounded-[18px] border border-slate-900/10 bg-white px-5 py-[18px] transition hover:-translate-y-0.5 hover:border-slate-900/35">
+              <span class="block text-[17px] font-semibold text-slate-900">{o.card.title}</span>
+              <span class="mt-1 block text-sm leading-snug text-slate-600">{o.card.body}</span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

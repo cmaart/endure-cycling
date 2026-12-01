@@ -1,0 +1,375 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import { POSITION_KEYS, TYRE_KEYS, powerParts, type Conditions } from '../../calculators/physics';
+import { CLIMBS } from '../../calculators/climb';
+import { fmt } from '../../calculators/units';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang]['climb-time'].ui;
+const c = calculatorCommon[lang];
+const f = (x: number, d: number) => fmt(x, d, lang);
+const nameOf = (cl: (typeof CLIMBS)[number]) => cl.name[lang];
+const startOf = (cl: (typeof CLIMBS)[number]) => (lang === 'en' ? cl.startEn : cl.start);
+const byName = [...CLIMBS].sort((a, b) => nameOf(a).localeCompare(nameOf(b), lang) || startOf(a).localeCompare(startOf(b), lang));
+
+// W/kg behind a VAM at a gradient (70 kg + 8 kg, hoods, race tyres, ρ 1.05), same model as the widget.
+const vamTable: CalcTable = {
+  head: [ui.tGrade, ...[600, 800, 1000, 1200, 1400].map((v) => `${f(v, 0)} m/h`)],
+  numeric: [1, 2, 3, 4, 5],
+  rows: [5, 7, 9, 11].map((g) => {
+    const cnd: Conditions = { cda: 0.36, crr: 0.0032, mass: 78, eta: 0.975, rho: 1.05, theta: Math.atan(g / 100), wind: 0 };
+    return [`${g} %`, ...[600, 800, 1000, 1200, 1400].map((vam) => f(powerParts(cnd, vam / 3600 / Math.sin(cnd.theta)).rider / 70, 2))];
+  }),
+  note: ui.tVamNote,
+};
+const linkClass = 'text-slate-500 underline decoration-slate-300 underline-offset-2 hover:text-slate-900';
+function sourceLinks(urls: string[]): string {
+  return urls.slice(0, 3).map((u, i) => '<a href="' + u + '" rel="noopener" class="' + linkClass + '">' + ui.tSource + ' ' + (i + 1) + '</a>').join(' · ');
+}
+const climbTable: CalcTable = {
+  head: [ui.tClimb, ui.tLength, ui.tGain, ui.tAvg, ui.tMax],
+  numeric: [1, 2, 3, 4],
+  rows: byName.map((cl) => [
+    nameOf(cl) + ' <span class="text-slate-500">' + ui.from.replace('{start}', startOf(cl)) + '</span><br><span class="text-sm">' + sourceLinks(cl.sources) + '</span>',
+    `${f(cl.lengthKm, 1)} km`,
+    `${f(cl.gainM, 0)} m`,
+    `${f(cl.avgGradePct, 1)} %`,
+    cl.maxGradePct ? `${f(cl.maxGradePct, 0)} %` : '–',
+  ]),
+};
+
+const COUNTRY_ORDER = ['ES', 'AT', 'IT', 'FR', 'CH', 'DE'];
+const groups = COUNTRY_ORDER.map((k) => ({ label: ui[k], climbs: byName.filter((cl) => cl.country === k) })).filter((g) => g.climbs.length);
+const widgetData = { lang, ui, climbs: CLIMBS.map((cl) => ({ ...cl, displayName: nameOf(cl), displayStart: startOf(cl), displayRegion: cl.region[lang] })) };
+---
+
+<CalculatorShell lang={lang} calc="climb-time" tables={{ vam: vamTable, climbs: climbTable }}>
+  <div class="c-calc" data-climb-calc>
+    <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+      <div class="c-modes" role="group">
+        <button type="button" data-mode="time" aria-pressed="true">{ui.modeTime}</button>
+        <button type="button" data-mode="power" aria-pressed="false">{ui.modePower}</button>
+      </div>
+
+      <div class="c-grp">
+        <div class="c-f">
+          <label for="cc-climb">{ui.climb}</label>
+          <select id="cc-climb">
+            {groups.map((g) => (
+              <optgroup label={g.label}>
+                {g.climbs.map((cl) => <option value={cl.slug}>{nameOf(cl)} · {ui.from.replace('{start}', startOf(cl))}</option>)}
+              </optgroup>
+            ))}
+            <option value="custom">{ui.custom}</option>
+          </select>
+        </div>
+        <div class="c-climbcard" data-out="card"></div>
+        <div data-custom hidden style="margin-top:14px">
+          <div class="c-seg" role="group">
+            <button type="button" data-cin="gain" aria-pressed="true">{ui.byGain}</button>
+            <button type="button" data-cin="grade" aria-pressed="false">{ui.byGrade}</button>
+          </div>
+          <div class="c-row">
+            <div class="c-f"><label for="cc-clen">{ui.length}</label><div class="c-inp"><input id="cc-clen" inputmode="decimal" /><span class="c-u" data-u="km">km</span></div></div>
+            <div class="c-f" data-cgain><label for="cc-cgain">{ui.gain}</label><div class="c-inp"><input id="cc-cgain" inputmode="decimal" /><span class="c-u" data-u="m">m</span></div></div>
+            <div class="c-f" data-cgrade hidden><label for="cc-cgrade">{ui.avgGrade}</label><div class="c-inp"><input id="cc-cgrade" inputmode="decimal" /><span class="c-u">%</span></div></div>
+            <div class="c-f"><label for="cc-calt">{ui.startAlt}</label><div class="c-inp"><input id="cc-calt" inputmode="decimal" /><span class="c-u" data-u="m">m</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="c-grp">
+        <div class="c-f" data-field="power">
+          <label for="cc-power">{ui.power}</label>
+          <div class="c-slide"><input type="range" id="cc-power-r" min="80" max="500" step="5" aria-label={ui.power} /><div class="c-inp"><input id="cc-power" inputmode="decimal" /><span class="c-u">W</span></div></div>
+        </div>
+        <div class="c-f" data-field="target" hidden>
+          <label for="cc-target">{ui.target}</label>
+          <div class="c-inp"><input id="cc-target" inputmode="numeric" placeholder="45:00" /><span class="c-u">h:mm:ss</span></div>
+          <p class="c-hint">{ui.targetHint}</p>
+        </div>
+      </div>
+
+      <div class="c-grp">
+        <h3>{ui.riderBike}</h3>
+        <div class="c-row">
+          <div class="c-f"><label for="cc-rider">{ui.weight}</label><div class="c-inp"><input id="cc-rider" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+          <div class="c-f"><label for="cc-height">{ui.height}</label><div class="c-inp"><input id="cc-height" inputmode="decimal" /><span class="c-u" data-u="cm">cm</span></div></div>
+          <div class="c-f"><label for="cc-bike">{ui.bikeWeight}</label><div class="c-inp"><input id="cc-bike" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+          <div class="c-f"><label for="cc-pos">{ui.position}</label><select id="cc-pos">{POSITION_KEYS.map((k) => <option value={k}>{ui[`pos_${k}`]}</option>)}</select></div>
+        </div>
+      </div>
+
+      <details class="c-adv">
+        <summary>{c.advanced}</summary>
+        <div class="c-row">
+          <div class="c-f"><label for="cc-temp">{ui.temp}</label><div class="c-inp"><input id="cc-temp" inputmode="decimal" /><span class="c-u" data-u="c">°C</span></div></div>
+          <div class="c-f"><label for="cc-tyre">{ui.tyre}</label><select id="cc-tyre">{TYRE_KEYS.map((k) => <option value={k}>{ui[`tyre_${k}`]}</option>)}</select></div>
+          <div class="c-f"><label for="cc-wind">{ui.wind}</label><div class="c-inp"><input id="cc-wind" inputmode="decimal" /><span class="c-u" data-u="kmh">km/h</span></div></div>
+          <div class="c-f"><label for="cc-cda">{ui.customCda}</label><div class="c-inp"><input id="cc-cda" inputmode="decimal" placeholder={ui.fromPosition} /><span class="c-u">m²</span></div></div>
+        </div>
+        <p class="c-derived" data-out="derived"></p>
+      </details>
+    </form>
+
+    <div class="c-result" data-c-result aria-live="polite">
+      <p class="c-rlabel" data-out="label"></p>
+      <p class="c-big"><b data-out="big">–</b><span data-out="unit">min</span></p>
+      <p class="c-note" data-out="note">{ui.note}</p>
+      <div class="c-stats" data-out="stats"></div>
+      <p class="c-h4">{ui.tableTitle}</p>
+      <table class="c-ptab"><tbody data-out="ptab"></tbody></table>
+      <p class="c-insight" data-out="insight"></p>
+      <div class="c-acts">
+        <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+        <button type="button" class="c-btn" data-reset>{c.reset}</button>
+        <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+      </div>
+      <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+      <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+    </div>
+  </div>
+
+  <div class="c-panel c-band">
+    <h2 data-out="p-title">{ui.profileTitle}</h2>
+    <p data-out="p-sub"></p>
+    <div class="c-fig" data-pfig><svg role="img" aria-label={ui.profileTitle}></svg></div>
+    <div class="c-keyrow" data-out="pkey"></div>
+  </div>
+
+  <div class="c-panel c-band">
+    <h2 data-out="g-title"></h2>
+    <p>{ui.gradeSub}</p>
+    <div class="c-fig" data-gfig><svg role="img" aria-label={ui.gradeTitle.replace('{p} W', '')}></svg></div>
+  </div>
+
+  <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+  <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+</CalculatorShell>
+
+<script>
+  import { POSITION_KEYS, TYRE_KEYS, conditions, speedFor, type PositionKey, type TyreKey, type RiderSetup } from '../../calculators/physics';
+  import { segments, rideClimb, powerForTime, tempAt, type Climb, type RideResult } from '../../calculators/climb';
+  import { fmt, fromDisplay, hms, parseNumber, parseTime, speedDisplay, toDisplay, unitLabel, type Units, type UnitKind } from '../../calculators/units';
+  import { esc, initShare, initSticky, initUnits, loadProfile, numParam, oneOf, saveProfile, setFill, sharedParams } from '../../scripts/calculator-common';
+
+  type C = Climb & { displayName: string; displayStart: string; displayRegion: string };
+  const root = document.querySelector<HTMLElement>('[data-climb-calc]');
+  const dataEl = document.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui, climbs } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string>; climbs: C[] };
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const tpl = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+    const dur = (t: number) => `${hms(t)} ${t >= 3600 ? ui.unitH : ui.unitMin}`;
+
+    const custom: C = { slug: 'custom', name: { en: '', de: '' }, displayName: '', displayStart: '', displayRegion: '', start: '', startEn: '', region: { en: '', de: '' }, country: '', lengthKm: 10, gainM: 700, avgGradePct: 7, startAltM: 500, topAltM: 1200, kmGrades: null, sources: [] };
+    type Mode = 'time' | 'power';
+    interface State extends RiderSetup { mode: Mode; slug: string; power: number; target: number; cin: 'gain' | 'grade' }
+    const DEF: State = { mode: 'time', slug: 'sa-calobra', power: 220, target: 2700, rider: 75, height: 178, bike: 8.5, pos: 'hoods', tyre: 'race', surface: 'smooth', drive: 'der', grade: 0, wind: 0, temp: 20, alt: 0, cda: 0, cin: 'gain' };
+    const profile = loadProfile();
+    let s: State = { ...DEF, rider: profile.rider ?? DEF.rider, height: profile.height ?? DEF.height };
+    let units: Units = 'metric';
+    const q = sharedParams();
+    s.mode = oneOf(q, 'm', ['time', 'power'] as const) ?? s.mode;
+    s.slug = oneOf(q, 'c', [...climbs.map((c) => c.slug), 'custom']) ?? s.slug;
+    s.power = numParam(q, 'p', 30, 1500) ?? s.power;
+    s.target = numParam(q, 't', 60, 36000) ?? s.target;
+    s.rider = numParam(q, 'kg', 30, 200) ?? s.rider;
+    s.height = numParam(q, 'cm', 120, 220) ?? s.height;
+    s.bike = numParam(q, 'bike', 3, 40) ?? s.bike;
+    s.pos = oneOf(q, 'pos', POSITION_KEYS) ?? s.pos;
+    s.tyre = oneOf(q, 'tyre', TYRE_KEYS) ?? s.tyre;
+    s.temp = numParam(q, 'temp', -20, 45) ?? s.temp;
+    if (s.slug === 'custom') {
+      custom.lengthKm = numParam(q, 'len', 0.1, 100) ?? custom.lengthKm;
+      custom.gainM = numParam(q, 'gain', 0, 4000) ?? custom.gainM;
+      custom.startAltM = numParam(q, 'alt', -400, 5000) ?? custom.startAltM;
+    }
+    const climbOf = (slug: string) => (slug === 'custom' ? custom : climbs.find((c) => c.slug === slug) ?? climbs[0]);
+
+    const FIELDS: { id: 'power' | 'rider' | 'height' | 'bike' | 'temp' | 'wind'; u: UnitKind | null; d: number }[] = [
+      { id: 'power', u: null, d: 0 }, { id: 'rider', u: 'kg', d: 1 }, { id: 'height', u: 'cm', d: 0 }, { id: 'bike', u: 'kg', d: 1 }, { id: 'temp', u: 'c', d: 0 }, { id: 'wind', u: 'kmh', d: 0 },
+    ];
+    const disp = (x: number, u: UnitKind | null) => (u ? toDisplay(x, u, units) : x);
+    const fieldText = (x: number, u: UnitKind | null, d: number) => { const v = disp(x, u); return f(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : d); };
+    const avgGrade = (cl: C) => (100 * cl.gainM) / Math.sqrt(Math.max(1, (cl.lengthKm * 1000) ** 2 - cl.gainM ** 2));
+    const setTxt = (id: string, v: string) => { const el = $<HTMLInputElement>(id); if (document.activeElement !== el) el.value = v; };
+
+    function fillFields() {
+      for (const fd of FIELDS) setTxt(`#cc-${fd.id}`, fieldText(s[fd.id] as number, fd.u, fd.d));
+      setTxt('#cc-target', hms(s.target));
+      $<HTMLInputElement>('#cc-cda').value = s.cda ? f(s.cda, 3) : '';
+      $<HTMLSelectElement>('#cc-climb').value = s.slug;
+      $<HTMLSelectElement>('#cc-pos').value = s.pos;
+      $<HTMLSelectElement>('#cc-tyre').value = s.tyre;
+      setTxt('#cc-clen', f(toDisplay(custom.lengthKm, 'km', units), 1));
+      setTxt('#cc-cgain', f(toDisplay(custom.gainM, 'm', units), 0));
+      setTxt('#cc-cgrade', f(avgGrade(custom), 1));
+      setTxt('#cc-calt', f(toDisplay(custom.startAltM, 'm', units), 0));
+      root!.querySelectorAll<HTMLElement>('[data-u]').forEach((el) => (el.textContent = unitLabel(el.dataset.u as UnitKind, units)));
+      const r = $<HTMLInputElement>('#cc-power-r'); r.value = String(s.power); setFill(r);
+    }
+
+    let last: { r: RideResult | null; P: number; cl: C } | null = null;
+    function render() {
+      const cl = climbOf(s.slug);
+      root!.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
+      root!.querySelectorAll<HTMLElement>('[data-cin]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cin === s.cin)));
+      $<HTMLElement>('[data-cgain]').hidden = s.cin !== 'gain';
+      $<HTMLElement>('[data-cgrade]').hidden = s.cin !== 'grade';
+      $<HTMLElement>('[data-field="power"]').hidden = s.mode !== 'time';
+      $<HTMLElement>('[data-field="target"]').hidden = s.mode !== 'power';
+      $<HTMLElement>('[data-custom]').hidden = s.slug !== 'custom';
+      out('card').hidden = s.slug === 'custom';
+
+      if (s.slug !== 'custom') {
+        const meta = [cl.kmGrades ? ui.perKm : ui.avgOnly];
+        if (cl.maxGradePct) meta.push(tpl(ui.maxGrade, { g: f(cl.maxGradePct, 0) }));
+        if (cl.kmGrades?.some((g) => g < 0)) meta.push(ui.withDescents);
+        meta.push(tpl(ui.nSources, { n: String(cl.sources.length) }));
+        const fact = (k: string, v: string) => `<div><small>${esc(k)}</small><span>${esc(v)}</span></div>`;
+        out('card').innerHTML = `<b>${esc(cl.displayName)}</b><span class="c-where">${esc(tpl(ui.from, { start: cl.displayStart }))} · ${esc(cl.displayRegion)}</span>
+          <div class="c-facts">${fact(ui.facts_len, `${f(toDisplay(cl.lengthKm, 'km', units), 1)} ${unitLabel('km', units)}`)}${fact(ui.facts_gain, `${f(toDisplay(cl.gainM, 'm', units), 0)} ${unitLabel('m', units)}`)}${fact(ui.facts_avg, `${f(cl.avgGradePct, 1)} %`)}${fact(ui.summit, `${f(toDisplay(cl.topAltM, 'm', units), 0)} ${unitLabel('m', units)}`)}</div>
+          <p class="c-srcline">${esc(meta.join(' · '))}</p>`;
+      }
+
+      const segs = segments(cl);
+      const P = s.mode === 'time' ? s.power : powerForTime(s, segs, s.target);
+      const r = Number.isFinite(P) ? rideClimb(s, segs, P) : null;
+      const t = r ? r.time : NaN;
+      const label = s.mode === 'time' ? (s.slug === 'custom' ? ui.resultTimeCustom : tpl(ui.resultTime, { name: cl.displayName })) : tpl(ui.resultPower, { t: hms(s.target) });
+      const big = s.mode === 'time' ? hms(t) : Number.isFinite(P) ? f(Math.round(P), 0) : '–';
+      const unit = s.mode === 'time' ? (t >= 3600 ? ui.unitH : ui.unitMin) : 'W';
+      out('label').textContent = label; out('big').textContent = big; out('unit').textContent = unit;
+      out('s-label').textContent = label; out('s-big').textContent = `${big} ${unit}`;
+      out('s-side').textContent = Number.isFinite(P) ? `${Math.round(P)} W · ${f(P / s.rider, 1)} W/kg` : '';
+      out('note').textContent = Number.isFinite(P) ? ui.note : ui.noteImpossible;
+      const v = r ? (cl.lengthKm * 1000) / t : NaN;
+      const stats: [string, string][] = [[ui.avgSpeed, r ? `${f(speedDisplay(v, units), 1)} ${units === 'metric' ? 'km/h' : 'mph'}` : '–'], [ui.vam, r ? `${f((r.gain * 3600) / t, 0)} m/h` : '–'], [ui.wkg, Number.isFinite(P) ? f(P / s.rider, 2) : '–']];
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+
+      const own = Number.isFinite(P) ? Math.round(P) : null;
+      const steps = [150, 200, 250, 300, 350].filter((w) => w !== own).concat(own ? [own] : []).sort((a, b) => a - b);
+      out('ptab').innerHTML = steps.map((w) => `<tr class="${w === own ? 'me' : ''}"><td>${w} W${w === own ? ` (${esc(ui.you)})` : ''}</td><td class="c-dim">${f(w / s.rider, 1)} W/kg</td><td>${hms(rideClimb(s, segs, w).time)}</td></tr>`).join('');
+      out('insight').textContent = r ? tpl(ui.insight, { kg: dur(t - rideClimb({ ...s, rider: s.rider - 2 }, segs, P).time), w: dur(t - rideClimb(s, segs, P + 10).time) }) : '';
+      const c0 = conditions(s, { alt: cl.startAltM }), c1 = conditions(s, { alt: cl.startAltM + cl.gainM, temp: tempAt(s.temp, cl.startAltM, cl.startAltM + cl.gainM) });
+      out('derived').textContent = tpl(ui.derived, { cda: f(c0.cda, 3), rho1: f(c0.rho, 3), rho2: f(c1.rho, 3), m: `${f(toDisplay(c0.mass, 'kg', units), 1)} ${unitLabel('kg', units)}` });
+      out('p-title').textContent = s.slug === 'custom' ? ui.profileTitle : tpl(ui.profileTitleNamed, { name: cl.displayName });
+      out('p-sub').textContent = cl.kmGrades ? tpl(ui.profileSub, { p: String(Math.round(P || 0)) }) : tpl(ui.profileSubAvg, { g: f(avgGrade(cl), 1) });
+      out('g-title').textContent = tpl(ui.gradeTitle, { p: `${Math.round(P || 0)} ` }).replace(/\s+W/, ' W');
+      last = { r, P, cl };
+      drawProfile(); drawGrade();
+    }
+
+    const RAMP: [number, string, string][] = [[3, '#EFD9CD', '< 3 %'], [6, '#E2A584', '3–6 %'], [9, '#C2552B', '6–9 %'], [12, '#7E3317', '9–12 %'], [99, '#16181D', '> 12 %']];
+    const colOf = (g: number) => (RAMP.find((x) => g < x[0]) ?? RAMP[RAMP.length - 1])[1];
+    out('pkey').innerHTML = RAMP.map((x) => `<span><i style="background:${x[1]}"></i>${x[2]}</span>`).join('');
+
+    const pfig = $<HTMLElement>('[data-pfig]'), psvg = pfig.querySelector('svg')!;
+    function drawProfile() {
+      const W = pfig.clientWidth, H = pfig.clientHeight;
+      if (!W || !last?.r) { psvg.innerHTML = ''; return; }
+      const sp = last.r.splits, L = sp.reduce((a, x) => a + x.len, 0);
+      const narrow = W < 560, m = { l: 50, r: 16, t: 34, b: 44 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const a0 = sp[0].alt0, a1 = sp[sp.length - 1].alt1, lo = Math.min(...sp.map((x) => Math.min(x.alt0, x.alt1))), span = Math.max(50, a1 - lo);
+      let base = Math.floor((lo - span * 0.15) / 100) * 100;
+      if (lo >= 0 && base < 0) base = 0;
+      const top = Math.max(a1, ...sp.map((x) => x.alt1)) + span * 0.12;
+      const X = (d: number) => m.l + (d / L) * pw, Y = (a: number) => m.t + ph - ((a - base) / (top - base)) * ph;
+      let o = '';
+      const stepA = span > 1200 ? 500 : span > 500 ? 200 : 100;
+      for (let a = Math.ceil(base / stepA) * stepA; a <= top; a += stepA) o += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(a)}" y2="${Y(a)}" stroke="#EDEDE9"/><text x="${m.l - 8}" y="${Y(a) + 4}" text-anchor="end">${f(toDisplay(a, 'm', units), 0)}</text>`;
+      const blockW = pw / sp.length, every = blockW < 22 ? Math.ceil(22 / blockW) : 1;
+      let d = 0;
+      sp.forEach((g, i) => {
+        const x0 = X(d), x1 = X(d + g.len); d += g.len;
+        o += `<path d="M${x0} ${Y(base)} L${x0} ${Y(g.alt0)} L${x1} ${Y(g.alt1)} L${x1} ${Y(base)} Z" fill="${colOf(g.grade)}" stroke="#fff" stroke-width="1"/>`;
+        const lowTop = Y(Math.min(g.alt0, g.alt1));
+        if (sp.length > 1 && i % every === 0 && x1 - x0 > 18 && Y(base) - lowTop > 24) o += `<text x="${(x0 + x1) / 2}" y="${Math.min(lowTop + 18, Y(base) - 6)}" text-anchor="middle" style="font-size:12px;font-weight:600;stroke:none;fill:${g.grade < 6 ? '#16181D' : '#fff'}">${f(g.grade, Math.abs(g.grade) < 10 ? 1 : 0)}</text>`;
+      });
+      const unitM = units === 'metric' ? 1000 : 1609.344, Lu = L / unitM;
+      const tickEvery = (Lu > 24 ? 5 : Lu > 12 ? 2 : 1) * (narrow ? 2 : 1);
+      const timeAt = (dist: number) => { let d0 = 0, t0 = 0; for (const g of sp) { if (dist <= d0 + g.len) return t0 + ((dist - d0) / g.len) * g.dt; d0 += g.len; t0 = g.t; } return t0; };
+      for (let k = tickEvery; k < Lu - tickEvery * 0.4; k += tickEvery) {
+        const x = X(k * unitM);
+        o += `<line x1="${x}" x2="${x}" y1="${Y(base)}" y2="${Y(base) + 5}" stroke="#9DA0A6"/><text x="${x}" y="${H - m.b + 18}" text-anchor="middle">${k}</text><text x="${x}" y="${H - m.b + 34}" text-anchor="middle" style="fill:#16181D;font-size:12px">${hms(timeAt(k * unitM))}</text>`;
+      }
+      o += `<text x="${m.l}" y="${H - m.b + 18}">${units === 'metric' ? ui.axisKm : ui.axisMi}</text><text x="${m.l}" y="${H - m.b + 34}" style="font-size:12px">${esc(ui.axisTime)}</text>`;
+      o += `<circle cx="${X(L)}" cy="${Y(a1)}" r="5" fill="#C2552B" stroke="#fff" stroke-width="2"/><text x="${X(L) - 10}" y="${Y(a1) - 12}" text-anchor="end" style="fill:#16181D;font-weight:600">${esc(tpl(ui.summitLabel, { alt: `${f(toDisplay(a1, 'm', units), 0)} ${unitLabel('m', units)}`, t: hms(last.r.time) }))}</text>`;
+      psvg.innerHTML = o;
+      void a0;
+    }
+
+    const gfig = $<HTMLElement>('[data-gfig]'), gsvg = gfig.querySelector('svg')!;
+    function drawGrade() {
+      const W = gfig.clientWidth, H = gfig.clientHeight;
+      if (!W || !last || !Number.isFinite(last.P)) { gsvg.innerHTML = ''; return; }
+      const narrow = W < 560, m = { l: 44, r: narrow ? 64 : 84, t: 18, b: 40 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const P = last.P, gMax = 16, alt = last.cl.startAltM + last.cl.gainM / 2;
+      const curve = (w: number) => { const pts: [number, number][] = []; for (let g = 0; g <= gMax + 1e-9; g += 0.25) pts.push([g, speedDisplay(speedFor(conditions(s, { grade: g, alt }), w), units)]); return pts; };
+      const lines = [{ w: P - 50, cur: false }, { w: P + 50, cur: false }, { w: P, cur: true }].filter((l) => l.w > 30).map((l) => ({ ...l, pts: curve(l.w) }));
+      const yMax = Math.ceil(Math.max(...lines.flatMap((l) => l.pts.map((p) => p[1]))) / 5) * 5;
+      const X = (g: number) => m.l + (g / gMax) * pw, Y = (v: number) => m.t + ph - (v / yMax) * ph;
+      let o = '';
+      for (let v = 0; v <= yMax; v += 5) { if (narrow && v % 10) continue; o += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E5E5E1"/><text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`; }
+      for (let g = 0; g <= gMax; g += narrow ? 4 : 2) o += `<text x="${X(g)}" y="${H - m.b + 20}" text-anchor="middle">${g} %</text>`;
+      o += `<text x="${m.l + 4}" y="${m.t + 10}">${units === 'metric' ? 'km/h' : 'mph'}</text>`;
+      const ag = Math.min(gMax, avgGrade(last.cl));
+      o += `<rect x="${X(ag) - 1}" y="${m.t}" width="2" height="${ph}" fill="#C2552B" opacity=".25"/><text x="${X(ag) + 6}" y="${m.t + 12}" style="fill:#A84620;font-weight:600">${esc(tpl(ui.avgMark, { g: f(avgGrade(last.cl), 1) }))}</text>`;
+      lines.forEach((l) => (o += `<path d="M${l.pts.map((p) => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' L')}" fill="none" stroke="${l.cur ? '#C2552B' : '#CBCCC8'}" stroke-width="${l.cur ? 3 : 1.6}"/>`));
+      const labs = lines.map((l) => ({ l, y: Y(l.pts[l.pts.length - 1][1]) })).sort((a, b) => a.y - b.y);
+      for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 16) labs[k].y = labs[k - 1].y + 16;
+      labs.forEach((a) => (o += `<text x="${m.l + pw + 8}" y="${a.y + 4}" style="fill:${a.l.cur ? '#C2552B' : '#5F646D'};font-weight:${a.l.cur ? 600 : 400}">${Math.round(a.l.w)} W</text>`));
+      const vAvg = speedDisplay(speedFor(conditions(s, { grade: ag, alt }), P), units);
+      o += `<circle cx="${X(ag)}" cy="${Y(vAvg)}" r="6" fill="#C2552B" stroke="#fff" stroke-width="2"/><text x="${X(ag) + 12}" y="${Y(vAvg) - 10}" style="fill:#16181D;font-weight:600">${f(vAvg, 1)} ${units === 'metric' ? 'km/h' : 'mph'}</text>`;
+      gsvg.innerHTML = o;
+    }
+    const ro = new ResizeObserver(() => { drawProfile(); drawGrade(); });
+    ro.observe(pfig); ro.observe(gfig);
+
+    // Events
+    for (const fd of FIELDS) {
+      const el = $<HTMLInputElement>(`#cc-${fd.id}`);
+      el.addEventListener('input', () => {
+        const x = parseNumber(el.value);
+        if (!Number.isFinite(x)) return;
+        s[fd.id] = fd.u ? fromDisplay(x, fd.u, units) : x;
+        if (fd.id === 'rider' || fd.id === 'height') saveProfile({ [fd.id]: s[fd.id] });
+        const r = $<HTMLInputElement>('#cc-power-r'); r.value = String(s.power); setFill(r);
+        render();
+      });
+      el.addEventListener('blur', fillFields);
+    }
+    for (const id of ['#cc-target', '#cc-clen', '#cc-cgain', '#cc-cgrade', '#cc-calt']) $<HTMLInputElement>(id).addEventListener('blur', fillFields);
+    $<HTMLInputElement>('#cc-power-r').addEventListener('input', (e) => { s.power = Number((e.target as HTMLInputElement).value); setFill(e.target as HTMLInputElement); setTxt('#cc-power', String(s.power)); render(); });
+    $<HTMLInputElement>('#cc-target').addEventListener('input', (e) => { const x = parseTime((e.target as HTMLInputElement).value); if (x > 60) { s.target = x; render(); } });
+    $<HTMLSelectElement>('#cc-climb').addEventListener('change', (e) => { s.slug = (e.target as HTMLSelectElement).value; render(); });
+    $<HTMLSelectElement>('#cc-pos').addEventListener('change', (e) => { s.pos = (e.target as HTMLSelectElement).value as PositionKey; render(); });
+    $<HTMLSelectElement>('#cc-tyre').addEventListener('change', (e) => { s.tyre = (e.target as HTMLSelectElement).value as TyreKey; render(); });
+    $<HTMLInputElement>('#cc-cda').addEventListener('input', (e) => { const x = parseNumber((e.target as HTMLInputElement).value); s.cda = x >= 0.1 && x <= 1.2 ? x : 0; render(); });
+    const cnum = (id: string, fn: (x: number) => void) => $<HTMLInputElement>(id).addEventListener('input', (e) => { const x = parseNumber((e.target as HTMLInputElement).value); if (Number.isFinite(x)) { fn(x); render(); } });
+    const syncTop = () => { custom.topAltM = custom.startAltM + custom.gainM; custom.avgGradePct = avgGrade(custom); };
+    cnum('#cc-clen', (x) => { if (x > 0) { custom.lengthKm = fromDisplay(x, 'km', units); custom.gainM = Math.min(custom.gainM, custom.lengthKm * 400); syncTop(); } });
+    cnum('#cc-cgain', (x) => { if (x >= 0) { custom.gainM = Math.min(fromDisplay(x, 'm', units), custom.lengthKm * 400); syncTop(); } });
+    cnum('#cc-cgrade', (x) => { custom.gainM = custom.lengthKm * 1000 * Math.sin(Math.atan(Math.max(0, Math.min(40, x)) / 100)); syncTop(); });
+    cnum('#cc-calt', (x) => { custom.startAltM = fromDisplay(x, 'm', units); syncTop(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+      s.mode = b.dataset.mode as Mode;
+      if (s.mode === 'power') s.target = Math.round(rideClimb(s, segments(climbOf(s.slug)), s.power).time / 60) * 60;
+      fillFields(); render();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-cin]').forEach((b) => b.addEventListener('click', () => { s.cin = b.dataset.cin as 'gain' | 'grade'; fillFields(); render(); }));
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => { s = { ...DEF }; fillFields(); render(); });
+    initShare(root, () => ({ m: s.mode, c: s.slug, p: Math.round(s.power), t: Math.round(s.target), kg: +s.rider.toFixed(1), cm: Math.round(s.height), bike: +s.bike.toFixed(1), pos: s.pos, tyre: s.tyre, temp: Math.round(s.temp), ...(s.slug === 'custom' ? { len: +custom.lengthKm.toFixed(2), gain: Math.round(custom.gainM), alt: Math.round(custom.startAltM) } : {}) }));
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    initUnits((u) => { units = u; fillFields(); render(); });
+  }
+</script>

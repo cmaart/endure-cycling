@@ -1,0 +1,367 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import {
+  SWEET_SPOT_PCT, T8_SECOND_DEFAULT, TESTS, TEST_KEYS, ZONE_KEYS,
+  ftpFromTest, powerZones, roundW, sweetSpot, zonePctLabel, zoneWattLabel,
+} from '../../calculators/zones';
+import { localeHref } from '../../utils/paths';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang]['power-zones'].ui;
+const c = calculatorCommon[lang];
+const tpl = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+const ssPct = `${SWEET_SPOT_PCT[0]}–${SWEET_SPOT_PCT[1]} %`;
+
+// Reference tables, computed with the same module the widget uses.
+const ftps = [200, 250, 300];
+const zoneRow = (i: number) => [
+  `Z${i + 1} ${ui[ZONE_KEYS[i]]}`,
+  zonePctLabel(ZONE_KEYS[i]) ?? ui.z7Pct,
+  ...ftps.map((w) => zoneWattLabel(powerZones(w)[i]) ?? ui.allOut),
+];
+const ssRow = [`<em>${ui.sweetSpot}</em>`, ssPct, ...ftps.map((w) => { const [a, b] = sweetSpot(w); return `${a}–${b} W`; })];
+const tables: Record<string, CalcTable> = {
+  zones: {
+    head: [ui.tZone, ui.tPct, ...ftps.map((w) => tpl(ui.tFtpAt, { w }))],
+    numeric: [1, 2, 3, 4],
+    rows: [zoneRow(0), zoneRow(1), zoneRow(2), ssRow, zoneRow(3), zoneRow(4), zoneRow(5), zoneRow(6)],
+    note: ui.tZonesNote,
+  },
+  tests: {
+    head: [ui.tTest, ui.tFormula, ui.tExample, ui.tFtp],
+    numeric: [2, 3],
+    rows: TEST_KEYS.map((k) => [
+      ui[k],
+      ui[`f_${k}`],
+      k === 't8' ? `${TESTS.t8.def} W / ${T8_SECOND_DEFAULT} W` : `${TESTS[k].def} W`,
+      `${roundW(ftpFromTest(k, TESTS[k].def, k === 't8' ? T8_SECOND_DEFAULT : undefined))} W`,
+    ]),
+  },
+};
+const links = { wkg: localeHref(lang, '/calculators/watts-per-kg') };
+const widgetData = { lang, ui, links };
+---
+
+<CalculatorShell lang={lang} calc="power-zones" tables={tables} units={false}>
+  <div class="c-calc" data-zones-calc>
+    <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+      <div class="c-modes" role="group">
+        <button type="button" data-mode="ftp" aria-pressed="true">{ui.modeFtp}</button>
+        <button type="button" data-mode="test" aria-pressed="false">{ui.modeTest}</button>
+      </div>
+
+      <div class="c-grp">
+        <div data-field="ftp">
+          <div class="c-f">
+            <label for="pz-ftp">{ui.ftp}</label>
+            <div class="c-slide"><input type="range" id="pz-ftp-r" min="100" max="450" step="1" aria-label={ui.ftp} /><div class="c-inp"><input id="pz-ftp" inputmode="decimal" /><span class="c-u">W</span></div></div>
+            <p class="c-hint">{ui.ftpHint}</p>
+          </div>
+        </div>
+        <div data-field="test" hidden>
+          <h3>{ui.testTitle}</h3>
+          <div class="c-chips pz-tests">
+            {TEST_KEYS.map((k) => (
+              <button type="button" class="c-chip" data-test={k} aria-pressed="false">
+                <b>{ui[k]}</b>
+                <small>{ui[`${k}Hint`]}</small>
+              </button>
+            ))}
+          </div>
+          <div class="c-f" style="margin-top:18px">
+            <label for="pz-p" id="pz-p-l" data-out="p-label">{ui.p_t20}</label>
+            <div class="c-slide"><input type="range" id="pz-p-r" step="1" aria-labelledby="pz-p-l" /><div class="c-inp"><input id="pz-p" inputmode="decimal" /><span class="c-u">W</span></div></div>
+          </div>
+          <div class="c-f" data-field="p2" hidden>
+            <label for="pz-p2">{ui.p2_t8}</label>
+            <div class="c-slide"><input type="range" id="pz-p2-r" step="1" aria-label={ui.p2_t8} /><div class="c-inp"><input id="pz-p2" inputmode="decimal" /><span class="c-u">W</span></div></div>
+          </div>
+          <p class="c-hint" data-out="test-hint"></p>
+        </div>
+      </div>
+
+      <div class="c-grp">
+        <div class="c-f">
+          <label for="pz-kg">{ui.weight}</label>
+          <div class="c-inp"><input id="pz-kg" inputmode="decimal" placeholder={ui.optional} /><span class="c-u" data-u="kg">kg</span></div>
+          <p class="c-hint">{ui.weightHint}</p>
+        </div>
+      </div>
+    </form>
+
+    <div class="c-result" data-c-result aria-live="polite">
+      <p class="c-rlabel" data-out="label">{ui.resultFtp}</p>
+      <p class="c-big"><b data-out="big">–</b><span>W</span></p>
+      <p class="c-note" data-out="note">{ui.noteFtp}</p>
+      <div class="c-stats" data-out="stats"></div>
+      <p class="c-h4">{ui.zonesTitle}</p>
+      <div class="pz-bar" data-out="bar" aria-hidden="true"></div>
+      <ul class="pz-list" data-out="list"></ul>
+      <p class="c-insight" data-out="insight"></p>
+      <p class="pz-link"><a data-out="wkg-link" href={links.wkg}>{ui.toWkg}</a></p>
+      <div class="c-acts">
+        <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+        <button type="button" class="c-btn" data-reset>{c.reset}</button>
+        <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+      </div>
+      <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+      <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+    </div>
+  </div>
+
+  <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+  <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+</CalculatorShell>
+
+<style is:global>
+  .pz-tests { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pz-tests .c-chip { padding: 12px 14px; }
+  .pz-bar { position: relative; padding-top: 26px; container-type: inline-size; }
+  .pz-sslab { position: absolute; top: 0; transform: translateX(-50%); font: 600 12px var(--font-sans); color: var(--c-ink); white-space: nowrap; }
+  .pz-track { position: relative; height: 34px; }
+  .pz-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font: 600 12px var(--font-sans); color: var(--c-ink); box-shadow: inset -2px 0 0 var(--c-surface); overflow: hidden; }
+  .pz-seg.dk { color: #fff; }
+  .pz-seg.first { border-radius: 8px 0 0 8px; }
+  .pz-seg.z7 { border-radius: 8px; box-shadow: none; }
+  .pz-ss { position: absolute; top: -9px; height: 7px; border: 2px solid var(--c-ink); border-bottom: 0; border-radius: 3px 3px 0 0; pointer-events: none; }
+  .pz-ticks { position: relative; height: 20px; margin-top: 10px; font: 12px var(--font-sans); color: var(--c-ink2); font-variant-numeric: tabular-nums; }
+  .pz-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  @container (max-width: 420px) {
+    .pz-ticks { height: 36px; }
+    .pz-ticks span.alt { top: 16px; }
+  }
+  .pz-list { list-style: none; margin: 12px 0 0; padding: 0; }
+  .pz-list li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--c-line); }
+  .pz-list li:last-child { border-bottom: 0; }
+  .pz-list i { width: 12px; height: 12px; border-radius: 3px; }
+  .pz-list b { display: block; font-size: 15px; font-weight: 600; color: var(--c-ink); line-height: 1.3; }
+  .pz-list small { display: block; font-size: 13px; color: var(--c-mute); line-height: 1.35; }
+  .pz-vals { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pz-list li.ss i { background: transparent; border: 2px solid var(--c-ink); border-radius: 4px; }
+  .pz-list li.ss { background: var(--c-soft); border-radius: 10px; padding-inline: 10px; margin-inline: -10px; border-bottom-color: transparent; }
+  .pz-link { margin: 14px 0 0; font-size: 14px; }
+  .pz-link a { color: var(--c-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--c-accent); text-underline-offset: 3px; }
+</style>
+
+<script>
+  import {
+    FTP_MAX, FTP_MIN, FTP_WARN, SWEET_SPOT_PCT, T8_SECOND_DEFAULT, TESTS, TEST_KEYS, ZONE_COLORS, ZONE_KEYS, ZONE_UPPER_PCT,
+    ftpEightAveraged, ftpFromTest, powerZones, roundW, sweetSpot, zonePctLabel, zoneWattLabel, type TestKey,
+  } from '../../calculators/zones';
+  import { fmt, fromDisplay, parseNumber, toDisplay, unitLabel, type Units } from '../../calculators/units';
+  import { esc, getUnits, initShare, initSticky, loadProfile, numParam, oneOf, saveProfile, setFill, sharedParams } from '../../scripts/calculator-common';
+
+  const root = document.querySelector<HTMLElement>('[data-zones-calc]');
+  const dataEl = document.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui, links } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string>; links: { wkg: string } };
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const tpl = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+    // No units toggle on this page; the weight follows the preference set on the other calculators.
+    const units: Units = getUnits();
+    const KG_MIN = 30, KG_MAX = 150;
+    /** Slider ranges; the fields accept the wider TESTS / FTP ranges. */
+    const SLIDE: Record<TestKey, [number, number]> = { t20: [100, 500], ramp: [150, 650], t8: [100, 550], t60: [100, 450] };
+
+    type Mode = 'ftp' | 'test';
+    interface State { mode: Mode; ftp: number; test: TestKey; p: Record<TestKey, number>; p2: number; kg: number | null }
+    const DEF: State = {
+      mode: 'ftp', ftp: 250, test: 't20',
+      p: { t20: TESTS.t20.def, ramp: TESTS.ramp.def, t8: TESTS.t8.def, t60: TESTS.t60.def }, p2: T8_SECOND_DEFAULT, kg: null,
+    };
+    const clone = (x: State): State => ({ ...x, p: { ...x.p } });
+    const within = (x: number | undefined, lo: number, hi: number) => (x !== undefined && Number.isFinite(x) && x >= lo && x <= hi ? x : undefined);
+
+    const profile = loadProfile();
+    let s = clone(DEF);
+    s.ftp = within(profile.ftp, FTP_MIN, FTP_MAX) ?? s.ftp;
+    s.kg = within(profile.rider, KG_MIN, KG_MAX) ?? null;
+
+    // Shared link parameters override the profile.
+    const q = sharedParams();
+    s.mode = oneOf(q, 'm', ['ftp', 'test'] as const) ?? s.mode;
+    s.ftp = numParam(q, 'ftp', FTP_MIN, FTP_MAX) ?? s.ftp;
+    s.test = oneOf(q, 't', TEST_KEYS) ?? s.test;
+    const qp = numParam(q, 'p', TESTS[s.test].min, TESTS[s.test].max);
+    if (qp !== undefined) s.p[s.test] = qp;
+    s.p2 = numParam(q, 'p2', TESTS.t8.min, TESTS.t8.max) ?? s.p2;
+    s.kg = numParam(q, 'kg', KG_MIN, KG_MAX) ?? s.kg;
+
+    /** Range warning for the field being edited; cleared on the next valid input or on blur. */
+    let bad = '';
+
+    const testFtp = () => roundW(ftpFromTest(s.test, s.p[s.test], s.test === 't8' ? s.p2 : undefined));
+    const currentFtp = () => (s.mode === 'ftp' ? roundW(s.ftp) : testFtp());
+    const kgText = (kg: number) => { const v = toDisplay(kg, 'kg', units); return f(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1); };
+
+    function fillFields() {
+      const ftpEl = $<HTMLInputElement>('#pz-ftp');
+      if (document.activeElement !== ftpEl) ftpEl.value = String(roundW(s.ftp));
+      const pEl = $<HTMLInputElement>('#pz-p');
+      if (document.activeElement !== pEl) pEl.value = String(s.p[s.test]);
+      const p2El = $<HTMLInputElement>('#pz-p2');
+      if (document.activeElement !== p2El) p2El.value = String(s.p2);
+      const kgEl = $<HTMLInputElement>('#pz-kg');
+      if (document.activeElement !== kgEl) kgEl.value = s.kg ? kgText(s.kg) : '';
+      out('p-label').textContent = ui[`p_${s.test}`];
+      out('test-hint').textContent = ui[`hint_${s.test}`];
+      for (const id of ['pz-p-r', 'pz-p2-r']) { const r = $<HTMLInputElement>(`#${id}`); r.min = String(SLIDE[s.test][0]); r.max = String(SLIDE[s.test][1]); }
+      root!.querySelectorAll<HTMLElement>('[data-u]').forEach((el) => (el.textContent = unitLabel('kg', units)));
+      syncRanges();
+    }
+    function syncRanges() {
+      const set = (id: string, x: number) => { const r = $<HTMLInputElement>(`#${id}`); r.value = String(x); setFill(r); };
+      set('pz-ftp-r', s.ftp); set('pz-p-r', s.p[s.test]); set('pz-p2-r', s.p2);
+    }
+
+    // Zone bar: 0–150 % of FTP on 86 % of the width, then zone 7 as its own block (no % of FTP).
+    const AXIS = 150, AXW = 86, Z7 = 89;
+    const X = (pct: number) => (pct / AXIS) * AXW;
+    function barHtml(zones: ReturnType<typeof powerZones>): string {
+      const edges = [0, ...ZONE_UPPER_PCT, AXIS];
+      let segs = '';
+      for (let i = 0; i < 6; i++) {
+        const col = ZONE_COLORS[ZONE_KEYS[i]];
+        const bg = i === 5 ? `linear-gradient(to right, ${col} 40%, ${col}00)` : col;
+        segs += `<span class="pz-seg${i === 0 ? ' first' : ''}${i >= 4 ? ' dk' : ''}" style="left:${X(edges[i])}%;width:${X(edges[i + 1]) - X(edges[i])}%;background:${bg}">Z${i + 1}</span>`;
+      }
+      segs += `<span class="pz-seg z7 dk" style="left:${Z7}%;width:${100 - Z7}%;background:${ZONE_COLORS.z7}">Z7</span>`;
+      const [a, b] = SWEET_SPOT_PCT;
+      const ss = `<span class="pz-ss" style="left:${X(a)}%;width:${X(b) - X(a)}%"></span>`;
+      const lab = `<span class="pz-sslab" style="left:${X((a + b) / 2)}%">${esc(ui.sweetSpot)}</span>`;
+      const ticks = ZONE_UPPER_PCT.map((p, i) => `<span${i % 2 ? ' class="alt"' : ''} style="left:${X(p)}%">${zones[i].hi}</span>`).join('')
+        + `<span class="alt" style="left:${(Z7 + 100) / 2}%">${esc(ui.sprint)}</span>`;
+      return `${lab}<div class="pz-track">${segs}${ss}</div><div class="pz-ticks">${ticks}</div>`;
+    }
+
+    function render() {
+      root!.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
+      root!.querySelectorAll<HTMLElement>('[data-test]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.test === s.test)));
+      $<HTMLElement>('[data-field="ftp"]').hidden = s.mode !== 'ftp';
+      $<HTMLElement>('[data-field="test"]').hidden = s.mode !== 'test';
+      $<HTMLElement>('[data-field="p2"]').hidden = s.test !== 't8';
+
+      const ftp = currentFtp();
+      const zones = powerZones(ftp);
+      const [ssA, ssB] = sweetSpot(ftp);
+      const label = s.mode === 'ftp' ? ui.resultFtp : ui.resultTest;
+      out('label').textContent = label;
+      out('big').textContent = String(ftp);
+      if (s.mode === 'ftp') out('note').textContent = ui.noteFtp;
+      else {
+        const p = s.test === 't8' ? Math.max(s.p.t8, s.p2) : s.p[s.test];
+        out('note').textContent = tpl(s.test === 't8' ? ui.noteT8 : ui.noteTest, { p: f(p, 0), f: f(TESTS[s.test].factor, 2), ftp });
+      }
+
+      const stats: [string, string][] = [
+        [ui.sweetSpot, `${ssA}–${ssB} W`],
+        [ui.zone2, zoneWattLabel(zones[1]) ?? '–'],
+        [ui.wkg, s.kg ? f(ftp / s.kg, 2) : '–'],
+      ];
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+      out('bar').innerHTML = barHtml(zones);
+
+      const rows = zones.map((z, i) => `<li><i style="background:${ZONE_COLORS[z.key]}"></i><span><b>Z${i + 1} ${esc(ui[z.key])}</b><small>${esc(ui[`${z.key}Use`])}</small></span><span class="pz-vals"><b>${esc(zoneWattLabel(z) ?? ui.allOut)}</b><small>${esc(zonePctLabel(z.key) ?? ui.z7Pct)}</small></span></li>`);
+      rows.splice(3, 0, `<li class="ss"><i></i><span><b>${esc(ui.sweetSpot)}</b><small>${esc(ui.ssUse)}</small></span><span class="pz-vals"><b>${ssA}–${ssB} W</b><small>${SWEET_SPOT_PCT[0]}–${SWEET_SPOT_PCT[1]} %</small></span></li>`);
+      out('list').innerHTML = rows.join('');
+
+      let ins: string;
+      if (bad) ins = bad;
+      else if (ftp > FTP_WARN) ins = ui.warnHigh;
+      else if (s.mode === 'ftp') ins = tpl(ui.insFtp, { a: ssA, b: ssB });
+      else if (s.test === 't8') ins = tpl(ui.ins_t8, { avg: roundW(ftpEightAveraged(s.p.t8, s.p2)) });
+      else ins = ui[`ins_${s.test}`];
+      out('insight').textContent = ins;
+
+      const wq = new URLSearchParams({ d: 'ft', p: String(ftp), ...(s.kg ? { kg: String(+s.kg.toFixed(1)) } : {}) });
+      out('wkg-link').setAttribute('href', `${links.wkg}?${wq}`);
+
+      out('s-label').textContent = label;
+      out('s-big').textContent = `${ftp} W`;
+      out('s-side').textContent = `${ui.sweetSpot} ${ssA}–${ssB} W`;
+    }
+
+    // Events. A value outside the accepted range leaves the state alone and shows why.
+    function onPower(id: string, limits: () => [number, number], key: string, apply: (x: number) => void) {
+      const el = $<HTMLInputElement>(`#${id}`);
+      el.addEventListener('input', () => {
+        const x = parseNumber(el.value);
+        if (!Number.isFinite(x)) return;
+        const [min, max] = limits();
+        if (x < min || x > max) { bad = tpl(ui[key], { min, max }); render(); return; }
+        bad = '';
+        apply(x);
+        saveProfile({ ftp: currentFtp() });
+        syncRanges(); render();
+      });
+      el.addEventListener('blur', () => { bad = ''; fillFields(); render(); });
+    }
+    onPower('pz-ftp', () => [FTP_MIN, FTP_MAX], 'rangeFtp', (x) => { s.ftp = x; });
+    onPower('pz-p', () => [TESTS[s.test].min, TESTS[s.test].max], 'rangePower', (x) => { s.p[s.test] = x; s.ftp = testFtp(); });
+    onPower('pz-p2', () => [TESTS.t8.min, TESTS.t8.max], 'rangePower', (x) => { s.p2 = x; s.ftp = testFtp(); });
+
+    const kgEl = $<HTMLInputElement>('#pz-kg');
+    kgEl.addEventListener('input', () => {
+      if (!kgEl.value.trim()) { bad = ''; s.kg = null; render(); return; }
+      const x = parseNumber(kgEl.value);
+      if (!Number.isFinite(x)) return;
+      const kg = fromDisplay(x, 'kg', units);
+      if (kg < KG_MIN || kg > KG_MAX) {
+        bad = tpl(ui.rangeKg, { min: f(toDisplay(KG_MIN, 'kg', units), 0), max: f(toDisplay(KG_MAX, 'kg', units), 0), u: unitLabel('kg', units) });
+        render(); return;
+      }
+      bad = ''; s.kg = kg;
+      saveProfile({ rider: kg });
+      render();
+    });
+    kgEl.addEventListener('blur', () => { bad = ''; fillFields(); render(); });
+
+    $<HTMLInputElement>('#pz-ftp-r').addEventListener('input', (e) => {
+      const r = e.target as HTMLInputElement;
+      s.ftp = Number(r.value); bad = '';
+      $<HTMLInputElement>('#pz-ftp').value = r.value;
+      saveProfile({ ftp: roundW(s.ftp) });
+      setFill(r); render();
+    });
+    $<HTMLInputElement>('#pz-p-r').addEventListener('input', (e) => {
+      const r = e.target as HTMLInputElement;
+      s.p[s.test] = Number(r.value); s.ftp = testFtp(); bad = '';
+      $<HTMLInputElement>('#pz-p').value = r.value;
+      saveProfile({ ftp: s.ftp });
+      setFill(r); render();
+    });
+    $<HTMLInputElement>('#pz-p2-r').addEventListener('input', (e) => {
+      const r = e.target as HTMLInputElement;
+      s.p2 = Number(r.value); s.ftp = testFtp(); bad = '';
+      $<HTMLInputElement>('#pz-p2').value = r.value;
+      saveProfile({ ftp: s.ftp });
+      setFill(r); render();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => {
+      const m = b.dataset.mode as Mode;
+      if (m === s.mode) return;
+      if (m === 'ftp') s.ftp = testFtp(); // carry the test result over into the FTP field
+      s.mode = m; bad = '';
+      fillFields(); render();
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-test]').forEach((b) => b.addEventListener('click', () => {
+      s.test = b.dataset.test as TestKey; bad = '';
+      fillFields(); render();
+    }));
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => { s = clone(DEF); bad = ''; fillFields(); render(); });
+    initShare(root, () => ({
+      m: s.mode,
+      ...(s.mode === 'ftp' ? { ftp: roundW(s.ftp) } : { t: s.test, p: s.p[s.test], ...(s.test === 't8' ? { p2: s.p2 } : {}) }),
+      ...(s.kg ? { kg: +s.kg.toFixed(1) } : {}),
+    }));
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    fillFields(); render();
+  }
+</script>

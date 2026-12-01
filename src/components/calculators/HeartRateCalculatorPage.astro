@@ -1,0 +1,384 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import { HRMAX_FORMULA_KEYS, LIMITS, hrmaxFromAge, roundHalfUp, zones, type HrModel, type HrZone } from '../../calculators/heartrate';
+import { localeHref } from '../../utils/paths';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang]['heart-rate-zones'].ui;
+const c = calculatorCommon[lang];
+const tpl = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+const bpmRange = (z: HrZone) => (z.lo === null ? `≤ ${z.hi}` : z.hi === null ? `≥ ${z.lo}` : `${z.lo}–${z.hi}`);
+const pctRange = (z: HrZone) => (z.pLo === null ? `< ${z.pHi} %` : z.pHi === null ? `> ${z.pLo} %` : `${z.pLo}–${z.pHi} %`);
+const zoneName = (model: HrModel, key: string) => ui[model === 'lthr' ? `zf${key}` : `zd${key}`];
+
+// Reference tables, computed with the same module the widget uses.
+const AGES = [20, 30, 40, 50, 60, 70];
+const EX = { max: 180, rest: 55, lthr: 165 };
+const zMax = zones({ model: 'max', hrmax: EX.max });
+const zHrr = zones({ model: 'hrr', hrmax: EX.max, hrrest: EX.rest });
+const zFriel = zones({ model: 'lthr', lthr: EX.lthr });
+const tables: Record<string, CalcTable> = {
+  formulas: {
+    head: [ui.tFormula, ...AGES.map((a) => tpl(ui.tAge, { a }))],
+    numeric: AGES.map((_, i) => i + 1),
+    rows: HRMAX_FORMULA_KEYS.map((k) => [ui[`f_${k}`], ...AGES.map((a) => String(roundHalfUp(hrmaxFromAge(a, k))))]),
+    note: ui.tFormulasNote,
+  },
+  pctMax: {
+    head: [ui.tZone, ui.tName, ui.tPctMax, tpl(ui.tAtMax, { m: EX.max })],
+    numeric: [2, 3],
+    rows: zMax.map((z) => [`Z${z.key}`, zoneName('max', z.key), pctRange(z), bpmRange(z)]),
+  },
+  karvonen: {
+    head: [ui.tZone, ui.tPctHrr, ui.tKarvonen, ui.tPctOfMax],
+    numeric: [1, 2, 3],
+    rows: zHrr.map((z, i) => [`Z${z.key}`, pctRange(z), bpmRange(z), bpmRange(zMax[i])]),
+    note: tpl(ui.tKarvNote, { m: EX.max, r: EX.rest }),
+  },
+  friel: {
+    head: [ui.tZone, ui.tName, ui.tPctLthr, tpl(ui.tAtLthr, { l: EX.lthr })],
+    numeric: [2, 3],
+    rows: zFriel.map((z) => [`Z${z.key}`, zoneName('lthr', z.key), pctRange(z), bpmRange(z)]),
+  },
+};
+
+const widgetData = { lang, ui };
+const field = (id: string, label: string, min: number, max: number, unit: string, hint?: string) => ({ id, label, min, max, unit, hint });
+const fields = {
+  lthr: field('lthr', ui.lthr, LIMITS.lthr[0], LIMITS.lthr[1], 'bpm', ui.lthrHint),
+  hrmax: field('hrmax', ui.hrmax, LIMITS.hrmax[0], LIMITS.hrmax[1], 'bpm', ui.hrmaxHint),
+  age: field('age', ui.age, LIMITS.age[0], LIMITS.age[1], ui.years),
+  hrrest: field('hrrest', ui.hrrest, LIMITS.hrrest[0], LIMITS.hrrest[1], 'bpm', ui.hrrestHint),
+};
+---
+
+<CalculatorShell lang={lang} calc="heart-rate-zones" tables={tables} units={false}>
+  <div class="c-calc" data-hr-calc>
+    <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+      <div class="c-modes" role="group" aria-label={ui.modeLabel}>
+        <button type="button" data-mode="lthr" aria-pressed="false">{ui.modeLthr}</button>
+        <button type="button" data-mode="hrr" aria-pressed="false">{ui.modeHrr}</button>
+        <button type="button" data-mode="max" aria-pressed="true">{ui.modeMax}</button>
+      </div>
+
+      <div class="c-grp">
+        <p class="c-hint" data-out="mode-hint" style="margin:0 0 16px">{ui.hint_max}</p>
+        <div class="c-seg" role="group" aria-label={ui.srcLabel} data-field="src">
+          <button type="button" data-src="meas" aria-pressed="false">{ui.srcMeasured}</button>
+          <button type="button" data-src="age" aria-pressed="true">{ui.srcAge}</button>
+        </div>
+        {[fields.lthr, fields.hrmax, fields.age, fields.hrrest].map((fd) => (
+          <div class="c-f" data-field={fd.id} hidden={fd.id !== 'age'}>
+            <label for={`hr-${fd.id}`}>{fd.label}</label>
+            <div class="c-slide">
+              <input type="range" id={`hr-${fd.id}-r`} min={fd.min} max={fd.max} step="1" aria-label={fd.label} />
+              <div class="c-inp"><input id={`hr-${fd.id}`} inputmode="numeric" /><span class="c-u">{fd.unit}</span></div>
+            </div>
+            {fd.hint && <p class="c-hint">{fd.hint}</p>}
+          </div>
+        ))}
+      </div>
+
+      <details class="c-adv" data-field="formulas">
+        <summary>{ui.formulasTitle}</summary>
+        <table class="c-ptab" style="margin-top:12px"><tbody data-out="formulas"></tbody></table>
+        <p class="c-hint">{ui.formulasNote}</p>
+      </details>
+
+      <p class="c-coach">{ui.powerLead} <a href={localeHref(lang, '/calculators/power-zones')}>{ui.powerLink}</a></p>
+    </form>
+
+    <div class="c-result" data-c-result aria-live="polite">
+      <p class="c-rlabel" data-out="label">–</p>
+      <p class="c-big"><b data-out="big">–</b><span>bpm</span></p>
+      <p class="c-note" data-out="note"></p>
+      <div class="c-stats" data-out="stats"></div>
+      <p class="c-h4">{ui.zonesTitle}</p>
+      <div class="c-bar" data-out="bar"></div>
+      <table class="c-ptab" style="margin-top:10px"><tbody data-out="table"></tbody></table>
+      <p class="c-insight" data-out="insight"></p>
+      <div class="c-acts">
+        <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+        <button type="button" class="c-btn" data-reset>{c.reset}</button>
+        <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+      </div>
+      <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+      <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+    </div>
+  </div>
+
+  <div class="c-panel c-band">
+    <h2>{ui.chartTitle}</h2>
+    <p data-out="chart-sub"></p>
+    <div class="c-fig" data-fig><svg role="img" aria-label={ui.chartTitle}></svg></div>
+  </div>
+
+  <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+  <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+</CalculatorShell>
+
+<script>
+  import {
+    HRMAX_FORMULA_KEYS, LIMITS, LTHR_RATIO, MIN_RESERVE,
+    estimateHrmax, hrmaxFromAge, inRange, roundHalfUp, zones, type HrModel, type HrZone,
+  } from '../../calculators/heartrate';
+  import { fmt, parseNumber } from '../../calculators/units';
+  import { esc, initShare, initSticky, loadProfile, numParam, oneOf, saveProfile, setFill, sharedParams } from '../../scripts/calculator-common';
+
+  const root = document.querySelector<HTMLElement>('[data-hr-calc]');
+  const dataEl = document.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string> };
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const tpl = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+    type Src = 'meas' | 'age';
+    type Num = 'lthr' | 'hrmax' | 'hrrest' | 'age';
+    interface State { mode: HrModel; src: Src; lthr: number; hrmax: number; hrrest: number; age: number }
+    const DEF: State = { mode: 'max', src: 'age', lthr: 165, hrmax: 185, hrrest: 55, age: 40 };
+    const MODES = ['lthr', 'hrr', 'max'] as const;
+    const NUMS: Num[] = ['lthr', 'hrmax', 'age', 'hrrest'];
+
+    // The method follows what the rider has entered before.
+    const profile = loadProfile();
+    let s: State = {
+      ...DEF,
+      lthr: profile.lthr ?? DEF.lthr,
+      hrmax: profile.hrmax ?? DEF.hrmax,
+      hrrest: profile.hrrest ?? DEF.hrrest,
+      age: profile.age ?? DEF.age,
+      mode: profile.lthr ? 'lthr' : profile.hrrest ? 'hrr' : 'max',
+      src: profile.hrmax ? 'meas' : 'age',
+    };
+    let hasMax = profile.hrmax != null;
+
+    // Shared link parameters override the profile.
+    const q = sharedParams();
+    s.mode = oneOf(q, 'm', MODES) ?? s.mode;
+    s.src = oneOf(q, 'src', ['meas', 'age'] as const) ?? s.src;
+    s.lthr = numParam(q, 'lthr', LIMITS.lthr[0], LIMITS.lthr[1]) ?? s.lthr;
+    const qMax = numParam(q, 'max', LIMITS.hrmax[0], LIMITS.hrmax[1]);
+    if (qMax !== undefined) { s.hrmax = qMax; hasMax = true; }
+    s.hrrest = numParam(q, 'rest', LIMITS.hrrest[0], LIMITS.hrrest[1]) ?? s.hrrest;
+    s.age = numParam(q, 'age', LIMITS.age[0], LIMITS.age[1]) ?? s.age;
+
+    // Zone colours: light to dark accent.
+    const PAL5 = ['#E7C9B9', '#D9A184', '#CB7A55', '#C2552B', '#8A3517'];
+    const PAL7 = ['#E7C9B9', '#DDAB91', '#D28C6B', '#C86C45', '#C2552B', '#A4421F', '#7A3013'];
+    const colours = (n: number) => (n > 5 ? PAL7 : PAL5);
+    const zoneName = (key: string) => ui[s.mode === 'lthr' ? `zf${key}` : `zd${key}`];
+    const bpmRange = (z: HrZone) => (z.lo === null ? `≤ ${z.hi}` : z.hi === null ? `≥ ${z.lo}` : `${z.lo}–${z.hi}`);
+    const pctRange = (z: HrZone) => (z.pLo === null ? `< ${z.pHi} %` : z.pHi === null ? `> ${z.pLo} %` : `${z.pLo}–${z.pHi} %`);
+
+    function fillFields() {
+      for (const id of NUMS) {
+        const el = $<HTMLInputElement>(`#hr-${id}`);
+        if (document.activeElement !== el) el.value = f(s[id], Number.isInteger(s[id]) ? 0 : 1);
+      }
+      syncRanges();
+    }
+    function syncRanges() {
+      for (const id of NUMS) { const r = $<HTMLInputElement>(`#hr-${id}-r`); r.value = String(s[id]); setFill(r); }
+    }
+
+    interface Calc { err: string; warn: string; hrmax: number; est: ReturnType<typeof estimateHrmax> | null; z: HrZone[] }
+    function compute(): Calc {
+      const range = (id: Num) => tpl(ui.errRange, { f: ui[id], lo: LIMITS[id][0], hi: LIMITS[id][1] });
+      let err = '';
+      let warn = '';
+      let est: Calc['est'] = null;
+      let hrmax = s.hrmax;
+      if (s.mode === 'lthr') {
+        if (!inRange(s.lthr, LIMITS.lthr)) err = range('lthr');
+        else if (hasMax && inRange(s.hrmax, LIMITS.hrmax)) {
+          const r = s.lthr / s.hrmax;
+          if (r < LTHR_RATIO[0] || r > LTHR_RATIO[1]) warn = tpl(ui.warnRatio, { r: f(r * 100, 0) });
+        }
+      } else {
+        if (s.src === 'age') {
+          if (!inRange(s.age, LIMITS.age)) err = range('age');
+          else { est = estimateHrmax(s.age); hrmax = est.bpm; }
+        } else if (!inRange(s.hrmax, LIMITS.hrmax)) err = range('hrmax');
+        if (!err && s.mode === 'hrr') {
+          if (!inRange(s.hrrest, LIMITS.hrrest)) err = range('hrrest');
+          else if (hrmax - s.hrrest < MIN_RESERVE) err = tpl(ui.errReserve, { d: MIN_RESERVE });
+        }
+      }
+      const z = err ? [] : zones({ model: s.mode, hrmax, hrrest: s.hrrest, lthr: s.lthr });
+      return { err, warn, hrmax, est, z };
+    }
+
+    let last: Calc | null = null;
+    function render() {
+      root!.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
+      root!.querySelectorAll<HTMLElement>('[data-src]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.src === s.src)));
+      const usesMax = s.mode !== 'lthr';
+      $<HTMLElement>('[data-field="src"]').hidden = !usesMax;
+      $<HTMLElement>('[data-field="lthr"]').hidden = s.mode !== 'lthr';
+      $<HTMLElement>('[data-field="hrmax"]').hidden = !usesMax || s.src !== 'meas';
+      $<HTMLElement>('[data-field="age"]').hidden = !usesMax || s.src !== 'age';
+      $<HTMLElement>('[data-field="hrrest"]').hidden = s.mode !== 'hrr';
+      $<HTMLElement>('[data-field="formulas"]').hidden = !usesMax || s.src !== 'age';
+      out('mode-hint').textContent = ui[`hint_${s.mode}`];
+      out('chart-sub').textContent = tpl(ui.chartSub, { a: s.mode === 'lthr' ? ui.anchorLthr : ui.anchorMax });
+
+      const r = compute();
+      last = r;
+      const z2 = r.z[1];
+      const label = z2 ? tpl(ui.resultLabel, { name: zoneName(z2.key) }) : tpl(ui.resultLabel, { name: zoneName('2') });
+      const big = z2 ? bpmRange(z2) : '–';
+      out('label').textContent = label;
+      out('big').textContent = big;
+      out('s-label').textContent = label;
+      out('s-big').textContent = z2 ? `${big} bpm` : '–';
+      out('s-side').textContent = ui[`short_${s.mode}`];
+
+      const notes = [ui[s.mode === 'lthr' ? 'noteLthr' : s.mode === 'hrr' ? 'noteHrr' : 'noteMax']];
+      if (r.est) notes.push(ui.noteEst);
+      out('note').textContent = notes.join(' ');
+
+      // Stats
+      let stats: [string, string][] = [];
+      if (!r.err) {
+        if (s.mode === 'lthr') stats = [[ui.sLthr, `${f(s.lthr, 0)} bpm`], [ui.sModel, ui.modelFriel]];
+        else if (r.est) {
+          stats = [[ui.sMaxEst, `≈ ${r.est.bpm} bpm`], [ui.sRange, `${r.est.low}–${r.est.high}`]];
+          stats.push(s.mode === 'hrr' ? [ui.sReserve, `${f(r.hrmax - s.hrrest, 0)} bpm`] : [ui.sBike, `≈ ${r.est.cycling} bpm`]);
+        } else {
+          stats = [[ui.sMax, `${f(r.hrmax, 0)} bpm`]];
+          if (s.mode === 'hrr') stats.push([ui.sRest, `${f(s.hrrest, 0)} bpm`], [ui.sReserve, `${f(r.hrmax - s.hrrest, 0)} bpm`]);
+          else stats.push([ui.sModel, ui.modelPct]);
+        }
+      }
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+      out('stats').hidden = !stats.length;
+
+      // Bar and table
+      const pal = colours(r.z.length);
+      const dom = domain(r);
+      out('bar').innerHTML = r.z.map((z, i) => {
+        const lo = z.lo ?? dom[0], hi = z.hi ?? dom[1];
+        return `<i style="width:${((hi - lo + 1) / (dom[1] - dom[0] + 1)) * 100}%;background:${pal[i]}"></i>`;
+      }).join('');
+      out('table').innerHTML = r.z.map((z, i) => `<tr${i === 1 ? ' class="me"' : ''}><td><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:${pal[i]}"></i>Z${esc(z.key)} · ${esc(zoneName(z.key))}</td><td>${esc(bpmRange(z))}</td><td class="c-dim">${esc(pctRange(z))}</td></tr>`).join('');
+
+      // Insight: error, warning or one useful note.
+      let ins = '';
+      if (r.err) ins = r.err;
+      else if (r.warn) ins = r.warn;
+      else if (s.mode === 'lthr') ins = tpl(ui.insLthr, { l: f(s.lthr, 0), z: String(r.z[1].hi) });
+      else if (s.mode === 'hrr') {
+        const plain = zones({ model: 'max', hrmax: r.hrmax });
+        ins = tpl(ui.insHrr, { d: String((r.z[1].lo as number) - (plain[1].lo as number)) });
+      } else ins = r.est ? tpl(ui.insEst, { c: String(r.est.cycling) }) : ui.insMax;
+      out('insight').textContent = ins;
+
+      // Formula comparison for the age estimate
+      if (r.est) {
+        out('formulas').innerHTML = HRMAX_FORMULA_KEYS.map((k) => `<tr${k === 'tanaka' ? ' class="me"' : ''}><td>${esc(ui[`f_${k}`])}${k === 'tanaka' ? ` (${esc(ui.formulaUsed)})` : ''}</td><td>${roundHalfUp(hrmaxFromAge(s.age, k))} bpm</td></tr>`).join('');
+      }
+      draw();
+    }
+
+    /** Visible bpm range: closed models end at their zones, Friel's open ends get a margin. */
+    function domain(r: Calc): [number, number] {
+      if (!r.z.length) return [0, 1];
+      const lo = r.z[0].lo ?? roundHalfUp(s.lthr * 0.7);
+      const top = r.z[r.z.length - 1];
+      const hi = top.hi ?? Math.max((top.lo as number) + 4, hasMax && s.hrmax > (top.lo as number) ? s.hrmax : roundHalfUp(s.lthr * 1.1));
+      return [lo, hi];
+    }
+
+    // Chart: one row per zone on a bpm axis, the anchor (HRmax or LTHR) dashed.
+    const fig = $<HTMLElement>('[data-fig]');
+    const svg = fig.querySelector('svg')!;
+    function draw() {
+      const r = last;
+      const W = fig.clientWidth, H = fig.clientHeight;
+      if (!W) return;
+      if (!r || !r.z.length) { svg.innerHTML = ''; return; }
+      const narrow = W < 560;
+      const m = { l: narrow ? 46 : 176, r: 16, t: 26, b: 36 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const n = r.z.length, rh = ph / n;
+      const [dLo, dHi] = domain(r);
+      const step = narrow ? 20 : 10;
+      const xMin = Math.floor((dLo - 3) / 10) * 10, xMax = Math.ceil((dHi + 3) / 10) * 10;
+      const X = (b: number) => m.l + ((b - xMin) / (xMax - xMin)) * pw;
+      const pal = colours(n);
+      let o = '';
+      for (let x = Math.ceil(xMin / step) * step; x <= xMax; x += step) o += `<line x1="${X(x)}" x2="${X(x)}" y1="${m.t}" y2="${m.t + ph}" stroke="#E5E5E1"/><text x="${X(x)}" y="${H - m.b + 20}" text-anchor="middle">${x}</text>`;
+      o += `<text x="${m.l + pw}" y="${H - 2}" text-anchor="end">${esc(ui.axis)}</text>`;
+      o += '<defs>' + r.z.map((_, i) => `<linearGradient id="hrfadeL${i}"><stop offset="0" stop-color="${pal[i]}" stop-opacity="0"/><stop offset=".6" stop-color="${pal[i]}"/></linearGradient><linearGradient id="hrfadeR${i}"><stop offset=".4" stop-color="${pal[i]}"/><stop offset="1" stop-color="${pal[i]}" stop-opacity="0"/></linearGradient>`).join('') + '</defs>';
+      r.z.forEach((z, i) => {
+        const y = m.t + i * rh;
+        const lo = z.lo ?? xMin, hi = z.hi ?? xMax;
+        const x0 = z.lo === null ? m.l : X(lo - 0.5), x1 = z.hi === null ? m.l + pw : X(hi + 0.5);
+        const fill = z.lo === null ? `url(#hrfadeL${i})` : z.hi === null ? `url(#hrfadeR${i})` : pal[i];
+        const bh = Math.min(28, rh * 0.62);
+        o += `<rect x="${x0.toFixed(1)}" y="${(y + (rh - bh) / 2).toFixed(1)}" width="${Math.max(2, x1 - x0).toFixed(1)}" height="${bh.toFixed(1)}" rx="6" fill="${fill}"/>`;
+        const name = narrow ? `Z${z.key}` : `Z${z.key} · ${zoneName(z.key)}`;
+        o += `<text x="${m.l - 10}" y="${(y + rh / 2 + 4).toFixed(1)}" text-anchor="end" style="fill:${i === 1 ? '#A84620' : '#5F646D'};font-weight:${i === 1 ? 600 : 400}">${esc(name)}</text>`;
+        const txt = `${bpmRange(z)} bpm`;
+        const tw = txt.length * 7.4;
+        const right = x1 + 8 + tw <= m.l + pw;
+        o += `<text x="${(right ? x1 + 8 : x0 - 8).toFixed(1)}" y="${(y + rh / 2 + 4).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}" style="fill:#16181D;font-weight:600">${esc(txt)}</text>`;
+      });
+      const a = s.mode === 'lthr' ? s.lthr : r.hrmax;
+      const ax = X(a);
+      o += `<line x1="${ax}" x2="${ax}" y1="${m.t - 6}" y2="${m.t + ph}" stroke="#16181D" stroke-dasharray="3 4"/>`;
+      const aLabel = `${s.mode === 'lthr' ? 'LTHR' : 'Max'} ${f(a, 0)}${r.est ? ' ±11' : ''}`;
+      o += `<text x="${ax}" y="${m.t - 10}" text-anchor="${ax > m.l + pw * 0.8 ? 'end' : 'middle'}" style="fill:#16181D;font-weight:600">${esc(aLabel)}</text>`;
+      svg.innerHTML = o;
+    }
+    new ResizeObserver(draw).observe(fig);
+
+    // Events
+    for (const id of NUMS) {
+      const el = $<HTMLInputElement>(`#hr-${id}`);
+      const lim = LIMITS[id];
+      el.addEventListener('input', () => {
+        const x = parseNumber(el.value);
+        if (!Number.isFinite(x)) return;
+        s[id] = x;
+        if (inRange(x, lim)) {
+          saveProfile({ [id]: x });
+          if (id === 'hrmax') hasMax = true;
+        }
+        syncRanges(); render();
+      });
+      el.addEventListener('blur', fillFields);
+      const rg = $<HTMLInputElement>(`#hr-${id}-r`);
+      rg.addEventListener('input', () => {
+        s[id] = Number(rg.value);
+        el.value = rg.value;
+        saveProfile({ [id]: s[id] });
+        if (id === 'hrmax') hasMax = true;
+        setFill(rg); render();
+      });
+    }
+    root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => { s.mode = b.dataset.mode as HrModel; render(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-src]').forEach((b) => b.addEventListener('click', () => { s.src = b.dataset.src as Src; render(); }));
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => { s = { ...DEF }; hasMax = false; fillFields(); render(); });
+    initShare(root, () => {
+      const p: Record<string, string | number> = { m: s.mode };
+      if (s.mode === 'lthr') p.lthr = Math.round(s.lthr);
+      else {
+        p.src = s.src;
+        if (s.src === 'meas') p.max = Math.round(s.hrmax); else p.age = Math.round(s.age);
+        if (s.mode === 'hrr') p.rest = Math.round(s.hrrest);
+      }
+      return p;
+    });
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    fillFields();
+    render();
+  }
+</script>

@@ -1,0 +1,551 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import { CASSETTES, CHAINSETS, GEAR_DEFAULTS, TYRE_GROUPS, TYRE_SIZES, climbCheck, cogFor, gear, tyreSize } from '../../calculators/gear';
+import { conditions, type RiderSetup } from '../../calculators/physics';
+import { fmt } from '../../calculators/units';
+import { localeHref } from '../../utils/paths';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang]['gear-ratio'].ui;
+const c = calculatorCommon[lang];
+const f = (x: number, d: number) => fmt(x, d, lang);
+const tpl = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+
+// Reference tables, computed with the same module the widget uses.
+const C28 = tyreSize('28-622')!.circ;
+const K = GEAR_DEFAULTS.crank;
+const kmh = (ring: number, cog: number, circ: number, rpm: number) => gear(ring, cog, circ, K, rpm).speed * 3.6;
+const RPMS = [60, 70, 80, 90, 100, 110];
+const WATTS = [150, 200, 250, 300];
+const climbBase: RiderSetup = { rider: 75, height: 178, bike: 8.5, pos: 'hoods', tyre: 'race', surface: 'smooth', drive: 'der', grade: 0, wind: 0, temp: 20, alt: 0 };
+const tables: Record<string, CalcTable> = {
+  gears: {
+    head: [ui.tGear, ui.ratio, ui.development, ui.gearInches, ui.gainRatio, ui.tSpeed90],
+    numeric: [1, 2, 3, 4, 5],
+    rows: ([[34, 34], [34, 28], [34, 21], [50, 21], [50, 17], [50, 13], [50, 11], [53, 11], [40, 44], [40, 10]] as const).map(([r, k]) => {
+      const g = gear(r, k, C28, K, 90);
+      return [`${r}/${k}`, f(g.ratio, 2), `${f(g.development, 2)} m`, f(g.gearInches, 1), f(g.gainRatio, 2), `${f(g.speed * 3.6, 1)} km/h`];
+    }),
+    note: tpl(ui.tGearsNote, { c: f(C28, 0), k: f(K, 1) }),
+  },
+  cranks: {
+    head: [ui.tCrank, ui.development, ui.gearInches, ui.gainRatio],
+    numeric: [1, 2, 3],
+    rows: [165, 170, 172.5, 175].map((k) => {
+      const g = gear(50, 17, C28, k, 90);
+      return [`${f(k, k % 1 ? 1 : 0)} mm`, `${f(g.development, 2)} m`, f(g.gearInches, 1), f(g.gainRatio, 2)];
+    }),
+    note: ui.tCranksNote,
+  },
+  cadence: {
+    head: [ui.tGear, ...RPMS.map((r) => `${r} ${ui.rpm}`)],
+    numeric: RPMS.map((_, i) => i + 1),
+    rows: ([[34, 34], [34, 28], [34, 21], [50, 21], [50, 17], [50, 13], [50, 11], [53, 11]] as const).map(([r, k]) => [`${r}/${k}`, ...RPMS.map((rpm) => f(kmh(r, k, C28, rpm), 1))]),
+    note: ui.tCadNote,
+  },
+  tyres: {
+    head: [ui.tIso, ui.tName, ui.tCirc, ui.tSource, ui.tSpeed5017],
+    numeric: [2, 4],
+    rows: TYRE_SIZES.map((t) => [t.iso, t.name, `${f(t.circ, 0)} mm`, t.source === 'formula' ? ui.srcFormula : ui.srcCateye, f(kmh(50, 17, t.circ, 90), 1)]),
+    note: ui.tTyresNote,
+  },
+  climb: {
+    head: [ui.tGrade, ...WATTS.map((w) => `${w} W`)],
+    numeric: WATTS.map((_, i) => i + 1),
+    rows: [6, 8, 10, 12, 15].map((g) => [
+      `${f(g, 0)} %`,
+      ...WATTS.map((w) => {
+        const r = climbCheck(conditions({ ...climbBase, grade: g }), w, 34, 34, C28, 70).ratioNeeded;
+        return `${f(r, 2)} (34/${cogFor(34, r)})`;
+      }),
+    ]),
+    note: ui.tClimbNote,
+  },
+};
+
+const ringLabel = (rings: number[]) => (rings.length > 1 ? rings.join('/') : `1× ${rings[0]}`);
+const widgetData = { lang, ui };
+---
+
+<CalculatorShell lang={lang} calc="gear-ratio" tables={tables}>
+  <div data-gear-calc>
+    <div class="c-calc">
+      <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+        <div class="c-grp">
+          <h3>{ui.gearTitle}</h3>
+          <div class="c-row">
+            <div class="c-f"><label for="gr-ring">{ui.ring}</label><div class="c-inp"><input id="gr-ring" inputmode="numeric" /><span class="c-u">{ui.teeth}</span></div></div>
+            <div class="c-f"><label for="gr-cog">{ui.cog}</label><div class="c-inp"><input id="gr-cog" inputmode="numeric" /><span class="c-u">{ui.teeth}</span></div></div>
+          </div>
+          <p class="c-hint">{ui.gearHint}</p>
+        </div>
+
+        <div class="c-grp">
+          <h3>{ui.wheel}</h3>
+          <div class="c-f">
+            <label for="gr-tyre">{ui.tyre}</label>
+            <select id="gr-tyre">
+              {TYRE_GROUPS.map((g) => (
+                <optgroup label={ui[`grp_${g}`]}>
+                  {TYRE_SIZES.filter((t) => t.group === g).map((t) => <option value={t.iso}>{t.iso} · {t.name}</option>)}
+                </optgroup>
+              ))}
+              <option value="custom">{ui.customOpt}</option>
+            </select>
+            <p class="c-hint" data-out="circ"></p>
+          </div>
+          <div class="c-f" data-field="circ" hidden>
+            <label for="gr-circ">{ui.customCirc}</label>
+            <div class="c-inp"><input id="gr-circ" inputmode="numeric" /><span class="c-u">mm</span></div>
+            <p class="c-hint">{ui.circHint}</p>
+          </div>
+        </div>
+
+        <div class="c-grp">
+          <div class="c-f">
+            <label for="gr-cadence">{ui.cadence}</label>
+            <div class="c-slide"><input type="range" id="gr-cadence-r" min="40" max="130" step="1" aria-label={ui.cadence} /><div class="c-inp"><input id="gr-cadence" inputmode="numeric" /><span class="c-u">{ui.rpm}</span></div></div>
+          </div>
+        </div>
+
+        <details class="c-adv">
+          <summary>{c.advanced}</summary>
+          <div class="c-row">
+            <div class="c-f"><label for="gr-crank">{ui.crank}</label><div class="c-inp"><input id="gr-crank" inputmode="decimal" /><span class="c-u">mm</span></div></div>
+          </div>
+          <p class="c-hint">{ui.crankHint}</p>
+        </details>
+      </form>
+
+      <div class="c-result" data-c-result aria-live="polite">
+        <p class="c-rlabel" data-out="label"></p>
+        <p class="c-big"><b data-out="big">–</b><span data-out="unit">km/h</span></p>
+        <p class="c-note" data-out="note"></p>
+        <div class="c-stats g-stats" data-out="stats"></div>
+        <p class="c-h4">{ui.otherCad}</p>
+        <table class="c-ptab" data-out="cadtab"></table>
+        <p class="c-insight" data-out="insight"></p>
+        <div class="c-acts">
+          <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+          <button type="button" class="c-btn" data-reset>{c.reset}</button>
+          <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+        </div>
+        <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+        <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+      </div>
+    </div>
+
+    <div class="c-panel c-band">
+      <h2>{ui.tableTitle}</h2>
+      <p data-out="table-sub"></p>
+      <div class="c-row g-drive">
+        <div class="c-f">
+          <label for="gr-chainset">{ui.chainset}</label>
+          <select id="gr-chainset">
+            {CHAINSETS.map((cs) => <option value={cs.key}>{ringLabel(cs.rings)}{cs.tag ? ` (${ui[`tag_${cs.tag}`]})` : ''}</option>)}
+            <option value="custom">{ui.customDrive}</option>
+          </select>
+        </div>
+        <div class="c-f">
+          <label for="gr-cassette">{ui.cassette}</label>
+          <select id="gr-cassette">
+            {CASSETTES.map((k) => <option value={k.key}>{k.key} ({tpl(ui.speeds, { n: String(k.speeds) })})</option>)}
+            <option value="custom">{ui.customDrive}</option>
+          </select>
+        </div>
+      </div>
+      <div class="c-row" data-field="custom-drive" hidden>
+        <div class="c-f" data-field="rings" hidden><label for="gr-rings">{ui.customRings}</label><div class="c-inp"><input id="gr-rings" placeholder={ui.ringsPh} /></div></div>
+        <div class="c-f" data-field="cogs" hidden><label for="gr-cogs">{ui.customCogs}</label><div class="c-inp"><input id="gr-cogs" placeholder={ui.cogsPh} /></div></div>
+      </div>
+      <div class="g-tools">
+        <div class="c-seg" role="group" aria-label={ui.showLabel}>
+          <button type="button" data-show="speed" aria-pressed="true">{ui.showSpeed}</button>
+          <button type="button" data-show="dev" aria-pressed="false">{ui.showDev}</button>
+          <button type="button" data-show="gi" aria-pressed="false">{ui.showGi}</button>
+        </div>
+        <span class="g-span" data-out="span"></span>
+      </div>
+      <div class="c-fig g-fig" data-fig><svg role="img" aria-label={ui.chartLabel}></svg></div>
+      <div class="c-tablewrap"><table class="c-table g-table" data-out="gears"></table></div>
+    </div>
+
+    <div class="c-panel c-band">
+      <h2>{ui.climbTitle}</h2>
+      <p>{ui.climbSub} <a href={localeHref(lang, '/calculators/cycling-power')}>{ui.climbLink}</a>.</p>
+      <div class="g-climb">
+        <div>
+          <p class="g-lowgear" data-out="climb-gear"></p>
+          <div class="c-f">
+            <label for="gr-grade">{ui.grade}</label>
+            <div class="c-slide"><input type="range" id="gr-grade-r" min="0" max="20" step="0.5" aria-label={ui.grade} /><div class="c-inp"><input id="gr-grade" inputmode="decimal" /><span class="c-u">%</span></div></div>
+          </div>
+          <div class="c-row">
+            <div class="c-f"><label for="gr-power">{ui.power}</label><div class="c-inp"><input id="gr-power" inputmode="numeric" /><span class="c-u">W</span></div></div>
+            <div class="c-f"><label for="gr-min">{ui.minCad}</label><div class="c-inp"><input id="gr-min" inputmode="numeric" /><span class="c-u">{ui.rpm}</span></div></div>
+            <div class="c-f"><label for="gr-rider">{ui.weight}</label><div class="c-inp"><input id="gr-rider" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+            <div class="c-f"><label for="gr-bike">{ui.bikeWeight}</label><div class="c-inp"><input id="gr-bike" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+          </div>
+        </div>
+        <div aria-live="polite">
+          <p class="c-insight g-verdict" data-out="climb"></p>
+          <div class="c-stats" data-out="climb-stats"></div>
+          <p class="c-hint" data-out="climb-assume"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+    <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+  </div>
+</CalculatorShell>
+
+<style is:global>
+  [data-gear-calc] .g-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  [data-gear-calc] .c-band > p a { color: var(--c-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--c-accent); text-underline-offset: 3px; }
+  [data-gear-calc] .g-drive { margin-top: 18px; }
+  [data-gear-calc] .g-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 18px; }
+  [data-gear-calc] .g-tools .c-seg { margin: 0; }
+  [data-gear-calc] .g-span { font-size: 14px; color: var(--c-ink2); font-variant-numeric: tabular-nums; }
+  [data-gear-calc] .g-fig { height: 120px; margin-top: 8px; }
+  [data-gear-calc] .g-table th, [data-gear-calc] .g-table td { padding: 4px 10px; text-align: right; }
+  [data-gear-calc] .g-table thead th { padding-block: 10px; }
+  [data-gear-calc] .g-table th:first-child { text-align: left; }
+  [data-gear-calc] .g-table tbody th { background: none; font-size: 15px; font-weight: 600; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+  [data-gear-calc] .g-table td.g-step { color: var(--c-mute); font-size: 13px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  [data-gear-calc] .g-table button { font: inherit; font-variant-numeric: tabular-nums; color: var(--c-ink); background: none; border: 0; border-radius: 8px; width: 100%; min-height: 34px; padding: 4px 8px; text-align: right; white-space: nowrap; cursor: pointer; }
+  [data-gear-calc] .g-table button:hover { background: var(--c-accent-soft); }
+  [data-gear-calc] .g-table button[aria-pressed=true] { background: var(--c-accent); color: #fff; font-weight: 600; }
+  [data-gear-calc] .g-climb { display: grid; gap: 20px; margin-top: 18px; align-items: start; }
+  [data-gear-calc] .g-lowgear { margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--c-ink); }
+  [data-gear-calc] .g-verdict { margin-top: 0; }
+  [data-gear-calc] .g-climb .c-stats { margin-top: 16px; }
+  @media (min-width: 960px) {
+    [data-gear-calc] .g-climb { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    [data-gear-calc] .g-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-gear-calc] .g-table th, [data-gear-calc] .g-table td { padding: 3px 6px; }
+    [data-gear-calc] .g-table button { padding: 4px 6px; }
+  }
+</style>
+
+<script>
+  import {
+    CASSETTES, CHAINSETS, DRIVE_DEFAULTS, GEAR_DEFAULTS, GEAR_LIMITS,
+    cassetteKey, chainsetKey, climbCheck, cogFor, gear, gearSpeed, highestGear, lowestGear, maxGrade, parseTeeth, physicsTyre, tyreSize,
+  } from '../../calculators/gear';
+  import { conditions, type RiderSetup } from '../../calculators/physics';
+  import { fmt, fromDisplay, parseNumber, speedDisplay, toDisplay, unitLabel, type Units, type UnitKind } from '../../calculators/units';
+  import { esc, initShare, initSticky, initUnits, loadProfile, numParam, oneOf, saveProfile, setFill, sharedParams } from '../../scripts/calculator-common';
+
+  const root = document.querySelector<HTMLElement>('[data-gear-calc]');
+  const dataEl = root?.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string> };
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const tpl = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+
+    type Show = 'speed' | 'dev' | 'gi';
+    interface State {
+      ring: number; cog: number; tyre: string; circ: number; cadence: number; crank: number;
+      rings: number[]; cogs: number[]; show: Show;
+      grade: number; power: number; rider: number; bike: number; min: number;
+    }
+    type NumKey = 'ring' | 'cog' | 'circ' | 'cadence' | 'crank' | 'grade' | 'power' | 'rider' | 'bike' | 'min';
+
+    const profile = loadProfile();
+    const presetRings = (k: string) => [...CHAINSETS.find((x) => x.key === k)!.rings];
+    const presetCogs = (k: string) => [...CASSETTES.find((x) => x.key === k)!.cogs];
+    const fresh = (): State => ({
+      ring: GEAR_DEFAULTS.ring, cog: GEAR_DEFAULTS.cog, tyre: GEAR_DEFAULTS.tyre, circ: Math.round(tyreSize(GEAR_DEFAULTS.tyre)!.circ),
+      cadence: GEAR_DEFAULTS.cadence, crank: GEAR_DEFAULTS.crank,
+      rings: presetRings(DRIVE_DEFAULTS.chainset), cogs: presetCogs(DRIVE_DEFAULTS.cassette), show: 'speed',
+      grade: 10, power: profile.ftp ?? 200, rider: profile.rider ?? 75, bike: 8.5, min: 70,
+    });
+    let s = fresh();
+    let units: Units = 'metric';
+    const height = profile.height ?? 178;
+
+    // Shared link parameters override the defaults and the profile.
+    const q = sharedParams();
+    const int = (x: number | undefined) => (x !== undefined && Number.isInteger(x) ? x : undefined);
+    s.ring = int(numParam(q, 'r', ...GEAR_LIMITS.ring)) ?? s.ring;
+    s.cog = int(numParam(q, 'c', ...GEAR_LIMITS.cog)) ?? s.cog;
+    const qt = q.get('t');
+    if (qt === 'custom' || (qt && tyreSize(qt))) s.tyre = qt;
+    s.circ = numParam(q, 'mm', ...GEAR_LIMITS.circ) ?? s.circ;
+    s.cadence = numParam(q, 'rpm', ...GEAR_LIMITS.cadence) ?? s.cadence;
+    s.crank = numParam(q, 'cr', ...GEAR_LIMITS.crank) ?? s.crank;
+    const qRings = parseTeeth(q.get('cs') ?? '', 'ring');
+    if (qRings.length) s.rings = qRings;
+    // Share links carry the full cog list; a bare preset key ("11-30") also works.
+    const qk = q.get('k') ?? '';
+    const qCogs = CASSETTES.find((x) => x.key === qk)?.cogs ?? parseTeeth(qk, 'cog');
+    if (qCogs.length) s.cogs = [...qCogs];
+    s.show = oneOf(q, 'show', ['speed', 'dev', 'gi'] as const) ?? s.show;
+    s.grade = numParam(q, 'g', 0, 25) ?? s.grade;
+    s.power = numParam(q, 'p', 1, 1500) ?? s.power;
+    s.rider = numParam(q, 'kg', 30, 200) ?? s.rider;
+    s.bike = numParam(q, 'bike', 3, 40) ?? s.bike;
+    s.min = numParam(q, 'min', ...GEAR_LIMITS.cadence) ?? s.min;
+    let ringsCustom = !chainsetKey(s.rings);
+    let cogsCustom = !cassetteKey(s.cogs);
+
+    const FIELDS: { id: NumKey; u: UnitKind | null; d: number; lim: readonly [number, number]; int?: boolean }[] = [
+      { id: 'ring', u: null, d: 0, lim: GEAR_LIMITS.ring, int: true },
+      { id: 'cog', u: null, d: 0, lim: GEAR_LIMITS.cog, int: true },
+      { id: 'circ', u: null, d: 0, lim: GEAR_LIMITS.circ },
+      { id: 'cadence', u: null, d: 0, lim: GEAR_LIMITS.cadence },
+      { id: 'crank', u: null, d: 1, lim: GEAR_LIMITS.crank },
+      { id: 'grade', u: null, d: 1, lim: [0, 25] },
+      { id: 'power', u: null, d: 0, lim: [1, 1500] },
+      { id: 'rider', u: 'kg', d: 1, lim: [30, 200] },
+      { id: 'bike', u: 'kg', d: 1, lim: [3, 40] },
+      { id: 'min', u: null, d: 0, lim: GEAR_LIMITS.cadence },
+    ];
+    const disp = (x: number, u: UnitKind | null) => (u ? toDisplay(x, u, units) : x);
+    const fieldText = (x: number, u: UnitKind | null, d: number) => { const v = disp(x, u); return f(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : d); };
+    const vU = () => (units === 'metric' ? 'km/h' : 'mph');
+    const spd = (v: number) => `${f(speedDisplay(v, units), 1)} ${vU()}`;
+    const gearName = (r: number, k: number) => `${r}/${k}`;
+    const circNow = () => (s.tyre === 'custom' ? s.circ : tyreSize(s.tyre)!.circ);
+    const nearest = (list: number[], x: number) => list.reduce((a, b) => (Math.abs(b - x) < Math.abs(a - x) ? b : a));
+
+    function fillFields() {
+      for (const fd of FIELDS) {
+        const el = $<HTMLInputElement>(`#gr-${fd.id}`);
+        if (document.activeElement !== el) el.value = fieldText(s[fd.id], fd.u, fd.d);
+      }
+      $<HTMLSelectElement>('#gr-tyre').value = s.tyre;
+      const ringsEl = $<HTMLInputElement>('#gr-rings');
+      if (document.activeElement !== ringsEl) ringsEl.value = s.rings.join('/');
+      const cogsEl = $<HTMLInputElement>('#gr-cogs');
+      if (document.activeElement !== cogsEl) cogsEl.value = s.cogs.join('-');
+      root!.querySelectorAll<HTMLElement>('[data-u]').forEach((el) => (el.textContent = unitLabel(el.dataset.u as UnitKind, units)));
+      syncRanges();
+    }
+    function syncRanges() {
+      const set = (id: string, x: number) => { const r = $<HTMLInputElement>(`#gr-${id}-r`); r.value = String(x); setFill(r); };
+      set('cadence', s.cadence); set('grade', s.grade);
+    }
+
+    function render() {
+      const circ = circNow();
+      const g = gear(s.ring, s.cog, circ, s.crank, s.cadence);
+      const gname = gearName(s.ring, s.cog);
+      const t = tyreSize(s.tyre);
+      const big = f(speedDisplay(g.speed, units), 1);
+      out('label').textContent = tpl(ui.resultSpeed, { rpm: f(s.cadence, 0) });
+      out('big').textContent = big;
+      out('unit').textContent = vU();
+      out('note').textContent = tpl(ui.note, { gear: gname, tyre: t ? `${t.name} (${t.iso})` : tpl(ui.customTyre, { c: f(circ, 0) }) });
+      const stats: [string, string][] = [[ui.development, `${f(g.development, 2)} m`], [ui.gearInches, f(g.gearInches, 1)], [ui.gainRatio, f(g.gainRatio, 2)], [ui.ratio, f(g.ratio, 2)]];
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+
+      const cads = [-20, -10, 0, 10, 20].map((d) => s.cadence + d).filter((x) => x >= GEAR_LIMITS.cadence[0] && x <= GEAR_LIMITS.cadence[1]);
+      out('cadtab').innerHTML = `<tbody>${cads.map((rpm) => `<tr${rpm === s.cadence ? ' class="me"' : ''}><td>${esc(`${f(rpm, 0)} ${ui.rpm}`)}</td><td>${esc(spd(gearSpeed(s.ring, s.cog, circ, rpm)))}</td></tr>`).join('')}</tbody>`;
+
+      // Neighbouring cog on the chosen cassette: how big the next shift is.
+      const i = s.cogs.indexOf(s.cog);
+      let ins = '';
+      if (i >= 0 && s.cogs.length > 1) {
+        const easier = i < s.cogs.length - 1;
+        const n = s.cogs[easier ? i + 1 : i - 1];
+        const d = Math.abs(speedDisplay(gearSpeed(s.ring, n, circ, s.cadence), units) - speedDisplay(g.speed, units));
+        const p = (Math.max(n, s.cog) / Math.min(n, s.cog) - 1) * 100;
+        ins = tpl(easier ? ui.insEasier : ui.insHarder, { gear: gearName(s.ring, n), d: `${f(d, 1)} ${vU()}`, p: f(p, 0) });
+      }
+      out('insight').textContent = ins;
+
+      out('circ').textContent = t ? tpl(t.source === 'formula' ? ui.circFormula : ui.circCateye, { c: f(t.circ, 0) }) : '';
+      $<HTMLElement>('[data-field="circ"]').hidden = s.tyre !== 'custom';
+
+      out('s-label').textContent = tpl(ui.stickyLabel, { gear: gname, rpm: f(s.cadence, 0) });
+      out('s-big').textContent = `${big} ${vU()}`;
+      out('s-side').textContent = `${f(g.development, 2)} m`;
+
+      renderDrive(circ);
+      renderClimb(circ);
+      draw();
+    }
+
+    function renderDrive(circ: number) {
+      $<HTMLSelectElement>('#gr-chainset').value = ringsCustom ? 'custom' : chainsetKey(s.rings) ?? 'custom';
+      $<HTMLSelectElement>('#gr-cassette').value = cogsCustom ? 'custom' : cassetteKey(s.cogs) ?? 'custom';
+      $<HTMLElement>('[data-field="rings"]').hidden = !ringsCustom;
+      $<HTMLElement>('[data-field="cogs"]').hidden = !cogsCustom;
+      $<HTMLElement>('[data-field="custom-drive"]').hidden = !ringsCustom && !cogsCustom;
+      root!.querySelectorAll<HTMLElement>('[data-show]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === s.show)));
+      out('table-sub').textContent = tpl(ui[`sub_${s.show}`], { u: vU(), rpm: f(s.cadence, 0) });
+
+      const [lr, lc] = lowestGear(s.rings, s.cogs);
+      const [hr, hc] = highestGear(s.rings, s.cogs);
+      out('span').textContent = `${ui.lowest} ${gearName(lr, lc)} · ${ui.highest} ${gearName(hr, hc)} · ${ui.spread} ${f(((hr / hc) / (lr / lc)) * 100, 0)} %`;
+
+      const val = (r: number, k: number) => {
+        const g = gear(r, k, circ, s.crank, s.cadence);
+        return s.show === 'speed' ? f(speedDisplay(g.speed, units), 1) : s.show === 'dev' ? f(g.development, 2) : f(g.gearInches, 1);
+      };
+      const head = `<thead><tr><th scope="col">${esc(ui.cogHead)}</th>${s.rings.map((r) => `<th scope="col">${esc(tpl(ui.ringHead, { n: String(r) }))}</th>`).join('')}<th scope="col">${esc(ui.step)}</th></tr></thead>`;
+      const body = s.cogs.map((k, j) => {
+        const cells = s.rings.map((r) => `<td><button type="button" data-g="${r}-${k}" aria-pressed="${r === s.ring && k === s.cog}" aria-label="${gearName(r, k)}">${val(r, k)}</button></td>`).join('');
+        const step = j ? `${f((k / s.cogs[j - 1] - 1) * 100, 0)} %` : '';
+        return `<tr><th scope="row">${k}</th>${cells}<td class="g-step">${step}</td></tr>`;
+      }).join('');
+      out('gears').innerHTML = `${head}<tbody>${body}</tbody>`;
+    }
+
+    function renderClimb(circ: number) {
+      const [lr, lc] = lowestGear(s.rings, s.cogs);
+      const gname = gearName(lr, lc);
+      const tyre = physicsTyre(tyreSize(s.tyre)?.group);
+      const setup: RiderSetup = { rider: s.rider, height, bike: s.bike, pos: tyre === 'mtb' ? 'mtb' : 'hoods', tyre, surface: 'smooth', drive: 'der', grade: s.grade, wind: 0, temp: 20, alt: 0 };
+      const r = climbCheck(conditions(setup), s.power, lr, lc, circ, s.min);
+      const base = { p: f(s.power, 0), v: spd(r.speed), c: f(r.cadence, 0), gear: gname, min: f(s.min, 0) };
+      let txt: string;
+      if (r.ok) {
+        const mg = maxGrade(setup, s.power, lr, lc, circ, s.min);
+        txt = mg >= 25 ? tpl(ui.climbOkAll, base) : tpl(ui.climbOk, { ...base, g: f(Math.floor(mg * 10) / 10, 1) });
+      } else {
+        const cog = cogFor(lr, r.ratioNeeded);
+        const alt = cog <= GEAR_LIMITS.cog[1] ? tpl(ui.climbAlt, { gear: gearName(lr, cog) }) : '';
+        txt = tpl(ui.climbNo, { ...base, w: f(Math.round(r.powerForMin), 0), r: f(r.ratioNeeded, 2), alt });
+      }
+      out('climb-gear').textContent = tpl(ui.climbGear, { gear: gname, dev: `${f(gear(lr, lc, circ, s.crank, s.cadence).development, 2)} m` });
+      out('climb').textContent = txt;
+      const stats: [string, string][] = [
+        [ui.cStatSpeed, spd(r.speed)],
+        [tpl(ui.cStatCad, { gear: gname }), `${f(r.cadence, 0)} ${ui.rpm}`],
+        [tpl(ui.cStatPower, { min: f(s.min, 0) }), `${f(Math.round(r.powerForMin), 0)} W`],
+      ];
+      out('climb-stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+      out('climb-assume').textContent = tpl(ui.climbAssume, { tyre: ui[`tyre_${tyre}`] });
+    }
+
+    // Chart: one row per chainring, a dot per cog on a speed axis, so gaps and
+    // overlaps between the chainrings show at a glance.
+    const fig = $<HTMLElement>('[data-fig]');
+    const svg = fig.querySelector('svg')!;
+    function draw() {
+      const W = fig.clientWidth;
+      if (!W) return;
+      const circ = circNow();
+      const m = { l: 44, r: 16, t: 30, b: 44 };
+      const rowH = 34;
+      const H = m.t + s.rings.length * rowH + m.b;
+      fig.style.height = `${H}px`;
+      const v = (r: number, k: number) => speedDisplay(gearSpeed(r, k, circ, s.cadence), units);
+      const cur = v(s.ring, s.cog);
+      const all = s.rings.flatMap((r) => s.cogs.map((k) => v(r, k))).concat(cur);
+      const lo = Math.min(...all), hi = Math.max(...all);
+      const step = hi - lo > 50 ? 10 : 5;
+      const xMin = Math.max(0, Math.floor(lo / step) * step), xMax = Math.max(xMin + step, Math.ceil(hi / step) * step);
+      const pw = W - m.l - m.r;
+      const X = (x: number) => m.l + ((x - xMin) / (xMax - xMin)) * pw;
+      const narrow = W < 560;
+      let o = '';
+      for (let x = xMin, n = 0; x <= xMax + 1e-9; x += step, n++) {
+        if (narrow && n % 2) continue;
+        o += `<line x1="${X(x).toFixed(1)}" x2="${X(x).toFixed(1)}" y1="${m.t - 6}" y2="${H - m.b + 4}" stroke="#E5E5E1"/><text x="${X(x).toFixed(1)}" y="${H - m.b + 20}" text-anchor="middle">${x}</text>`;
+      }
+      o += `<text x="${m.l + pw}" y="${H - 4}" text-anchor="end">${esc(tpl(ui.chartAxis, { u: vU(), rpm: f(s.cadence, 0) }))}</text>`;
+      s.rings.forEach((r, i) => {
+        const y = m.t + i * rowH + rowH / 2;
+        const xs = s.cogs.map((k) => X(v(r, k)));
+        o += `<line x1="${Math.min(...xs).toFixed(1)}" x2="${Math.max(...xs).toFixed(1)}" y1="${y}" y2="${y}" stroke="#CBCCC8" stroke-width="2"/>`;
+        o += `<text x="${m.l - 10}" y="${y + 4}" text-anchor="end">${r}</text>`;
+        xs.forEach((x) => (o += `<circle cx="${x.toFixed(1)}" cy="${y}" r="4.5" fill="#fff" stroke="#5F646D" stroke-width="1.5"/>`));
+      });
+      const cx = X(cur);
+      const ri = s.rings.indexOf(s.ring);
+      o += `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${m.t - 6}" y2="${H - m.b + 4}" stroke="#C2552B" stroke-dasharray="3 4"/>`;
+      if (ri >= 0 && s.cogs.includes(s.cog)) o += `<circle cx="${cx.toFixed(1)}" cy="${m.t + ri * rowH + rowH / 2}" r="7" fill="#C2552B" stroke="#fff" stroke-width="2"/>`;
+      const right = cx > m.l + pw * 0.6;
+      o += `<text x="${(cx + (right ? -8 : 8)).toFixed(1)}" y="${m.t - 12}" text-anchor="${right ? 'end' : 'start'}" style="fill:#16181D;font-weight:600">${esc(`${gearName(s.ring, s.cog)} · ${f(cur, 1)} ${vU()}`)}</text>`;
+      svg.innerHTML = o;
+    }
+    new ResizeObserver(draw).observe(fig);
+
+    // Events
+    for (const fd of FIELDS) {
+      const el = $<HTMLInputElement>(`#gr-${fd.id}`);
+      el.addEventListener('input', () => {
+        const x = parseNumber(el.value);
+        if (!Number.isFinite(x)) return;
+        const v = fd.u ? fromDisplay(x, fd.u, units) : x;
+        if ((fd.int && !Number.isInteger(v)) || v < fd.lim[0] || v > fd.lim[1]) return;
+        s[fd.id] = v;
+        if (fd.id === 'rider') saveProfile({ rider: v });
+        syncRanges(); render();
+      });
+      el.addEventListener('blur', fillFields);
+    }
+    for (const id of ['cadence', 'grade'] as const) {
+      const r = $<HTMLInputElement>(`#gr-${id}-r`);
+      r.addEventListener('input', () => {
+        s[id] = Number(r.value);
+        $<HTMLInputElement>(`#gr-${id}`).value = fieldText(s[id], null, id === 'grade' ? 1 : 0);
+        setFill(r); render();
+      });
+    }
+    $<HTMLSelectElement>('#gr-tyre').addEventListener('change', (e) => {
+      const v = (e.target as HTMLSelectElement).value;
+      if (v === 'custom' && s.tyre !== 'custom') s.circ = Math.round(circNow());
+      s.tyre = v;
+      fillFields(); render();
+    });
+    // A new preset moves the selected gear onto the nearest ring and cog it has.
+    const fitGear = () => {
+      if (!s.rings.includes(s.ring)) s.ring = nearest(s.rings, s.ring);
+      if (!s.cogs.includes(s.cog)) s.cog = nearest(s.cogs, s.cog);
+    };
+    $<HTMLSelectElement>('#gr-chainset').addEventListener('change', (e) => {
+      const v = (e.target as HTMLSelectElement).value;
+      ringsCustom = v === 'custom';
+      if (!ringsCustom) { s.rings = presetRings(v); fitGear(); }
+      fillFields(); render();
+    });
+    $<HTMLSelectElement>('#gr-cassette').addEventListener('change', (e) => {
+      const v = (e.target as HTMLSelectElement).value;
+      cogsCustom = v === 'custom';
+      if (!cogsCustom) { s.cogs = presetCogs(v); fitGear(); }
+      fillFields(); render();
+    });
+    $<HTMLInputElement>('#gr-rings').addEventListener('input', (e) => {
+      const r = parseTeeth((e.target as HTMLInputElement).value, 'ring');
+      if (r.length) { s.rings = r; render(); }
+    });
+    $<HTMLInputElement>('#gr-cogs').addEventListener('input', (e) => {
+      const k = parseTeeth((e.target as HTMLInputElement).value, 'cog');
+      if (k.length) { s.cogs = k; render(); }
+    });
+    for (const id of ['#gr-rings', '#gr-cogs']) $<HTMLInputElement>(id).addEventListener('blur', fillFields);
+    root.querySelectorAll<HTMLButtonElement>('[data-show]').forEach((b) => b.addEventListener('click', () => { s.show = b.dataset.show as Show; render(); }));
+    out('gears').addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-g]');
+      if (!b) return;
+      const [r, k] = b.dataset.g!.split('-').map(Number);
+      s.ring = r; s.cog = k;
+      fillFields(); render();
+      $<HTMLButtonElement>(`[data-g="${r}-${k}"]`).focus();
+    });
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => {
+      s = fresh(); ringsCustom = false; cogsCustom = false;
+      fillFields(); render();
+    });
+    initShare(root, () => ({
+      r: s.ring, c: s.cog, t: s.tyre, ...(s.tyre === 'custom' ? { mm: Math.round(s.circ) } : {}),
+      rpm: s.cadence, cr: s.crank, cs: s.rings.join('-'), k: s.cogs.join('-'), show: s.show,
+      g: s.grade, p: Math.round(s.power), kg: +s.rider.toFixed(1), bike: +s.bike.toFixed(1), min: s.min,
+    }));
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    initUnits((u) => { units = u; fillFields(); render(); });
+  }
+</script>

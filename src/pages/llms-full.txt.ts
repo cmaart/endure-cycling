@@ -3,6 +3,7 @@ import { getTranslations } from '../i18n/translations';
 import { featurePages, type FeatureKey } from '../i18n/features';
 import { vsContent, vsKeys } from '../i18n/vs';
 import { guides, type GuideKey } from '../i18n/guides';
+import { calculatorKeys, calculatorPages } from '../i18n/calculators';
 import { withPrices } from '../utils/prices';
 import { localeUrl } from '../utils/paths';
 
@@ -114,6 +115,24 @@ export const GET: APIRoute = () => {
     for (const s of g.sections) {
       out.push('', `#### ${plain(s.title)}`, '', plain(s.body) + bullets(s.bullets));
     }
+  }
+
+  out.push('', '## Free calculators');
+  for (const key of calculatorKeys) {
+    const c = calculatorPages[lang][key];
+    out.push(
+      '',
+      `### ${plain(c.h1)}`,
+      '',
+      `Source: ${localeUrl(lang, `/calculators/${key}`)} (updated ${c.dateModified})`,
+      '',
+      plain(c.directAnswer),
+    );
+    for (const s of c.sections) {
+      out.push('', `#### ${plain(s.title)}`, '', plain(s.body) + bullets(s.bullets));
+      if (s.after) out.push('', plain(s.after));
+    }
+    out.push(faq(c.faq).replace(/^\n\n### FAQ/, '\n\n#### FAQ'));
   }
 
   return new Response(out.join('\n').replace(/\n{3,}/g, '\n\n') + '\n', {

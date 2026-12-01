@@ -3,6 +3,8 @@ import { getTranslations } from '../i18n/translations';
 import { config } from '../config';
 import { localeHref } from '../utils/paths';
 import { vsKeys } from '../i18n/vs';
+import { calculatorKeys, calculatorPages } from '../i18n/calculators';
+import { calculatorCommon } from '../i18n/calculators/common';
 import StoreBadges from './StoreBadges.astro';
 import WebAppLink from './WebAppLink.astro';
 
@@ -41,6 +43,11 @@ const featureLinks = [
   { href: localeHref(lang, '/features/climbing-efficiency'), label: t.featureClimbing },
   { href: localeHref(lang, '/supported-trainers'), label: t.supportedTrainers },
 ];
+
+// Free calculators: own column so every page links to all of them.
+const calculatorLinks = calculatorKeys.map((k) => ({ href: localeHref(lang, `/calculators/${k}`), label: calculatorPages[lang][k].card.title }));
+const calculatorsTitle = calculatorCommon[lang].root;
+const calculatorsHref = localeHref(lang, '/calculators');
 ---
 
 <footer class="relative overflow-hidden">
@@ -65,7 +72,7 @@ const featureLinks = [
   <!-- Link grid -->
   <div class="page-container"><div class="border-t border-slate-900/10"></div></div>
   <div class="page-container pt-16 pb-12">
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+    <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
       <!-- Brand -->
       <div class="lg:col-span-2">
         <a href={localeHref(lang)} class="inline-flex items-center gap-2.5 mb-4" aria-label="ENDURE">
@@ -91,8 +98,22 @@ const featureLinks = [
         </ul>
       </div>
 
-      <!-- Links -->
+      <!-- Calculators -->
       <div class="lg:col-start-4">
+        <h4 class="font-bold mb-4 text-slate-900"><a href={calculatorsHref} class="hover:text-accent transition-colors">{calculatorsTitle}</a></h4>
+        <ul class="space-y-2">
+          {calculatorLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-slate-600 hover:text-accent transition-colors text-sm">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Links -->
+      <div class="lg:col-start-5">
         <h4 class="font-bold mb-4 text-slate-900">{t.linksTitle}</h4>
         <ul class="space-y-2">
           <li>

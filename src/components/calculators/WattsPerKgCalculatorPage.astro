@@ -1,0 +1,289 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import { DURATIONS, SEXES } from '../../calculators/wkg';
+import { fmt, toDisplay } from '../../calculators/units';
+import { localeHref } from '../../utils/paths';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang]['watts-per-kg'].ui;
+const c = calculatorCommon[lang];
+const f = (x: number, d: number) => fmt(x, d, lang);
+
+// W/kg for common power and weight pairs (plain division, no categories: the
+// power profile itself is not reprinted).
+const powers = [200, 250, 300, 350];
+const tables: Record<string, CalcTable> = {
+  grid: {
+    head: [ui.tWeight, ...powers.map((p) => `${p} W`)],
+    numeric: [1, 2, 3, 4],
+    rows: [55, 65, 75, 85, 95].map((kg) => [`${kg} kg <span class="text-slate-500">(${f(toDisplay(kg, 'kg', 'imperial'), 0)} lb)</span>`, ...powers.map((p) => f(p / kg, 2))]),
+    note: ui.tNote,
+  },
+};
+const links = { zones: localeHref(lang, '/calculators/power-zones'), vo2max: localeHref(lang, '/calculators/vo2max') };
+const widgetData = { lang, ui, links };
+---
+
+<CalculatorShell lang={lang} calc="watts-per-kg" tables={tables}>
+  <div class="c-calc" data-wkg-calc>
+    <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+      <div class="c-modes" role="group">
+        {DURATIONS.map((d) => <button type="button" data-dur={d} aria-pressed={d === 'ft' ? 'true' : 'false'}>{ui[`dur_${d}`]}</button>)}
+      </div>
+
+      <div class="c-grp">
+        <div class="c-f">
+          <label for="wk-p" id="wk-p-l" data-out="p-label">{ui.power_ft}</label>
+          <div class="c-slide"><input type="range" id="wk-p-r" aria-labelledby="wk-p-l" /><div class="c-inp"><input id="wk-p" inputmode="decimal" /><span class="c-u">W</span></div></div>
+          <p class="c-hint" data-out="p-hint">{ui.powerHint_ft}</p>
+        </div>
+      </div>
+
+      <div class="c-grp">
+        <h3>{ui.rider}</h3>
+        <div class="c-row">
+          <div class="c-f">
+            <label for="wk-kg">{ui.weight}</label>
+            <div class="c-inp"><input id="wk-kg" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div>
+            <p class="c-hint">{ui.weightHint}</p>
+          </div>
+          <div class="c-f" style="margin-top:0">
+            <span class="c-label" id="wk-sex-l">{ui.sex}</span>
+            <div class="c-seg wk-sex" role="group" aria-labelledby="wk-sex-l">
+              {SEXES.map((x) => <button type="button" data-sex={x} aria-pressed={x === 'm' ? 'true' : 'false'}>{ui[x]}</button>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="c-result" data-c-result aria-live="polite">
+      <p class="c-rlabel" data-out="label">{ui.result_ft}</p>
+      <p class="c-big"><b data-out="big">–</b><span>W/kg</span></p>
+      <p class="c-note" data-out="note"></p>
+      <div class="c-stats" data-out="stats"></div>
+      <p class="c-h4">{ui.scaleTitle}</p>
+      <div class="wk-fig" data-fig><svg role="img" aria-label={ui.scaleTitle}></svg></div>
+      <p class="c-hint">{ui.scaleNote}</p>
+      <p class="c-insight" data-out="insight"></p>
+      <p class="wk-link" data-out="link-wrap"><a data-out="link" href={links.zones}>{ui.link_ft}</a></p>
+      <div class="c-acts">
+        <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+        <button type="button" class="c-btn" data-reset>{c.reset}</button>
+        <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+      </div>
+      <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+      <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+    </div>
+  </div>
+
+  <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+  <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+</CalculatorShell>
+
+<style is:global>
+  .wk-fig { position: relative; height: 92px; margin-top: 2px; }
+  .wk-fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .wk-fig text { font: 12px var(--font-sans); fill: var(--c-ink2); font-variant-numeric: tabular-nums; }
+  .wk-sex { display: flex; width: 100%; }
+  .wk-sex button { flex: 1; min-height: 40px; }
+  .wk-link { margin: 14px 0 0; font-size: 14px; }
+  .wk-link a { color: var(--c-ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--c-accent); text-underline-offset: 3px; }
+</style>
+
+<script>
+  import {
+    CATEGORIES, DURATIONS, KG_MAX, KG_MIN, LAST_ROW, POWER_DEFAULT, POWER_RANGE, SEXES, SLIDER_RANGE,
+    categoryEdges, classify, rowValue, wattsForEdge, type Duration, type Sex,
+  } from '../../calculators/wkg';
+  import { fmt, fromDisplay, parseNumber, toDisplay, unitLabel, type Units } from '../../calculators/units';
+  import { esc, initShare, initSticky, initUnits, loadProfile, numParam, oneOf, saveProfile, setFill, sharedParams } from '../../scripts/calculator-common';
+
+  const root = document.querySelector<HTMLElement>('[data-wkg-calc]');
+  const dataEl = document.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui, links } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string>; links: { zones: string; vo2max: string } };
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const tpl = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+    const cat = (i: number) => ui[`cat_${CATEGORIES[i]}`];
+    /** Category colours from World class (index 0) down to Novice 1: darker is higher. */
+    const CAT_COLORS = ['#16181D', '#8E3A1A', '#C2552B', '#D06A3F', '#E28A62', '#EBB196', '#F2D3C3', '#DCDCD7', '#ECECE8'];
+
+    interface State { dur: Duration; power: Record<Duration, number>; kg: number; sex: Sex }
+    const DEF: State = { dur: 'ft', power: { ...POWER_DEFAULT }, kg: 75, sex: 'm' };
+    const clone = (x: State): State => ({ ...x, power: { ...x.power } });
+    const within = (x: number | undefined, lo: number, hi: number) => (x !== undefined && Number.isFinite(x) && x >= lo && x <= hi ? x : undefined);
+
+    const profile = loadProfile();
+    let s = clone(DEF);
+    s.power.ft = within(profile.ftp, ...POWER_RANGE.ft) ?? s.power.ft;
+    s.kg = within(profile.rider, KG_MIN, KG_MAX) ?? s.kg;
+    let units: Units = 'metric';
+
+    // Shared link parameters override the profile.
+    const q = sharedParams();
+    s.dur = oneOf(q, 'd', DURATIONS) ?? s.dur;
+    const qp = numParam(q, 'p', ...POWER_RANGE[s.dur]);
+    if (qp !== undefined) s.power[s.dur] = qp;
+    s.kg = numParam(q, 'kg', KG_MIN, KG_MAX) ?? s.kg;
+    s.sex = oneOf(q, 'sex', SEXES) ?? s.sex;
+
+    /** Range warning for the field being edited; cleared on the next valid input or on blur. */
+    let bad = '';
+    const kgText = (kg: number) => { const v = toDisplay(kg, 'kg', units); return f(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1); };
+
+    function fillFields() {
+      const pEl = $<HTMLInputElement>('#wk-p');
+      if (document.activeElement !== pEl) pEl.value = String(Math.round(s.power[s.dur])); // no thousands separator: the field parses it back
+      const kgEl = $<HTMLInputElement>('#wk-kg');
+      if (document.activeElement !== kgEl) kgEl.value = kgText(s.kg);
+      const r = $<HTMLInputElement>('#wk-p-r');
+      const [min, max, step] = SLIDER_RANGE[s.dur];
+      r.min = String(min); r.max = String(max); r.step = String(step);
+      out('p-label').textContent = ui[`power_${s.dur}`];
+      out('p-hint').textContent = ui[`powerHint_${s.dur}`];
+      root!.querySelectorAll<HTMLElement>('[data-u]').forEach((el) => (el.textContent = unitLabel('kg', units)));
+      syncRange();
+    }
+    function syncRange() { const r = $<HTMLInputElement>('#wk-p-r'); r.value = String(s.power[s.dur]); setFill(r); }
+
+    let last: { v: number; idx: number } | null = null;
+    function render() {
+      root!.querySelectorAll<HTMLElement>('[data-dur]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dur === s.dur)));
+      root!.querySelectorAll<HTMLElement>('[data-sex]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sex === s.sex)));
+
+      const P = s.power[s.dur];
+      const v = P / s.kg;
+      const cl = classify(v, s.sex, s.dur);
+      const label = ui[`result_${s.dur}`];
+      out('label').textContent = label;
+      out('big').textContent = f(v, 2);
+      out('note').textContent = tpl(ui.note, { sex: s.sex === 'm' ? ui.noteM : ui.noteF, dur: ui[`noteDur_${s.dur}`] });
+
+      // The category's band in whole watts at this weight.
+      const loW = cl.lo !== null ? wattsForEdge(cl.lo, s.kg) : null;
+      const nextW = cl.hi !== null ? wattsForEdge(cl.hi, s.kg) : null;
+      const band = loW !== null && nextW !== null ? `${loW}–${nextW - 1} W` : loW !== null ? tpl(ui.from, { w: loW }) : tpl(ui.upTo, { w: (nextW as number) - 1 });
+      const stats: [string, string][] = [[ui.category, cat(cl.index)], [tpl(ui.band, { cat: cat(cl.index) }), band]];
+      if (nextW !== null) stats.push([tpl(ui.next, { cat: cat(cl.index - 1) }), tpl(ui.from, { w: nextW })]);
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+
+      let ins: string;
+      if (bad) ins = bad;
+      else if (cl.aboveTop) ins = ui.insAboveTop;
+      else if (nextW !== null) ins = tpl(ui.insNext, { d: Math.max(1, Math.ceil(nextW - P)), cat: cat(cl.index - 1) });
+      else ins = ui.insTop;
+      out('insight').textContent = ins;
+
+      const wrap = out('link-wrap');
+      const a = out('link');
+      if (s.dur === 'ft') {
+        wrap.hidden = false;
+        a.textContent = ui.link_ft;
+        const ftp = Math.round(P);
+        a.setAttribute('href', ftp >= 50 && ftp <= 600 ? `${links.zones}?${new URLSearchParams({ m: 'ftp', ftp: String(ftp), kg: String(+s.kg.toFixed(1)) })}` : links.zones);
+      } else if (s.dur === 'm5') {
+        wrap.hidden = false;
+        a.textContent = ui.link_m5;
+        a.setAttribute('href', links.vo2max);
+      } else wrap.hidden = true;
+
+      out('s-label').textContent = label;
+      out('s-big').textContent = `${f(v, 2)} W/kg`;
+      out('s-side').textContent = cat(cl.index);
+      last = { v, idx: cl.index };
+      draw();
+    }
+
+    // Scale: the nine categories along the W/kg axis, the rider marked on it.
+    const fig = $<HTMLElement>('[data-fig]');
+    const svg = fig.querySelector('svg')!;
+    function draw() {
+      if (!last) return;
+      const W = fig.clientWidth, H = fig.clientHeight;
+      if (!W) return;
+      const { v, idx } = last;
+      const top = rowValue(0, s.sex, s.dur), bottom = rowValue(LAST_ROW, s.sex, s.dur);
+      let lo = Math.min(bottom, v), hi = Math.max(top, v);
+      const pad = (hi - lo) * 0.03;
+      lo = Math.max(0, lo - pad); hi += pad;
+      const m = { l: 2, r: 2 }, pw = W - m.l - m.r;
+      const X = (x: number) => m.l + ((x - lo) / (hi - lo)) * pw;
+      const edges = categoryEdges(s.sex, s.dur);
+      const yB = 32, hB = 24;
+      let o = '';
+      // Bands from Novice 1 (light) to World class (dark), the rider's band outlined.
+      const band = (i: number) => [X(i === CATEGORIES.length - 1 ? lo : edges[i]), X(i === 0 ? hi : edges[i - 1])];
+      CATEGORIES.forEach((_, i) => { const [a, b] = band(i); o += `<rect x="${a.toFixed(1)}" y="${yB}" width="${(b - a).toFixed(1)}" height="${hB}" fill="${CAT_COLORS[i]}"/>`; });
+      edges.forEach((e) => (o += `<line x1="${X(e).toFixed(1)}" x2="${X(e).toFixed(1)}" y1="${yB}" y2="${yB + hB}" stroke="#fff" stroke-width="2"/>`));
+      const [ca, cb] = band(idx);
+      o += `<rect x="${(ca + 1).toFixed(1)}" y="${yB + 1}" width="${Math.max(0, cb - ca - 2).toFixed(1)}" height="${hB - 2}" fill="none" stroke="#16181D" stroke-width="2" rx="2"/>`;
+      // End captions and ticks on round W/kg values, ticks kept clear of the captions.
+      const yT = yB + hB + 20;
+      const capL = cat(CATEGORIES.length - 1), capR = cat(0);
+      const clearL = m.l + capL.length * 6.6 + 12, clearR = W - m.r - capR.length * 6.6 - 12;
+      o += `<text x="${m.l}" y="${yT}" text-anchor="start" style="fill:#6B6F77">${esc(capL)}</text><text x="${W - m.r}" y="${yT}" text-anchor="end" style="fill:#6B6F77">${esc(capR)}</text>`;
+      const span = hi - lo;
+      const step = [0.5, 1, 2, 5].find((st) => span / st <= pw / 48) ?? 5;
+      for (let t = Math.ceil(lo / step) * step; t <= hi + 1e-9; t += step) {
+        const x = X(t);
+        o += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yB + hB}" y2="${yB + hB + 5}" stroke="#9DA0A6"/>`;
+        if (x > clearL && x < clearR) o += `<text x="${x.toFixed(1)}" y="${yT}" text-anchor="middle">${f(t, step < 1 ? 1 : 0)}</text>`;
+      }
+      // Rider marker and label: white halo so it reads on light and dark bands.
+      const x = X(v);
+      o += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yB - 8}" y2="${yB + hB + 4}" stroke="#fff" stroke-width="5"/><line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${yB - 8}" y2="${yB + hB + 4}" stroke="#16181D" stroke-width="2"/><circle cx="${x.toFixed(1)}" cy="${yB + hB / 2}" r="6" fill="#fff" stroke="#16181D" stroke-width="2.5"/>`;
+      const anchor = x < 70 ? 'start' : x > W - 70 ? 'end' : 'middle';
+      o += `<text x="${(anchor === 'start' ? Math.max(x - 6, 0) : anchor === 'end' ? Math.min(x + 6, W) : x).toFixed(1)}" y="${yB - 14}" text-anchor="${anchor}" style="fill:#16181D;font-weight:600">${esc(`${ui.you} ${f(v, 2)} · ${cat(idx)}`)}</text>`;
+      svg.innerHTML = o;
+      svg.setAttribute('aria-label', `${ui.scaleTitle}: ${f(v, 2)} W/kg, ${cat(idx)}`);
+    }
+    new ResizeObserver(draw).observe(fig);
+
+    // Events. A value outside the accepted range leaves the state alone and shows why.
+    const pEl = $<HTMLInputElement>('#wk-p');
+    pEl.addEventListener('input', () => {
+      const x = parseNumber(pEl.value);
+      if (!Number.isFinite(x)) return;
+      const [min, max] = POWER_RANGE[s.dur];
+      if (x < min || x > max) { bad = tpl(ui.rangePower, { min, max }); render(); return; }
+      bad = ''; s.power[s.dur] = x;
+      if (s.dur === 'ft' && x >= 50) saveProfile({ ftp: Math.round(x) });
+      syncRange(); render();
+    });
+    pEl.addEventListener('blur', () => { bad = ''; fillFields(); render(); });
+    const kgEl = $<HTMLInputElement>('#wk-kg');
+    kgEl.addEventListener('input', () => {
+      const x = parseNumber(kgEl.value);
+      if (!Number.isFinite(x)) return;
+      const kg = fromDisplay(x, 'kg', units);
+      if (kg < KG_MIN || kg > KG_MAX) {
+        bad = tpl(ui.rangeKg, { min: f(toDisplay(KG_MIN, 'kg', units), 0), max: f(toDisplay(KG_MAX, 'kg', units), 0), u: unitLabel('kg', units) });
+        render(); return;
+      }
+      bad = ''; s.kg = kg;
+      saveProfile({ rider: kg });
+      render();
+    });
+    kgEl.addEventListener('blur', () => { bad = ''; fillFields(); render(); });
+    $<HTMLInputElement>('#wk-p-r').addEventListener('input', (e) => {
+      const r = e.target as HTMLInputElement;
+      s.power[s.dur] = Number(r.value); bad = '';
+      pEl.value = r.value;
+      if (s.dur === 'ft') saveProfile({ ftp: s.power.ft });
+      setFill(r); render();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-dur]').forEach((b) => b.addEventListener('click', () => { s.dur = b.dataset.dur as Duration; bad = ''; fillFields(); render(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-sex]').forEach((b) => b.addEventListener('click', () => { s.sex = b.dataset.sex as Sex; render(); }));
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => { s = clone(DEF); bad = ''; fillFields(); render(); });
+    initShare(root, () => ({ d: s.dur, p: Math.round(s.power[s.dur]), kg: +s.kg.toFixed(1), sex: s.sex }));
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    initUnits((u) => { units = u; fillFields(); render(); });
+  }
+</script>

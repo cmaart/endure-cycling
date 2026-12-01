@@ -37,6 +37,17 @@ Full text of every product, comparison and guide page in one file: https://www.e
 - [Heat training with the CORE sensor](https://www.endure-cycling.com/guides/heat-training-core-sensor/)
 - [.ZWO, .MRC and .ERG workout files](https://www.endure-cycling.com/guides/zwo-mrc-erg-files/)
 
+## Free calculators
+
+- [Calculators index](https://www.endure-cycling.com/calculators/)
+- [Cycling power calculator](https://www.endure-cycling.com/calculators/cycling-power/): watts to speed, speed to watts, distance to time; riding position, tyres, surface, weight, height, gradient, wind, altitude (Martin et al. 1998 model)
+- [Climb time calculator](https://www.endure-cycling.com/calculators/climb-time/): riding time, VAM and W/kg for more than 50 famous climbs (Sa Calobra, Alpe d'Huez, Stelvio, Grossglockner) with km-by-km profiles, or the watts for a target time
+- [Gear ratio calculator](https://www.endure-cycling.com/calculators/gear-ratio/): speed at cadence, development, gear inches and gain ratio for every chainring and cog
+- [Power zones calculator](https://www.endure-cycling.com/calculators/power-zones/): Coggan zones and sweet spot from FTP, FTP from 20-min, ramp, 8-min and 60-min tests
+- [Watts per kilo calculator](https://www.endure-cycling.com/calculators/watts-per-kg/): W/kg and rider category from Coggan's power profile
+- [Heart-rate zone calculator](https://www.endure-cycling.com/calculators/heart-rate-zones/): zones from threshold heart rate (Friel), heart-rate reserve (Karvonen) or maximum heart rate, HRmax estimate (Tanaka)
+- [VO2max calculator](https://www.endure-cycling.com/calculators/vo2max/): VO2max estimate from a 5-minute all-out test (Sitko et al. 2022) with its error range
+
 ## Company
 
 - [About](https://www.endure-cycling.com/about/)

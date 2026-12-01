@@ -1,0 +1,249 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import { labRange, litres, vo2maxSitko } from '../../calculators/vo2max';
+import { fmt } from '../../calculators/units';
+import { localeHref } from '../../utils/paths';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang].vo2max.ui;
+const c = calculatorCommon[lang];
+const f = (x: number, d: number) => fmt(x, d, lang);
+const r0 = (x: number) => Math.round(x + 1e-9);
+
+// Reference tables, computed with the same module the widget uses.
+const WKGS = [2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6];
+const KGS = [60, 65, 70, 75, 80, 85];
+const tables: Record<string, CalcTable> = {
+  examples: {
+    head: [ui.tWkg, ui.tEstimate, ui.tLabRange, ui.tLabAvg],
+    numeric: [0, 1, 2, 3],
+    rows: WKGS.map((w) => {
+      const v = vo2maxSitko(w, 1);
+      const l = labRange(v);
+      return [f(w, 1), String(r0(v)), `${r0(l.low)}–${r0(l.high)}`, String(r0(l.typical))];
+    }),
+    note: ui.tExNote,
+  },
+  weight: {
+    head: [ui.tWeight, 'W/kg', ui.tRel, ui.tAbs],
+    numeric: [0, 1, 2, 3],
+    rows: KGS.map((kg) => {
+      const v = vo2maxSitko(300, kg);
+      return [`${kg} kg`, f(300 / kg, 2), String(r0(v)), f(litres(v, kg), 2)];
+    }),
+    note: ui.tWeightNote,
+  },
+};
+
+const widgetData = { lang, ui };
+---
+
+<CalculatorShell lang={lang} calc="vo2max" tables={tables}>
+  <div class="c-calc" data-vo2-calc>
+    <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+      <div class="c-grp">
+        <div class="c-f">
+          <label for="vo-power">{ui.power}</label>
+          <div class="c-slide"><input type="range" id="vo-power-r" min="100" max="600" step="5" aria-label={ui.power} /><div class="c-inp"><input id="vo-power" inputmode="decimal" /><span class="c-u">W</span></div></div>
+          <p class="c-hint">{ui.powerHint}</p>
+        </div>
+        <div class="c-f">
+          <label for="vo-kg">{ui.weight}</label>
+          <div class="c-slide"><input type="range" id="vo-kg-r" min="40" max="120" step="0.5" aria-label={ui.weight} /><div class="c-inp"><input id="vo-kg" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+        </div>
+      </div>
+      <p class="c-coach">{ui.wkgLead} <a href={localeHref(lang, '/calculators/watts-per-kg')}>{ui.wkgLink}</a></p>
+    </form>
+
+    <div class="c-result" data-c-result aria-live="polite">
+      <p class="c-rlabel">{ui.resultLabel}</p>
+      <p class="c-big"><b data-out="big">–</b><span>{ui.unit}</span></p>
+      <p class="c-note">{ui.note}</p>
+      <div class="c-stats" data-out="stats"></div>
+      <div data-out="lab">
+        <p class="c-h4">{ui.labTitle}</p>
+        <p data-out="lab-range" style="margin:0;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums"></p>
+        <div data-out="scale" style="position:relative;height:44px;margin-top:6px"></div>
+        <div class="c-keyrow" style="margin-top:4px">
+          <span><i style="background:#C2552B;width:10px;border-radius:50%"></i>{ui.labEst}</span>
+          <span><i style="background:rgba(194,85,43,.32)"></i>{ui.labBand}</span>
+        </div>
+        <p class="c-note" data-out="lab-note"></p>
+      </div>
+      <p class="c-insight" data-out="insight"></p>
+      <div class="c-acts">
+        <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+        <button type="button" class="c-btn" data-reset>{c.reset}</button>
+        <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+      </div>
+      <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+      <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+    </div>
+  </div>
+
+  <div class="c-panel c-band">
+    <h2>{ui.chartTitle}</h2>
+    <p>{ui.chartSub}</p>
+    <div class="c-fig" data-fig><svg role="img" aria-label={ui.chartTitle}></svg></div>
+    <div class="c-keyrow">
+      <span><i style="background:#C2552B;height:3px"></i>{ui.keyLine}</span>
+      <span><i style="background:rgba(194,85,43,.16)"></i>{ui.keyBand}</span>
+      <span><i style="background:repeating-linear-gradient(90deg,#C2552B 0 4px,transparent 4px 7px);height:3px"></i>{ui.keyDash}</span>
+    </div>
+  </div>
+
+  <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+  <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+</CalculatorShell>
+
+<script>
+  import { BORSZCZ, LIMITS, WKG, estimate, labRange, vo2maxSitko, type Vo2Result } from '../../calculators/vo2max';
+  import { fmt, fromDisplay, parseNumber, toDisplay, unitLabel, type Units } from '../../calculators/units';
+  import { esc, initShare, initSticky, initUnits, loadProfile, numParam, saveProfile, setFill, sharedParams } from '../../scripts/calculator-common';
+
+  const root = document.querySelector<HTMLElement>('[data-vo2-calc]');
+  const dataEl = document.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string> };
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const r0 = (x: number) => Math.round(x + 1e-9);
+    const tpl = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ''));
+
+    interface State { power: number; kg: number }
+    const DEF: State = { power: 300, kg: 75 };
+    const profile = loadProfile();
+    let s: State = { ...DEF, kg: profile.rider ?? DEF.kg };
+    let units: Units = 'metric';
+
+    // Shared link parameters override the profile.
+    const q = sharedParams();
+    s.power = numParam(q, 'p', LIMITS.power[0], LIMITS.power[1]) ?? s.power;
+    s.kg = numParam(q, 'kg', LIMITS.kg[0], LIMITS.kg[1]) ?? s.kg;
+
+    const kgText = () => { const v = toDisplay(s.kg, 'kg', units); return f(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : 1); };
+    function fillFields() {
+      const p = $<HTMLInputElement>('#vo-power');
+      if (document.activeElement !== p) p.value = f(s.power, Number.isInteger(s.power) ? 0 : 1);
+      const k = $<HTMLInputElement>('#vo-kg');
+      if (document.activeElement !== k) k.value = kgText();
+      document.querySelectorAll<HTMLElement>('[data-vo2-calc] [data-u]').forEach((el) => (el.textContent = unitLabel('kg', units)));
+      const kr = $<HTMLInputElement>('#vo-kg-r');
+      kr.min = units === 'metric' ? '40' : '88';
+      kr.max = units === 'metric' ? '120' : '265';
+      kr.step = units === 'metric' ? '0.5' : '1';
+      syncRanges();
+    }
+    function syncRanges() {
+      const pr = $<HTMLInputElement>('#vo-power-r'); pr.value = String(s.power); setFill(pr);
+      const kr = $<HTMLInputElement>('#vo-kg-r'); kr.value = String(toDisplay(s.kg, 'kg', units)); setFill(kr);
+    }
+
+    let last: Vo2Result | null = null;
+    function render() {
+      const r = estimate(s.power, s.kg);
+      last = r;
+      const show = r.status === 'ok' || r.status === 'extrapolate';
+      const big = show ? String(r0(r.vo2)) : '–';
+      out('big').textContent = big;
+      out('s-label').textContent = ui.resultLabel;
+      out('s-big').textContent = show ? `${big} ${ui.unit}` : '–';
+      out('s-side').textContent = show ? `${f(r.litres, 2)} ${ui.tAbs}` : '';
+
+      const stats: [string, string][] = show
+        ? [[ui.sAbs, `${f(r.litres, 2)} ${ui.tAbs}`], [ui.sWkg, `${f(r.wkg, 2)} W/kg`], [ui.sTypical, `≈ ${r0(r.lab.typical)}`]]
+        : r.status === 'invalid' ? [] : [[ui.sWkg, `${f(r.wkg, 2)} W/kg`]];
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+      out('stats').hidden = !stats.length;
+
+      out('lab').hidden = !show;
+      if (show) {
+        const lo = r0(r.lab.low), hi = r0(r.lab.high);
+        out('lab-range').textContent = tpl(ui.labRange, { lo, hi });
+        out('lab-note').textContent = tpl(ui.labNote, { b: f(-BORSZCZ.bias, 1) });
+        const dLo = Math.floor((r.lab.low - 4) / 5) * 5, dHi = Math.ceil((r.lab.high + 4) / 5) * 5;
+        const P = (x: number) => ((x - dLo) / (dHi - dLo)) * 100;
+        out('scale').innerHTML =
+          `<div style="position:absolute;left:0;right:0;top:10px;height:8px;border-radius:4px;background:#E5E5E1"></div>` +
+          `<div style="position:absolute;left:${P(r.lab.low)}%;width:${P(r.lab.high) - P(r.lab.low)}%;top:10px;height:8px;border-radius:4px;background:rgba(194,85,43,.32)"></div>` +
+          `<div style="position:absolute;left:${P(r.vo2)}%;top:6px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#C2552B;border:2px solid #fff;box-shadow:0 1px 3px rgba(22,24,29,.25)"></div>` +
+          `<span style="position:absolute;left:${P(r.lab.low)}%;top:24px;transform:translateX(-50%);font-size:13px;color:#5F646D;font-variant-numeric:tabular-nums">${lo}</span>` +
+          `<span style="position:absolute;left:${P(r.lab.high)}%;top:24px;transform:translateX(-50%);font-size:13px;color:#5F646D;font-variant-numeric:tabular-nums">${hi}</span>`;
+      }
+
+      let ins = '';
+      if (r.status === 'extrapolate') ins = ui.warnExtrap;
+      else if (r.status === 'low') ins = ui.errLow;
+      else if (r.status === 'high') ins = ui.errHigh;
+      else if (r.status === 'invalid') {
+        ins = tpl(ui.errInput, {
+          plo: LIMITS.power[0], phi: LIMITS.power[1],
+          wlo: r0(toDisplay(LIMITS.kg[0], 'kg', units)), whi: r0(toDisplay(LIMITS.kg[1], 'kg', units)), u: unitLabel('kg', units),
+        });
+      }
+      out('insight').textContent = ins;
+      draw();
+    }
+
+    // Chart: the formula over W/kg, the likely lab band around it, the rider's point and range.
+    const fig = $<HTMLElement>('[data-fig]');
+    const svg = fig.querySelector('svg')!;
+    function draw() {
+      const W = fig.clientWidth, H = fig.clientHeight;
+      if (!W) return;
+      const narrow = W < 560;
+      const m = { l: 44, r: 16, t: 18, b: 38 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const xMin = WKG.min, xMax = WKG.max;
+      const band = (w: number) => labRange(vo2maxSitko(w, 1));
+      const yMin = Math.floor(band(xMin).low / 10) * 10, yMax = Math.ceil(band(xMax).high / 10) * 10;
+      const X = (w: number) => m.l + ((w - xMin) / (xMax - xMin)) * pw, Y = (v: number) => m.t + ph - ((v - yMin) / (yMax - yMin)) * ph;
+      const ys = narrow ? 20 : 10;
+      let o = '';
+      for (let y = yMin; y <= yMax; y += ys) o += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(y)}" y2="${Y(y)}" stroke="#E5E5E1"/><text x="${m.l - 8}" y="${Y(y) + 4}" text-anchor="end">${y}</text>`;
+      for (let w = Math.ceil(xMin); w <= xMax; w += 1) o += `<text x="${X(w)}" y="${H - m.b + 22}" text-anchor="middle">${w}</text>`;
+      o += `<text x="${m.l + pw}" y="${H - 4}" text-anchor="end">${esc(ui.chartX)}</text><text x="${m.l + 6}" y="${m.t + 12}">${esc(ui.chartY)}</text>`;
+      const b0 = band(xMin), b1 = band(xMax);
+      o += `<path d="M${X(xMin)} ${Y(b0.high)} L${X(xMax)} ${Y(b1.high)} L${X(xMax)} ${Y(b1.low)} L${X(xMin)} ${Y(b0.low)} Z" fill="rgba(194,85,43,.12)"/>`;
+      const v = (w: number) => vo2maxSitko(w, 1);
+      o += `<path d="M${X(xMin)} ${Y(v(xMin))} L${X(WKG.extrapolate)} ${Y(v(WKG.extrapolate))}" stroke="#C2552B" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>`;
+      o += `<path d="M${X(WKG.extrapolate)} ${Y(v(WKG.extrapolate))} L${X(xMax)} ${Y(v(xMax))}" stroke="#C2552B" stroke-width="2.5" fill="none"/>`;
+      const r = last;
+      if (r && (r.status === 'ok' || r.status === 'extrapolate')) {
+        const cx = X(r.wkg), cy = Y(r.vo2);
+        o += `<line x1="${cx}" x2="${cx}" y1="${Y(r.lab.high)}" y2="${Y(r.lab.low)}" stroke="#C2552B" stroke-opacity=".35" stroke-width="7" stroke-linecap="round"/>`;
+        o += `<circle cx="${cx}" cy="${cy}" r="6" fill="#C2552B" stroke="#fff" stroke-width="2"/>`;
+        const right = cx > m.l + pw * 0.6;
+        o += `<text x="${cx + (right ? -14 : 14)}" y="${cy + 18}" text-anchor="${right ? 'end' : 'start'}" style="fill:#16181D;font-weight:600">${esc(`${f(r.wkg, 2)} W/kg · ${r0(r.vo2)}`)}</text>`;
+        o += `<text x="${cx + (right ? -14 : 14)}" y="${Y(r.lab.high) + 4}" text-anchor="${right ? 'end' : 'start'}">${esc(`${r0(r.lab.low)}–${r0(r.lab.high)}`)}</text>`;
+      }
+      svg.innerHTML = o;
+    }
+    new ResizeObserver(draw).observe(fig);
+
+    // Events
+    const pIn = $<HTMLInputElement>('#vo-power'), kIn = $<HTMLInputElement>('#vo-kg');
+    pIn.addEventListener('input', () => { const x = parseNumber(pIn.value); if (!Number.isFinite(x)) return; s.power = x; syncRanges(); render(); });
+    kIn.addEventListener('input', () => {
+      const x = parseNumber(kIn.value);
+      if (!Number.isFinite(x)) return;
+      s.kg = fromDisplay(x, 'kg', units);
+      if (s.kg >= LIMITS.kg[0] && s.kg <= LIMITS.kg[1]) saveProfile({ rider: s.kg });
+      syncRanges(); render();
+    });
+    pIn.addEventListener('blur', fillFields);
+    kIn.addEventListener('blur', fillFields);
+    const pr = $<HTMLInputElement>('#vo-power-r'), kr = $<HTMLInputElement>('#vo-kg-r');
+    pr.addEventListener('input', () => { s.power = Number(pr.value); pIn.value = f(s.power, 0); setFill(pr); render(); });
+    kr.addEventListener('input', () => { s.kg = fromDisplay(Number(kr.value), 'kg', units); saveProfile({ rider: s.kg }); kIn.value = kgText(); setFill(kr); render(); });
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => { s = { ...DEF }; fillFields(); render(); });
+    initShare(root, () => ({ p: Math.round(s.power), kg: +s.kg.toFixed(1) }));
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    initUnits((u) => { units = u; fillFields(); render(); });
+  }
+</script>

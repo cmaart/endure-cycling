@@ -10,6 +10,8 @@ import ArticleHero from './ArticleHero.astro';
 import ArticleAside from './ArticleAside.astro';
 import ArticleSection from './ArticleSection.astro';
 import { sectionId } from '../i18n/article';
+import { calculatorPages, type CalculatorKey } from '../i18n/calculators';
+import { calculatorCommon } from '../i18n/calculators/common';
 
 interface Props {
   lang: 'en' | 'de';
@@ -27,6 +29,16 @@ const index = getGuidesIndex(lang);
 const siblings = (Object.entries(guides[lang]) as [GuideKey, typeof t][])
   .filter(([slug]) => slug !== guide)
   .slice(0, 3);
+
+// Free calculators that fit the guide's topic, linked under the article.
+const guideCalculators: Partial<Record<GuideKey, CalculatorKey[]>> = {
+  'ftp-test-power-zones': ['power-zones', 'watts-per-kg'],
+  'zone-2-endurance-training': ['power-zones', 'heart-rate-zones'],
+  'sweet-spot-vs-polarized': ['power-zones'],
+  'lactate-threshold-training': ['power-zones', 'heart-rate-zones'],
+  'heat-training-core-sensor': ['heart-rate-zones'],
+};
+const calculators = (guideCalculators[guide] ?? []).map((k) => ({ href: localeHref(lang, `/calculators/${k}`), label: calculatorPages[lang][k].card.title }));
 
 const canonicalUrl = localeUrl(lang, `/guides/${guide}`);
 
@@ -100,6 +112,19 @@ const articleSchema = {
         </div>
       </section>
     </article>
+
+    {calculators.length > 0 && (
+      <section class="mb-10">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">{calculatorCommon[lang].root}</h2>
+        <ul class="space-y-2">
+          {calculators.map((link) => (
+            <li>
+              <a href={link.href} class="text-accent font-semibold hover:underline">{link.label} →</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <!-- Sibling guides: keeps the guide cluster internally linked -->
     <section class="mb-10">

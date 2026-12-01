@@ -1,0 +1,182 @@
+import type { CalculatorEntry } from './types';
+
+// VO2max from 5-minute power. Numbers quoted in the copy were computed with
+// src/calculators/vo2max.ts (example rider: 300 W over 5 minutes, 75 kg);
+// see docs/research/calculators-physiology.md, section 4.
+
+const sources = [
+  { label: 'Sitko et al. (2022): Five-minute power-based test to predict maximal oxygen consumption in road cycling. Int J Sports Physiol Perform 17:9–15', url: 'https://doi.org/10.1123/ijspp.2020-0923' },
+  { label: 'Borszcz et al. (2024): external validation of the 5-minute power test for VO2max in cyclists. Int J Sports Physiol Perform 19:565–575', url: 'https://doi.org/10.1123/ijspp.2023-0330' },
+  { label: 'Formenti, Minetti & Borrani (2015): the ACSM equation for leg cycling, its terms and accuracy. Physiol Rep', url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4600374/' },
+  { label: 'Kaminsky et al. (2017): Reference standards for cardiorespiratory fitness measured with cycle ergometry (FRIEND registry). Mayo Clin Proc 92:228–233', url: 'https://doi.org/10.1016/j.mayocp.2016.10.003' },
+  { label: 'Kaminsky et al. (2022): Updated reference standards for cardiorespiratory fitness (FRIEND registry). Mayo Clin Proc 97:285–293', url: 'https://doi.org/10.1016/j.mayocp.2021.08.020' },
+];
+
+export const vo2max: CalculatorEntry = {
+  en: {
+    seoTitle: 'VO2max Calculator for Cycling: VO2max from 5-Minute Power | ENDURE',
+    seoDescription:
+      'Free VO2max calculator for cycling: estimate VO2max from power with the Sitko formula, using your best 5-minute power and body weight. With an honest error range and a guide to a clean 5-minute test.',
+    breadcrumb: 'VO2max',
+    h1: 'VO2max calculator for cycling',
+    lede: 'Your best 5-minute power says a lot about how much oxygen you can use. The calculator turns it into a VO2max estimate with a formula from 2022, and shows how far a lab test could land from it.',
+    directAnswer:
+      'VO2max in mL/kg/min ≈ 16.6 + 8.87 × your best 5-minute power per kilogram (Sitko et al. 2022). 300 W at 75 kg is 4.0 W/kg and gives an estimate of 52 mL/kg/min, or 3.91 L/min. An independent check found that the formula reads low on average, so a lab test would most likely measure between 48 and 69. Only a lab test with gas analysis gives an exact value.',
+    sections: [
+      {
+        title: 'How the estimate works',
+        body: 'An all-out effort of about five minutes drives your oxygen uptake to or close to its maximum. The power you hold over those five minutes therefore tracks your VO2max. Sitko and colleagues tested 46 road cyclists in the lab, aged 38 on average with a VO2max of 61 ± 9 mL/kg/min, and fitted a straight line to their results.',
+        bullets: [
+          '<strong>Formula:</strong> VO2max (mL/kg/min) = 16.6 + 8.87 × (5-minute power ÷ body weight).',
+          '<strong>Absolute value:</strong> VO2max in L/min = the result × body weight ÷ 1,000.',
+          '<strong>Background:</strong> every watt costs oxygen. The ACSM equation for leg cycling puts the cost at about 10.8 mL/kg/min per W/kg, plus 7 for rest and pedalling without load. It is made for steady riding between 50 and 200 W, so we use it only to explain the principle.',
+        ],
+        after: 'Below about 3 W/kg the formula reaches beyond the riders it was built on, and the calculator says so. Below 1.5 W/kg and above 7.6 W/kg, the level of world-record holders over 5 minutes, it shows no number.',
+      },
+      {
+        title: 'How accurate the estimate is',
+        body: 'Borszcz and colleagues checked the formula in 2024 on 49 trained male cyclists who did a lab test and a 5-minute test. On average the formula read 6.6 mL/kg/min below the lab value. For 95 % of the riders, the lab value lay between 3.8 below and 17.2 above the estimate. The calculator shows that band as the likely lab value.',
+        table: 'examples',
+        after: 'The main reason for the spread is efficiency: riders differ in how much power they get from a litre of oxygen, and that difference goes straight into the estimate. A wrong body weight or a test that was not truly all-out adds to it. The independent check covered men only. Only a lab test with gas analysis measures VO2max exactly.',
+      },
+      {
+        title: 'How to ride a clean 5-minute test',
+        body: 'The estimate is only as good as your 5-minute power. A few rules make the test count:',
+        bullets: [
+          '<strong>Rested:</strong> no hard session the day before, and eat and drink as you would before a race.',
+          '<strong>Warm up:</strong> 15 to 20 minutes, with two or three short efforts of 30 to 60 seconds close to test pace, then a few minutes easy.',
+          '<strong>Set-up:</strong> on a smart trainer, switch off ERG mode and ride in level or slope mode so you control the power. Outdoors, pick a steady climb or a quiet road without stops.',
+          '<strong>Pacing:</strong> the first minute should feel too easy. Settle in, raise the power from the third minute and empty yourself in the last one.',
+          '<strong>Truly all-out:</strong> at the end you could not hold the power for another 30 seconds. If you could, the estimate reads low.',
+          '<strong>Number:</strong> use the average power of exactly 5 minutes from a power meter or a smart trainer.',
+        ],
+        after: 'Your best 5 minutes from a normal ride usually reads low, because you held back or were already tired. Only test when you are healthy.',
+      },
+      {
+        title: 'Relative and absolute VO2max',
+        body: 'VO2max in mL/kg/min is relative to body weight. It shows how well you climb and compares riders of different size. VO2max in L/min is the absolute amount of oxygen your body can use. It matters on the flat, where weight counts less.',
+        table: 'weight',
+        after: 'With the same 300 W, a lighter rider gets a higher relative value. Losing 3 kg raises the estimate from 52 to 54 mL/kg/min, while the absolute value stays at about 3.9 L/min.',
+      },
+    ],
+    faq: [
+      { q: 'How do I calculate VO2max from power?', a: 'Take your best 5-minute power from an all-out test, divide it by your body weight and use Sitko’s formula: VO2max = 16.6 + 8.87 × W/kg. 300 W at 75 kg is 4.0 W/kg, which gives 52 mL/kg/min.' },
+      { q: 'How accurate is VO2max from power?', a: 'In an independent check with 49 trained men, the formula read 6.6 mL/kg/min below the lab on average. For 95 % of the riders, the lab value lay between 3.8 below and 17.2 above the estimate. Riders differ in how much power they get from a litre of oxygen, and that difference goes straight into the error. Only a lab test with gas analysis measures VO2max exactly.' },
+      { q: 'Can I use a 3-minute test instead?', a: 'No. The formula was built and checked on 5-minute power only, and there is no validated conversion from a 3-minute test. Your 3-minute power is higher than your 5-minute power, so putting it in would overestimate your VO2max.' },
+      { q: 'Can I use my best 5 minutes from a normal ride?', a: 'Only if you rode those 5 minutes all-out and well rested. A stretch from a long ride or a group ride usually reads low, because you held back or were already tired.' },
+      { q: 'What is a good VO2max for a cyclist?', a: 'It depends a lot on age, sex and training. The road cyclists in Sitko’s study averaged 61 mL/kg/min. In the US FRIEND registry of lab tests on a bike, the median for people aged 20 to 29 was 41.9 for men and 31.0 for women, and values fall by about 10 % per decade. Tests on a bike read lower than tests on a treadmill, so compare like with like.' },
+      { q: 'Why does my watch show a different VO2max?', a: 'Watches and bike computers estimate VO2max from the relation between heart rate and power during your rides. That is a different method with its own errors, so the two numbers rarely match. Both are estimates. A lab test settles it.' },
+    ],
+    sources,
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-01',
+    card: { title: 'VO2max', body: 'An estimate from a clean 5-minute test, with an honest error range.' },
+    ui: {
+      power: 'Best 5-minute power', powerHint: 'Average power of a 5-minute all-out effort, rested and evenly paced.',
+      weight: 'Body weight',
+      resultLabel: 'Estimated VO2max', unit: 'mL/kg/min',
+      note: 'Estimate from 5-minute power (Sitko formula). Only a lab test with gas analysis gives an exact value.',
+      sAbs: 'Absolute', sWkg: '5-minute power', sTypical: 'Lab average',
+      labTitle: 'What a lab test would likely measure',
+      labRange: '{lo} to {hi} mL/kg/min',
+      labEst: 'Estimate', labBand: 'Likely lab value',
+      labNote: 'The band held for 95 % of 49 trained men in an independent check of the formula. On average the lab measured {b} more than the formula.',
+      warnExtrap: 'Below 3 W/kg the formula reaches beyond the riders it was built on. Treat the number as a rough guide.',
+      errLow: 'Below 1.5 W/kg the formula cannot say anything useful. Check power and weight.',
+      errHigh: 'More than 7.6 W/kg over 5 minutes is beyond world-record level. Check power and weight.',
+      errInput: 'Enter a 5-minute power from {plo} to {phi} W and a body weight from {wlo} to {whi} {u}.',
+      wkgLead: 'Where does your 5-minute power stand?', wkgLink: 'W/kg calculator',
+      chartTitle: 'VO2max by 5-minute power',
+      chartSub: 'The line is the formula, the band is where a lab value would likely land.',
+      chartX: 'W/kg over 5 minutes', chartY: 'mL/kg/min',
+      keyLine: 'Estimate (formula)', keyBand: 'Likely lab value (95 %)', keyDash: 'Outside the study range',
+      tWkg: 'W/kg over 5 min', tEstimate: 'Estimate', tLabRange: 'Likely lab value', tLabAvg: 'Lab average',
+      tExNote: 'Values in mL/kg/min. Lab range from the independent check by Borszcz et al. (2024), 49 trained men.',
+      tWeight: 'Body weight', tRel: 'mL/kg/min', tAbs: 'L/min',
+      tWeightNote: 'Same 300 W over 5 minutes at different body weights.',
+    },
+  },
+  de: {
+    seoTitle: 'VO2max berechnen fürs Radfahren: Rechner aus der 5-Minuten-Leistung | ENDURE',
+    seoDescription:
+      'VO2max berechnen fürs Radfahren: Schätzung aus deiner besten 5-Minuten-Leistung und deinem Gewicht mit der Formel von Sitko. Mit ehrlicher Fehlerspanne und Anleitung für einen sauberen 5-Minuten-Test.',
+    breadcrumb: 'VO2max',
+    h1: 'VO2max berechnen',
+    lede: 'Deine beste 5-Minuten-Leistung verrät viel darüber, wie viel Sauerstoff du verwerten kannst. Der Rechner macht daraus mit einer Formel aus dem Jahr 2022 eine VO2max-Schätzung und zeigt, wie weit ein Labortest davon abweichen kann.',
+    directAnswer:
+      'VO2max in ml/kg/min ≈ 16,6 + 8,87 × deine beste 5-Minuten-Leistung pro Kilogramm (Sitko et al. 2022). 300 W bei 75 kg sind 4,0 W/kg und ergeben eine Schätzung von 52 ml/kg/min oder 3,91 l/min. Eine unabhängige Prüfung fand, dass die Formel im Schnitt zu niedrig liegt. Ein Labortest würde deshalb sehr wahrscheinlich zwischen 48 und 69 messen. Einen exakten Wert liefert nur ein Labortest mit Atemgasanalyse.',
+    sections: [
+      {
+        title: 'So rechnet der Rechner',
+        body: 'Bei einer Maximalbelastung von etwa fünf Minuten steigt deine Sauerstoffaufnahme bis an ihr Maximum oder knapp darunter. Die Leistung, die du über diese fünf Minuten hältst, spiegelt deshalb deine VO2max. Sitko und Kollegen haben 46 Straßenradfahrer im Labor getestet, im Schnitt 38 Jahre alt mit einer VO2max von 61 ± 9 ml/kg/min, und eine Gerade durch die Ergebnisse gelegt.',
+        bullets: [
+          '<strong>Formel:</strong> VO2max (ml/kg/min) = 16,6 + 8,87 × (5-Minuten-Leistung ÷ Körpergewicht).',
+          '<strong>Absoluter Wert:</strong> VO2max in l/min = Ergebnis × Körpergewicht ÷ 1.000.',
+          '<strong>Hintergrund:</strong> Jedes Watt kostet Sauerstoff. Die ACSM-Gleichung fürs Radfahren setzt dafür etwa 10,8 ml/kg/min pro W/kg an, plus 7 für Ruhe und Treten ohne Last. Sie ist für gleichmäßiges Fahren zwischen 50 und 200 W gemacht. Wir nutzen sie deshalb nur, um das Prinzip zu erklären.',
+        ],
+        after: 'Unter etwa 3 W/kg rechnet die Formel über die Fahrer hinaus, an denen sie entwickelt wurde, und der Rechner weist darauf hin. Unter 1,5 W/kg und über 7,6 W/kg, dem Niveau von Weltrekordhaltern über 5 Minuten, zeigt er keinen Wert.',
+      },
+      {
+        title: 'Wie genau die Schätzung ist',
+        body: 'Borszcz und Kollegen haben die Formel 2024 an 49 trainierten Radfahrern geprüft, die einen Labortest und einen 5-Minuten-Test gefahren sind. Im Schnitt lag die Formel 6,6 ml/kg/min unter dem Laborwert. Bei 95 % der Fahrer lag der Laborwert zwischen 3,8 unter und 17,2 über der Schätzung. Diesen Bereich zeigt der Rechner als wahrscheinlichen Laborwert.',
+        table: 'examples',
+        after: 'Der Hauptgrund für die Streuung ist die Effizienz: Fahrer holen unterschiedlich viel Leistung aus einem Liter Sauerstoff, und dieser Unterschied geht direkt in die Schätzung ein. Ein falsches Körpergewicht oder ein Test, der nicht wirklich maximal war, kommen dazu. Die unabhängige Prüfung umfasste nur Männer. Exakt misst die VO2max nur ein Labortest mit Atemgasanalyse.',
+      },
+      {
+        title: 'So fährst du einen sauberen 5-Minuten-Test',
+        body: 'Die Schätzung ist nur so gut wie deine 5-Minuten-Leistung. Mit ein paar Regeln zählt der Test:',
+        bullets: [
+          '<strong>Ausgeruht:</strong> keine harte Einheit am Vortag, und iss und trink wie vor einem Rennen.',
+          '<strong>Aufwärmen:</strong> 15 bis 20 Minuten, mit zwei oder drei kurzen Belastungen von 30 bis 60 Sekunden nahe am Testtempo, danach ein paar Minuten locker.',
+          '<strong>Aufbau:</strong> Auf dem Smart-Trainer schaltest du den ERG-Modus aus und fährst im Stufen- oder Steigungsmodus, damit du die Leistung selbst bestimmst. Draußen eignet sich ein gleichmäßiger Anstieg oder eine ruhige Straße ohne Stopps.',
+          '<strong>Einteilung:</strong> Die erste Minute soll sich zu leicht anfühlen. Finde deinen Rhythmus, steigere ab der dritten Minute und gib in der letzten alles.',
+          '<strong>Wirklich maximal:</strong> Am Ende könntest du die Leistung keine 30 Sekunden länger halten. Könntest du es, liegt die Schätzung zu niedrig.',
+          '<strong>Wert:</strong> Nimm die Durchschnittsleistung von genau 5 Minuten aus einem Leistungsmesser oder Smart-Trainer.',
+        ],
+        after: 'Deine besten 5 Minuten aus einer normalen Ausfahrt liegen meist zu niedrig, weil du dich zurückgehalten hast oder schon müde warst. Teste nur, wenn du gesund bist.',
+      },
+      {
+        title: 'Relative und absolute VO2max',
+        body: 'Die VO2max in ml/kg/min ist aufs Körpergewicht bezogen. Sie zeigt, wie gut du bergauf bist, und macht Fahrer unterschiedlicher Größe vergleichbar. Die VO2max in l/min ist die absolute Sauerstoffmenge, die dein Körper verwerten kann. Sie zählt in der Ebene, wo das Gewicht weniger ausmacht.',
+        table: 'weight',
+        after: 'Bei gleichen 300 W bekommt ein leichterer Fahrer einen höheren relativen Wert. 3 kg weniger heben die Schätzung von 52 auf 54 ml/kg/min, der absolute Wert bleibt bei etwa 3,9 l/min.',
+      },
+    ],
+    faq: [
+      { q: 'Wie berechne ich die VO2max aus der Leistung?', a: 'Nimm deine beste 5-Minuten-Leistung aus einem Maximaltest, teil sie durch dein Körpergewicht und setz sie in die Formel von Sitko ein: VO2max = 16,6 + 8,87 × W/kg. 300 W bei 75 kg sind 4,0 W/kg, das ergibt 52 ml/kg/min.' },
+      { q: 'Wie genau ist die VO2max aus der Leistung?', a: 'In einer unabhängigen Prüfung mit 49 trainierten Männern lag die Formel im Schnitt 6,6 ml/kg/min unter dem Laborwert. Bei 95 % der Fahrer lag der Laborwert zwischen 3,8 unter und 17,2 über der Schätzung. Fahrer holen unterschiedlich viel Leistung aus einem Liter Sauerstoff, und dieser Unterschied geht direkt in den Fehler ein. Exakt misst die VO2max nur ein Labortest mit Atemgasanalyse.' },
+      { q: 'Kann ich stattdessen einen 3-Minuten-Test nehmen?', a: 'Nein. Die Formel wurde nur mit der 5-Minuten-Leistung entwickelt und geprüft, und für einen 3-Minuten-Test gibt es keine geprüfte Umrechnung. Deine 3-Minuten-Leistung ist höher als deine 5-Minuten-Leistung. Setzt du sie ein, überschätzt der Rechner deine VO2max.' },
+      { q: 'Kann ich meine besten 5 Minuten aus einer normalen Ausfahrt nehmen?', a: 'Nur wenn du diese 5 Minuten maximal und ausgeruht gefahren bist. Ein Abschnitt aus einer langen Ausfahrt oder einer Gruppenfahrt liegt meist zu niedrig, weil du dich zurückgehalten hast oder schon müde warst.' },
+      { q: 'Was ist eine gute VO2max für Radfahrer?', a: 'Das hängt stark von Alter, Geschlecht und Training ab. Die Straßenradfahrer in Sitkos Studie lagen im Schnitt bei 61 ml/kg/min. Im US-Register FRIEND mit Labortests auf dem Rad lag der Median der 20- bis 29-Jährigen bei 41,9 für Männer und 31,0 für Frauen, und die Werte sinken um etwa 10 % pro Jahrzehnt. Tests auf dem Rad liegen niedriger als Tests auf dem Laufband. Vergleich deshalb nur Gleiches mit Gleichem.' },
+      { q: 'Warum zeigt meine Uhr eine andere VO2max?', a: 'Uhren und Radcomputer schätzen die VO2max aus dem Verhältnis von Puls und Leistung während deiner Fahrten. Das ist eine andere Methode mit eigenen Fehlern, deshalb stimmen die beiden Werte selten überein. Beides sind Schätzungen. Klarheit bringt ein Labortest.' },
+    ],
+    sources,
+    datePublished: '2026-12-01',
+    dateModified: '2026-12-01',
+    card: { title: 'VO2max', body: 'Schätzung aus einem sauberen 5-Minuten-Test, mit ehrlicher Fehlerspanne.' },
+    ui: {
+      power: 'Beste 5-Minuten-Leistung', powerHint: 'Durchschnittsleistung eines 5-minütigen Maximaltests, ausgeruht und gleichmäßig gefahren.',
+      weight: 'Körpergewicht',
+      resultLabel: 'Geschätzte VO2max', unit: 'ml/kg/min',
+      note: 'Schätzung aus der 5-Minuten-Leistung (Formel von Sitko). Einen exakten Wert liefert nur ein Labortest mit Atemgasanalyse.',
+      sAbs: 'Absolut', sWkg: '5-Minuten-Leistung', sTypical: 'Labor im Schnitt',
+      labTitle: 'Was ein Labortest wahrscheinlich messen würde',
+      labRange: '{lo} bis {hi} ml/kg/min',
+      labEst: 'Schätzung', labBand: 'Wahrscheinlicher Laborwert',
+      labNote: 'Der Bereich galt für 95 % von 49 trainierten Männern in einer unabhängigen Prüfung der Formel. Im Schnitt maß das Labor {b} mehr als die Formel.',
+      warnExtrap: 'Unter 3 W/kg rechnet die Formel über die Fahrer hinaus, an denen sie entwickelt wurde. Nimm den Wert als grobe Orientierung.',
+      errLow: 'Unter 1,5 W/kg sagt die Formel nichts Brauchbares mehr. Prüf Leistung und Gewicht.',
+      errHigh: 'Mehr als 7,6 W/kg über 5 Minuten liegt über Weltrekordniveau. Prüf Leistung und Gewicht.',
+      errInput: 'Gib eine 5-Minuten-Leistung von {plo} bis {phi} W und ein Körpergewicht von {wlo} bis {whi} {u} ein.',
+      wkgLead: 'Wo steht deine 5-Minuten-Leistung?', wkgLink: 'W/kg-Rechner',
+      chartTitle: 'VO2max je 5-Minuten-Leistung',
+      chartSub: 'Die Linie ist die Formel, der Bereich zeigt, wo ein Laborwert wahrscheinlich läge.',
+      chartX: 'W/kg über 5 Minuten', chartY: 'ml/kg/min',
+      keyLine: 'Schätzung (Formel)', keyBand: 'Wahrscheinlicher Laborwert (95 %)', keyDash: 'Außerhalb der Studienwerte',
+      tWkg: 'W/kg über 5 min', tEstimate: 'Schätzung', tLabRange: 'Wahrscheinlicher Laborwert', tLabAvg: 'Labor im Schnitt',
+      tExNote: 'Werte in ml/kg/min. Laborbereich aus der unabhängigen Prüfung von Borszcz et al. (2024), 49 trainierte Männer.',
+      tWeight: 'Körpergewicht', tRel: 'ml/kg/min', tAbs: 'l/min',
+      tWeightNote: 'Dieselben 300 W über 5 Minuten bei unterschiedlichem Körpergewicht.',
+    },
+  },
+};

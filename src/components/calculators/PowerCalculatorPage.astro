@@ -1,0 +1,377 @@
+---
+import CalculatorShell from './CalculatorShell.astro';
+import { calculatorPages } from '../../i18n/calculators';
+import { calculatorCommon } from '../../i18n/calculators/common';
+import type { CalcTable } from '../../i18n/calculators/types';
+import {
+  POSITIONS, POSITION_KEYS, TYRES, TYRE_KEYS, SURFACES, SURFACE_KEYS, DRIVES, DRIVE_KEYS,
+  conditions, powerParts, speedFor, type RiderSetup,
+} from '../../calculators/physics';
+import { fmt } from '../../calculators/units';
+
+interface Props { lang: 'en' | 'de' }
+const { lang } = Astro.props;
+const ui = calculatorPages[lang]['cycling-power'].ui;
+const c = calculatorCommon[lang];
+const f = (x: number, d: number) => fmt(x, d, lang);
+
+// Reference tables, computed with the same model the widget uses.
+const base: RiderSetup = { rider: 75, height: 178, bike: 8.5, pos: 'hoods', tyre: 'race', surface: 'smooth', drive: 'der', grade: 0, wind: 0, temp: 20, alt: 0 };
+const tables: Record<string, CalcTable> = {
+  positions: {
+    head: [ui.tPosition, 'CdA', ...[150, 200, 250].map((w) => ui.tSpeedAt.replace('{w}', String(w)))],
+    numeric: [1, 2, 3, 4],
+    rows: POSITION_KEYS.map((k) => {
+      const p = POSITIONS[k];
+      const cnd = conditions({ ...base, pos: k, bike: p.bike, tyre: p.tyre, drive: p.drive });
+      return [ui[`pos_${k}`], `${f(p.cda, 2)} m²`, ...[150, 200, 250].map((w) => f(speedFor(cnd, w) * 3.6, 1))];
+    }),
+    note: ui.tPosNote,
+  },
+  tyres: {
+    head: [ui.tTyre, 'Crr', ui.tWattsAt30],
+    numeric: [1, 2],
+    rows: TYRE_KEYS.map((k) => {
+      const cnd = conditions({ ...base, tyre: k });
+      return [ui[`tyre_${k}`], f(TYRES[k], 4), `${f(powerParts(cnd, 30 / 3.6).roll / cnd.eta, 0)} W`];
+    }),
+  },
+  surfaces: {
+    head: [ui.tSurface, ui.tFactor],
+    numeric: [1],
+    rows: SURFACE_KEYS.map((k) => [`${ui[`surface_${k}`]}${SURFACES[k].estimate ? `<span class="c-est">${c.estimate}</span>` : ''}`, `× ${f(SURFACES[k].factor, 1)}`]),
+  },
+  air: {
+    head: [ui.tPlace, ui.tDensity, ui.tSpeed200],
+    numeric: [1, 2],
+    rows: ([['air_sea', 0, 20], ['air_vienna', 200, 15], ['air_innsbruck', 600, 15], ['air_glockner', 2500, 5]] as const).map(([k, alt, temp]) => {
+      const cnd = conditions({ ...base, alt, temp });
+      return [ui[k], `${f(cnd.rho, 3)} kg/m³`, `${f(speedFor(cnd, 200) * 3.6, 1)} km/h`];
+    }),
+  },
+};
+
+// Little rider-on-bike line icon per position.
+function icon(k: (typeof POSITION_KEYS)[number]): string {
+  const { angle, hand } = POSITIONS[k].icon;
+  const hip = [27, 15];
+  const a = (angle * Math.PI) / 180;
+  const sh = [hip[0] + 16 * Math.cos(a), hip[1] - 16 * Math.sin(a)];
+  const hd = [sh[0] + 4.6 * Math.cos(a - 0.5), sh[1] - 4.6 * Math.sin(a - 0.5) - 1];
+  const el = [(sh[0] + hand[0]) / 2 - 1, Math.max(sh[1], hand[1]) + 2];
+  const p = (n: number) => n.toFixed(1);
+  return `<svg viewBox="0 -14 72 58" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="33" r="10"/><circle cx="57" cy="33" r="10"/><path d="M15 33 L33 33 L27 17 Z M33 33 L50 17 L27 17 M50 17 L57 33 M50 17 L${hand[0]} ${hand[1]}"/><path d="M27 15 L37 23 L33 36" stroke-width="2.2"/><path d="M27 15 L${p(sh[0])} ${p(sh[1])}" stroke-width="3"/><path d="M${p(sh[0])} ${p(sh[1])} L${p(el[0])} ${p(el[1])} L${hand[0]} ${hand[1]}" stroke-width="2"/><circle cx="${p(hd[0])}" cy="${p(hd[1])}" r="3.6"/></svg>`;
+}
+const widgetData = { lang, ui, common: { estimate: c.estimate } };
+---
+
+<CalculatorShell lang={lang} calc="cycling-power" tables={tables}>
+  <div class="c-calc" data-power-calc>
+    <form class="c-panel" data-c-form autocomplete="off" onsubmit="return false">
+      <div class="c-modes" role="group">
+        <button type="button" data-mode="speed" aria-pressed="true">{ui.modeSpeed}</button>
+        <button type="button" data-mode="power" aria-pressed="false">{ui.modePower}</button>
+        <button type="button" data-mode="time" aria-pressed="false">{ui.modeTime}</button>
+      </div>
+
+      <div class="c-grp">
+        <div class="c-f" data-field="power">
+          <label for="pc-power">{ui.power}</label>
+          <div class="c-slide"><input type="range" id="pc-power-r" min="50" max="600" step="5" aria-label={ui.power} /><div class="c-inp"><input id="pc-power" inputmode="decimal" /><span class="c-u">W</span></div></div>
+        </div>
+        <div class="c-f" data-field="speed" hidden>
+          <label for="pc-speed">{ui.speed}</label>
+          <div class="c-slide"><input type="range" id="pc-speed-r" min="10" max="60" step="0.5" aria-label={ui.speed} /><div class="c-inp"><input id="pc-speed" inputmode="decimal" /><span class="c-u" data-u="kmh">km/h</span></div></div>
+        </div>
+        <div class="c-f" data-field="dist" hidden>
+          <label for="pc-dist">{ui.distance}</label>
+          <div class="c-inp"><input id="pc-dist" inputmode="decimal" /><span class="c-u" data-u="km">km</span></div>
+        </div>
+      </div>
+
+      <div class="c-grp">
+        <h3>{ui.bikePosition}</h3>
+        <div class="c-chips">
+          {POSITION_KEYS.map((k) => (
+            <button type="button" class="c-chip" data-pos={k} aria-pressed="false">
+              <Fragment set:html={icon(k)} />
+              <b>{ui[`pos_${k}`]}</b>
+              <small>CdA {fmt(POSITIONS[k].cda, 2, lang)}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="c-grp">
+        <h3>{ui.riderBike}</h3>
+        <div class="c-row">
+          <div class="c-f"><label for="pc-rider">{ui.weight}</label><div class="c-inp"><input id="pc-rider" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+          <div class="c-f"><label for="pc-height">{ui.height}</label><div class="c-inp"><input id="pc-height" inputmode="decimal" /><span class="c-u" data-u="cm">cm</span></div></div>
+          <div class="c-f"><label for="pc-bike">{ui.bikeWeight}</label><div class="c-inp"><input id="pc-bike" inputmode="decimal" /><span class="c-u" data-u="kg">kg</span></div></div>
+          <div class="c-f"><label for="pc-tyre">{ui.tyre}</label><select id="pc-tyre">{TYRE_KEYS.map((k) => <option value={k}>{ui[`tyre_${k}`]}</option>)}</select></div>
+        </div>
+        <div class="c-f" style="margin-top:14px"><label for="pc-surface">{ui.surface}</label><select id="pc-surface">{SURFACE_KEYS.map((k) => <option value={k}>{ui[`surface_${k}`]}{SURFACES[k].estimate ? ` (${c.estimate})` : ''}</option>)}</select></div>
+      </div>
+
+      <div class="c-grp">
+        <h3>{ui.routeWeather}</h3>
+        <div class="c-f">
+          <label for="pc-grade">{ui.grade}</label>
+          <div class="c-slide"><input type="range" id="pc-grade-r" min="-15" max="20" step="0.5" aria-label={ui.grade} /><div class="c-inp"><input id="pc-grade" inputmode="decimal" /><span class="c-u">%</span></div></div>
+        </div>
+        <div class="c-f" style="margin-top:10px">
+          <label for="pc-wind">{ui.wind}</label>
+          <div class="c-slide"><input type="range" id="pc-wind-r" min="-40" max="40" step="1" aria-label={ui.wind} /><div class="c-inp"><input id="pc-wind" inputmode="decimal" /><span class="c-u" data-u="kmh">km/h</span></div></div>
+          <p class="c-hint">{ui.windHint}</p>
+        </div>
+      </div>
+
+      <details class="c-adv">
+        <summary>{c.advanced}</summary>
+        <div class="c-row">
+          <div class="c-f"><label for="pc-temp">{ui.temp}</label><div class="c-inp"><input id="pc-temp" inputmode="decimal" /><span class="c-u" data-u="c">°C</span></div></div>
+          <div class="c-f"><label for="pc-alt">{ui.alt}</label><div class="c-inp"><input id="pc-alt" inputmode="decimal" /><span class="c-u" data-u="m">m</span></div></div>
+          <div class="c-f"><label for="pc-drive">{ui.drive}</label><select id="pc-drive">{DRIVE_KEYS.map((k) => <option value={k}>{ui[`drive_${k}`]} ({fmt(DRIVES[k] * 100, 1, lang)} %)</option>)}</select></div>
+          <div class="c-f"><label for="pc-cda">{ui.customCda}</label><div class="c-inp"><input id="pc-cda" inputmode="decimal" placeholder={ui.fromPosition} /><span class="c-u">m²</span></div></div>
+          <div class="c-f"><label for="pc-crr">{ui.customCrr}</label><div class="c-inp"><input id="pc-crr" inputmode="decimal" placeholder={ui.fromTyre} /></div></div>
+        </div>
+        <p class="c-derived" data-out="derived"></p>
+      </details>
+    </form>
+
+    <div class="c-result" data-c-result aria-live="polite">
+      <p class="c-rlabel" data-out="label">{ui.resultSpeed}</p>
+      <p class="c-big"><b data-out="big">–</b><span data-out="unit">km/h</span></p>
+      <p class="c-note">{ui.note}</p>
+      <div class="c-stats" data-out="stats"></div>
+      <p class="c-h4">{ui.breakdown}</p>
+      <div class="c-bar" data-out="bar"></div>
+      <div class="c-legend" data-out="legend"></div>
+      <p class="c-insight" data-out="insight"></p>
+      <div class="c-acts">
+        <button type="button" class="c-btn" data-c-share>{c.copyLink}</button>
+        <button type="button" class="c-btn" data-reset>{c.reset}</button>
+        <span class="c-copied" data-c-copied hidden>{c.linkCopied}</span>
+      </div>
+      <input class="c-sharebox" data-c-sharebox readonly hidden aria-label={c.shareLabel} />
+      <p class="c-coach">{c.coachLine} <a href="#download">{c.coachLink}</a></p>
+    </div>
+  </div>
+
+  <div class="c-panel c-band">
+    <h2 data-out="chart-title">{ui.chartTitle}</h2>
+    <p>{ui.chartSub}</p>
+    <div class="c-fig" data-fig><svg role="img" aria-label={ui.chartTitle}></svg></div>
+  </div>
+
+  <div class="c-sticky" data-c-sticky aria-hidden="true"><div><span data-out="s-label"></span><br /><b data-out="s-big"></b></div><span data-out="s-side"></span></div>
+  <script type="application/json" data-c-data set:html={JSON.stringify(widgetData)} />
+</CalculatorShell>
+
+<script>
+  import {
+    POSITIONS, POSITION_KEYS, TYRE_KEYS, SURFACE_KEYS, DRIVE_KEYS,
+    conditions, powerParts, speedFor, type PositionKey, type RiderSetup,
+  } from '../../calculators/physics';
+  import { fmt, fromDisplay, hms, parseNumber, speedDisplay, toDisplay, unitLabel, type Units, type UnitKind } from '../../calculators/units';
+  import { initShare, initSticky, initUnits, loadProfile, numParam, oneOf, saveProfile, setFill, sharedParams, esc } from '../../scripts/calculator-common';
+
+  const root = document.querySelector<HTMLElement>('[data-power-calc]');
+  const dataEl = document.querySelector<HTMLElement>('[data-c-data]');
+  if (root && dataEl) {
+    const { lang, ui } = JSON.parse(dataEl.textContent || '{}') as { lang: 'en' | 'de'; ui: Record<string, string> };
+    const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel)!;
+    const out = (k: string) => $<HTMLElement>(`[data-out="${k}"]`);
+    const f = (x: number, d: number) => fmt(x, d, lang);
+    const tpl = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+
+    type Mode = 'speed' | 'power' | 'time';
+    interface State extends RiderSetup { mode: Mode; power: number; speed: number; dist: number }
+    const DEF: State = { mode: 'speed', power: 200, speed: 30, dist: 40, pos: 'hoods', rider: 75, height: 178, bike: 8.5, tyre: 'race', surface: 'smooth', grade: 0, wind: 0, temp: 20, alt: 0, drive: 'der', cda: 0, crr: 0 };
+    const profile = loadProfile();
+    let s: State = { ...DEF, rider: profile.rider ?? DEF.rider, height: profile.height ?? DEF.height };
+    let units: Units = 'metric';
+
+    // Shared link parameters override the profile.
+    const q = sharedParams();
+    s.mode = oneOf(q, 'm', ['speed', 'power', 'time'] as const) ?? s.mode;
+    s.power = numParam(q, 'p', 0, 2000) ?? s.power;
+    s.speed = numParam(q, 'v', 1, 100) ?? s.speed;
+    s.dist = numParam(q, 'd', 0.1, 1000) ?? s.dist;
+    s.pos = oneOf(q, 'pos', POSITION_KEYS) ?? s.pos;
+    s.rider = numParam(q, 'kg', 30, 200) ?? s.rider;
+    s.height = numParam(q, 'cm', 120, 220) ?? s.height;
+    s.bike = numParam(q, 'bike', 3, 40) ?? (q.get('pos') ? POSITIONS[s.pos].bike : s.bike);
+    s.tyre = oneOf(q, 'tyre', TYRE_KEYS) ?? (q.get('pos') ? POSITIONS[s.pos].tyre : s.tyre);
+    s.surface = oneOf(q, 'surf', SURFACE_KEYS) ?? s.surface;
+    s.drive = oneOf(q, 'drive', DRIVE_KEYS) ?? s.drive;
+    s.grade = numParam(q, 'g', -25, 25) ?? s.grade;
+    s.wind = numParam(q, 'w', -60, 60) ?? s.wind;
+    s.temp = numParam(q, 't', -20, 45) ?? s.temp;
+    s.alt = numParam(q, 'alt', -400, 5000) ?? s.alt;
+    s.cda = numParam(q, 'cda', 0.1, 1.2) ?? 0;
+
+    const FIELDS: { id: keyof State; u: UnitKind | null; d: number }[] = [
+      { id: 'power', u: null, d: 0 }, { id: 'speed', u: 'kmh', d: 1 }, { id: 'dist', u: 'km', d: 1 }, { id: 'rider', u: 'kg', d: 1 },
+      { id: 'height', u: 'cm', d: 0 }, { id: 'bike', u: 'kg', d: 1 }, { id: 'grade', u: null, d: 1 }, { id: 'wind', u: 'kmh', d: 0 },
+      { id: 'temp', u: 'c', d: 0 }, { id: 'alt', u: 'm', d: 0 },
+    ];
+    const disp = (x: number, u: UnitKind | null) => (u ? toDisplay(x, u, units) : x);
+    const fieldText = (x: number, u: UnitKind | null, d: number) => { const v = disp(x, u); return f(v, Math.abs(v - Math.round(v)) < 0.05 ? 0 : d); };
+    const vU = () => (units === 'metric' ? 'km/h' : 'mph');
+
+    function fillFields() {
+      for (const fd of FIELDS) {
+        const el = $<HTMLInputElement>(`#pc-${fd.id}`);
+        if (document.activeElement !== el) el.value = fieldText(s[fd.id] as number, fd.u, fd.d);
+      }
+      $<HTMLInputElement>('#pc-cda').value = s.cda ? f(s.cda, 3) : '';
+      $<HTMLInputElement>('#pc-crr').value = s.crr ? f(s.crr, 4) : '';
+      $<HTMLSelectElement>('#pc-tyre').value = s.tyre;
+      $<HTMLSelectElement>('#pc-surface').value = s.surface;
+      $<HTMLSelectElement>('#pc-drive').value = s.drive;
+      document.querySelectorAll<HTMLElement>('[data-power-calc] [data-u]').forEach((el) => (el.textContent = unitLabel(el.dataset.u as UnitKind, units)));
+      const sr = $<HTMLInputElement>('#pc-speed-r');
+      sr.min = units === 'metric' ? '10' : '6';
+      sr.max = units === 'metric' ? '60' : '38';
+      syncRanges();
+    }
+    function syncRanges() {
+      const set = (id: string, x: number) => { const r = $<HTMLInputElement>(`#pc-${id}-r`); r.value = String(x); setFill(r); };
+      set('power', s.power); set('speed', disp(s.speed, 'kmh')); set('grade', s.grade); set('wind', disp(s.wind, 'kmh'));
+    }
+
+    function render() {
+      root!.querySelectorAll<HTMLElement>('[data-mode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === s.mode)));
+      root!.querySelectorAll<HTMLElement>('[data-pos]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pos === s.pos)));
+      $<HTMLElement>('[data-field="power"]').hidden = s.mode === 'power';
+      $<HTMLElement>('[data-field="speed"]').hidden = s.mode !== 'power';
+      $<HTMLElement>('[data-field="dist"]').hidden = s.mode !== 'time';
+
+      const c = conditions(s);
+      const v = s.mode === 'power' ? s.speed / 3.6 : speedFor(c, s.power);
+      const pr = powerParts(c, v);
+      const P = s.mode === 'power' ? pr.rider : s.power;
+      const t = v > 0 ? (s.dist * 1000) / v : Infinity;
+      const distTxt = `${fieldText(s.dist, 'km', 1)} ${unitLabel('km', units)}`;
+      let label: string, big: string, unit: string;
+      if (s.mode === 'speed') { label = ui.resultSpeed; big = f(speedDisplay(v, units), 1); unit = vU(); }
+      else if (s.mode === 'power') { label = ui.resultPower; big = f(Math.round(pr.rider), 0); unit = 'W'; }
+      else { label = tpl(ui.resultTime, { d: distTxt }); big = hms(t); unit = t >= 3600 ? 'h' : 'min'; }
+      out('label').textContent = label; out('big').textContent = big; out('unit').textContent = unit;
+      out('s-label').textContent = label; out('s-big').textContent = `${big} ${unit}`;
+      out('s-side').textContent = s.mode === 'power' ? `${f(speedDisplay(v, units), 1)} ${vU()}` : `${Math.round(P)} W`;
+
+      const benchM = units === 'metric' ? 40000 : 40233.6;
+      const stats: [string, string][] = s.mode === 'time'
+        ? [[ui.avgSpeed, `${f(speedDisplay(v, units), 1)} ${vU()}`], [ui.wkg, f(P / s.rider, 2)], [ui.work, `${f((P * t) / 1000, 0)} ${ui.kcal}`]]
+        : [[ui.wkg, f(P / s.rider, 2)], [tpl(ui.timeFor, { d: units === 'metric' ? '40 km' : '25 mi' }), v > 0 ? hms(benchM / v) : '–'], [ui.workHour, `${f(P * 3.6, 0)} ${ui.kcal}`]];
+      out('stats').innerHTML = stats.map(([a, b]) => `<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('');
+
+      const rows = [
+        { n: ui.air, w: pr.air, c: '#C2552B' },
+        { n: ui.rolling, w: pr.roll, c: '#2A2D34' },
+        { n: pr.grav < 0 ? ui.descending : ui.climbing, w: pr.grav, c: '#9DA0A6' },
+        { n: ui.bearings, w: pr.bear + pr.drive, c: '#CBCCC8' },
+      ];
+      const pos = rows.reduce((a, r) => a + Math.max(0, r.w), 0) || 1;
+      out('bar').innerHTML = rows.filter((r) => r.w > 0).map((r) => `<i style="width:${(r.w / pos) * 100}%;background:${r.c}"></i>`).join('');
+      out('legend').innerHTML = rows.filter((r) => Math.abs(r.w) >= 0.5).map((r) => `<div><i style="background:${r.w > 0 ? r.c : 'transparent'};border:1px solid ${r.c}"></i><span>${esc(r.n)}</span><span>${r.w < 0 ? '−' : ''}${f(Math.abs(r.w), 0)} W</span><span>${r.w > 0 ? f((r.w / pos) * 100, 0) + ' %' : ''}</span></div>`).join('');
+
+      out('insight').textContent = insight(c, v, P, t, pr.grav, pos);
+      out('derived').textContent = tpl(ui.derived, { cda: f(c.cda, 3), crr: f(c.crr, 4), rho: f(c.rho, 3), m: `${f(toDisplay(c.mass, 'kg', units), 1)} ${unitLabel('kg', units)}` });
+      out('chart-title').textContent = s.grade ? tpl(ui.chartTitleGrade, { g: f(s.grade, 1) }) : ui.chartTitle;
+      last = { P, v };
+      draw();
+    }
+
+    const NEXT: Partial<Record<PositionKey, PositionKey>> = { tops: 'hoods', hoods: 'drops', drops: 'aero', aero: 'hoods' };
+    function insight(c: ReturnType<typeof conditions>, v: number, P: number, t: number, grav: number, pos: number): string {
+      if (s.cda) return tpl(ui.insCustom, { cda: f(s.cda, 3) });
+      let alt: State; let what: string;
+      if (s.grade >= 5 || ((s.pos === 'mtb' || s.pos === 'city') && s.tyre === 'race')) { alt = { ...s, bike: Math.max(3, s.bike - 2) }; what = ui.alt_weight; }
+      else if (s.pos === 'mtb' || s.pos === 'city') { alt = { ...s, tyre: 'race' }; what = ui.alt_tyre; }
+      else { const n = NEXT[s.pos]!; alt = { ...s, pos: n }; what = ui[`alt_${n}`]; }
+      const c2 = conditions(alt);
+      let txt: string;
+      if (s.mode === 'power') { const d = powerParts(c2, v).rider - P; txt = tpl(ui.insPower, { what, d: f(Math.abs(d), 0), dir: d < 0 ? ui.less : ui.more }); }
+      else {
+        const v2 = speedFor(c2, P);
+        if (s.mode === 'time' && Number.isFinite(t) && v2 > 0) { const dt = t - (s.dist * 1000) / v2; txt = tpl(ui.insTime, { what, d: `${hms(Math.abs(dt))} ${Math.abs(dt) >= 3600 ? 'h' : 'min'}`, dir: dt > 0 ? ui.earlier : ui.later }); }
+        else { const d = speedDisplay(v2, units) - speedDisplay(v, units); txt = tpl(ui.insSpeed, { what, d: `${f(Math.abs(d), 1)} ${vU()}`, dir: d >= 0 ? ui.faster : ui.slower }); }
+      }
+      if (s.grade >= 5) txt = `${tpl(ui.insClimb, { g: f(s.grade, 1), p: f((Math.max(0, grav) / pos) * 100, 0) })} ${txt}`;
+      return txt;
+    }
+
+    // Chart: speed over power, one curve per drag area, the rider's own highlighted.
+    const fig = $<HTMLElement>('[data-fig]');
+    const svg = fig.querySelector('svg')!;
+    let last: { P: number; v: number } | null = null;
+    function draw() {
+      if (!last) return;
+      const W = fig.clientWidth, H = fig.clientHeight;
+      if (!W) return;
+      const narrow = W < 560;
+      const m = { l: 44, r: narrow ? 96 : 140, t: 16, b: 38 };
+      const pw = W - m.l - m.r, ph = H - m.t - m.b;
+      const pMax = Math.max(450, Math.ceil((last.P * 1.15) / 50) * 50), pMin = 50;
+      const groups: { cda: number; keys: PositionKey[] }[] = [];
+      POSITION_KEYS.forEach((k) => { const g = groups.find((x) => x.cda === POSITIONS[k].cda); if (g) g.keys.push(k); else groups.push({ cda: POSITIONS[k].cda, keys: [k] }); });
+      const curve = (c: ReturnType<typeof conditions>) => { const pts: [number, number][] = []; for (let x = pMin; x <= pMax + 0.01; x += (pMax - pMin) / 60) pts.push([x, speedDisplay(speedFor(c, x), units)]); return pts; };
+      const lines = groups.map((g) => ({ name: g.keys.map((k) => ui[`short_${k}`]).join(', '), pts: curve(conditions({ ...s, cda: 0 }, { pos: g.keys[0] })), cur: g.keys.includes(s.pos) && !s.cda }));
+      if (s.cda) lines.push({ name: ui.customLine, pts: curve(conditions(s)), cur: true });
+      const all = lines.flatMap((l) => l.pts.map((p) => p[1])).concat([speedDisplay(last.v, units)]);
+      const step = 5, yMin = Math.max(0, Math.floor(Math.min(...all) / step) * step), yMax = Math.ceil(Math.max(...all) / step) * step;
+      const X = (x: number) => m.l + ((x - pMin) / (pMax - pMin)) * pw, Y = (y: number) => m.t + ph - ((y - yMin) / (yMax - yMin || 1)) * ph;
+      let o = '';
+      for (let y = yMin; y <= yMax; y += step) { if (narrow && (y - yMin) % (step * 2)) continue; o += `<line x1="${m.l}" x2="${m.l + pw}" y1="${Y(y)}" y2="${Y(y)}" stroke="#E5E5E1"/><text x="${m.l - 8}" y="${Y(y) + 4}" text-anchor="end">${y}</text>`; }
+      const xs = narrow ? 100 : 50;
+      for (let x = Math.ceil(pMin / xs) * xs; x <= pMax; x += xs) o += `<text x="${X(x)}" y="${H - m.b + 22}" text-anchor="middle">${x}</text>`;
+      o += `<text x="${m.l + pw}" y="${H - 4}" text-anchor="end">${esc(ui.chartAxis)}</text><text x="${m.l + 4}" y="${m.t + 12}">${vU()}</text>`;
+      const labs = lines.map((l) => ({ l, y: Y(l.pts[l.pts.length - 1][1]) })).sort((a, b) => a.y - b.y);
+      for (let k = 1; k < labs.length; k++) if (labs[k].y - labs[k - 1].y < 17) labs[k].y = labs[k - 1].y + 17;
+      const over = labs.length ? labs[labs.length - 1].y - (m.t + ph) : 0;
+      if (over > 0) labs.forEach((a) => (a.y -= over));
+      [...lines].sort((a, b) => Number(a.cur) - Number(b.cur)).forEach((l) => { o += `<path d="M${l.pts.map((p) => `${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join(' L')}" fill="none" stroke="${l.cur ? '#C2552B' : '#CBCCC8'}" stroke-width="${l.cur ? 3 : 1.6}"/>`; });
+      labs.forEach((a) => (o += `<text x="${m.l + pw + 8}" y="${a.y + 4}" style="fill:${a.l.cur ? '#C2552B' : '#5F646D'};font-weight:${a.l.cur ? 600 : 400}">${esc(a.l.name)}</text>`));
+      const cx = X(Math.min(Math.max(last.P, pMin), pMax)), cy = Y(speedDisplay(last.v, units));
+      o += `<line x1="${cx}" x2="${cx}" y1="${cy}" y2="${m.t + ph}" stroke="#C2552B" stroke-dasharray="3 4"/><circle cx="${cx}" cy="${cy}" r="6" fill="#C2552B" stroke="#fff" stroke-width="2"/>`;
+      const right = cx > m.l + pw * 0.6;
+      o += `<text x="${cx + (right ? -12 : 12)}" y="${cy - 12}" text-anchor="${right ? 'end' : 'start'}" style="fill:#16181D;font-weight:600">${Math.round(last.P)} W · ${f(speedDisplay(last.v, units), 1)} ${vU()}</text>`;
+      svg.innerHTML = o;
+    }
+    new ResizeObserver(draw).observe(fig);
+
+    // Events
+    for (const fd of FIELDS) {
+      const el = $<HTMLInputElement>(`#pc-${fd.id}`);
+      el.addEventListener('input', () => {
+        const x = parseNumber(el.value);
+        if (!Number.isFinite(x)) return;
+        (s[fd.id] as number) = fd.u ? fromDisplay(x, fd.u, units) : x;
+        if (fd.id === 'rider' || fd.id === 'height') saveProfile({ [fd.id]: s[fd.id] as number });
+        syncRanges(); render();
+      });
+      el.addEventListener('blur', fillFields);
+    }
+    for (const id of ['power', 'speed', 'grade', 'wind'] as const) {
+      const r = $<HTMLInputElement>(`#pc-${id}-r`);
+      r.addEventListener('input', () => {
+        const fd = FIELDS.find((x) => x.id === id)!;
+        s[id] = fd.u ? fromDisplay(Number(r.value), fd.u, units) : Number(r.value);
+        $<HTMLInputElement>(`#pc-${id}`).value = fieldText(s[id], fd.u, fd.d);
+        setFill(r); render();
+      });
+    }
+    for (const k of ['tyre', 'surface', 'drive'] as const) $<HTMLSelectElement>(`#pc-${k}`).addEventListener('change', (e) => { (s[k] as string) = (e.target as HTMLSelectElement).value; render(); });
+    $<HTMLInputElement>('#pc-cda').addEventListener('input', (e) => { const x = parseNumber((e.target as HTMLInputElement).value); s.cda = x >= 0.1 && x <= 1.2 ? x : 0; render(); });
+    $<HTMLInputElement>('#pc-crr').addEventListener('input', (e) => { const x = parseNumber((e.target as HTMLInputElement).value); s.crr = x >= 0.001 && x <= 0.05 ? x : 0; render(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => b.addEventListener('click', () => { s.mode = b.dataset.mode as Mode; render(); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-pos]').forEach((b) => b.addEventListener('click', () => { const p = POSITIONS[b.dataset.pos as PositionKey]; s = { ...s, pos: b.dataset.pos as PositionKey, bike: p.bike, tyre: p.tyre, drive: p.drive }; fillFields(); render(); }));
+    root.querySelector<HTMLButtonElement>('[data-reset]')!.addEventListener('click', () => { s = { ...DEF }; fillFields(); render(); });
+    initShare(root, () => ({ m: s.mode, p: Math.round(s.power), v: +s.speed.toFixed(1), d: +s.dist.toFixed(1), pos: s.pos, kg: +s.rider.toFixed(1), cm: Math.round(s.height), bike: +s.bike.toFixed(1), tyre: s.tyre, surf: s.surface, drive: s.drive, g: s.grade, w: Math.round(s.wind), t: Math.round(s.temp), alt: Math.round(s.alt), ...(s.cda ? { cda: s.cda } : {}) }));
+    initSticky($<HTMLElement>('[data-c-result]'), $<HTMLElement>('[data-c-form]'), $<HTMLElement>('[data-c-sticky]'));
+    initUnits((u) => { units = u; fillFields(); render(); });
+  }
+</script>
