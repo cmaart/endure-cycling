@@ -181,8 +181,8 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoDescription: "Which FTP test to ride, how to calculate your power zones from the result, and how often to retest: a practical guide for cyclists training indoors.",
       h1: "FTP Test and Power Zones: Testing and Calculating Yours",
       datePublished: "2026-07-27",
-      dateModified: "2026-07-27",
-      directAnswer: "FTP (functional threshold power) is the power you can hold for roughly an hour, and it is the number most training zones are calculated from. The common field tests are a 20-minute effort multiplied by 0.95, a ramp test to exhaustion multiplied by about 0.75 of the final minute, or a continuously modelled estimate from your ride data. Zones are then set as percentages of that value.",
+      dateModified: "2026-12-01",
+      directAnswer: "FTP (functional threshold power) is the power you can hold for roughly an hour, and it is the number most training zones are calculated from. The common field tests are a 20-minute effort multiplied by 0.95, a ramp test to exhaustion with about 0.75 of your best one-minute power, or a continuously modelled estimate from your ride data. Zones are then set as percentages of that value.",
       sections: [
         {
           title: "What is FTP?",
@@ -194,7 +194,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
           bullets: [
             "<strong>20-minute test:</strong> warm up thoroughly, ride 20 minutes as hard as you can hold evenly, multiply the average power by 0.95. Most accurate of the field tests, and the most dependent on even pacing.",
             "<strong>Ramp test:</strong> power rises steadily until you cannot continue; FTP is estimated at roughly 75% of your best one-minute power. Short and hard to pace badly, slightly less precise.",
-            "<strong>8-minute test (2 × 8 min):</strong> two maximal 8-minute efforts, average multiplied by about 0.90. Easier to complete than a 20-minute effort, more sensitive to how you split the two.",
+            "<strong>8-minute test (2 × 8 min):</strong> two maximal 8-minute efforts, the better of the two multiplied by about 0.90. Easier to complete than a 20-minute effort, more sensitive to how you split the two.",
             "<strong>Modelled estimate:</strong> no test at all. FTP is derived from your recorded rides. No test-day dependency, but it needs a body of data to settle."
           ]
         },
@@ -205,10 +205,10 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
             "<strong>Zone 1 (active recovery):</strong> under 55% of FTP.",
             "<strong>Zone 2 (endurance):</strong> 56-75%. The bulk of most training weeks.",
             "<strong>Zone 3 (tempo):</strong> 76-90%.",
-            "<strong>Zone 4 (threshold):</strong> 91-105%. Sweet spot sits at the lower end, around 88-94%.",
+            "<strong>Zone 4 (threshold):</strong> 91-105%. Sweet spot, around 88-94%, spans the top of Zone 3 and the bottom of Zone 4.",
             "<strong>Zone 5 (VO2max):</strong> 106-120%.",
-            "<strong>Zone 6 (anaerobic capacity):</strong> 121-150%.",
-            "<strong>Zone 7 (neuromuscular):</strong> above 150%, too short to pace by power."
+            "<strong>Zone 6 (anaerobic capacity):</strong> above 120%, with no fixed upper limit.",
+            "<strong>Zone 7 (neuromuscular):</strong> maximal sprints. Coggan sets no percentage of FTP for it, and the efforts are too short to pace by power."
           ]
         },
         {
@@ -509,7 +509,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoDescription: "Welchen FTP-Test du fahren solltest, wie du deine Wattzonen daraus berechnest und wie oft du nachtesten musst: ein praktischer Guide für Indoor-Training.",
       h1: "FTP-Test und Wattzonen: testen und berechnen",
       datePublished: "2026-07-27",
-      dateModified: "2026-07-27",
+      dateModified: "2026-12-01",
       directAnswer: "Die FTP (Functional Threshold Power) ist die Leistung, die du etwa eine Stunde halten kannst, und die Zahl, aus der die meisten Trainingszonen berechnet werden. Übliche Feldtests sind ein 20-Minuten-Test mal 0,95, ein Rampentest bis zur Ausbelastung mal etwa 0,75 der besten Minute, oder eine laufend aus deinen Fahrtdaten modellierte Schätzung. Die Zonen werden dann als Prozentwerte davon gesetzt.",
       sections: [
         {
@@ -522,7 +522,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
           bullets: [
             "<strong>20-Minuten-Test:</strong> gründlich einfahren, 20 Minuten so hart wie gleichmäßig haltbar fahren, Durchschnittsleistung mal 0,95. Der genaueste Feldtest und zugleich der, der am meisten von gleichmäßigem Pacing abhängt.",
             "<strong>Rampentest:</strong> die Leistung steigt gleichmäßig, bis nichts mehr geht; die FTP wird bei etwa 75 % deiner besten Minutenleistung geschätzt. Kurz und schwer schlecht zu pacen, dafür etwas ungenauer.",
-            "<strong>8-Minuten-Test (2 × 8 min):</strong> zwei maximale 8-Minuten-Belastungen, Mittelwert mal etwa 0,90. Leichter durchzuhalten als 20 Minuten, empfindlicher dafür, wie du die zwei Blöcke aufteilst.",
+            "<strong>8-Minuten-Test (2 × 8 min):</strong> zwei maximale 8-Minuten-Belastungen, die bessere der beiden mal etwa 0,90. Leichter durchzuhalten als 20 Minuten, empfindlicher dafür, wie du die zwei Blöcke aufteilst.",
             "<strong>Modellierte Schätzung:</strong> gar kein Test. Die FTP wird aus deinen aufgezeichneten Fahrten abgeleitet. Keine Abhängigkeit von einem Testtag, braucht aber eine Datenbasis, bis sie sich einschwingt."
           ]
         },
@@ -533,10 +533,10 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
             "<strong>Zone 1 (aktive Erholung):</strong> unter 55 % der FTP.",
             "<strong>Zone 2 (Grundlage):</strong> 56-75 %. Der Großteil der meisten Trainingswochen.",
             "<strong>Zone 3 (Tempo):</strong> 76-90 %.",
-            "<strong>Zone 4 (Schwelle):</strong> 91-105 %. Der Sweet Spot liegt am unteren Ende, etwa 88-94 %.",
+            "<strong>Zone 4 (Schwelle):</strong> 91-105 %. Der Sweet Spot, etwa 88-94 %, reicht vom oberen Ende der Zone 3 bis ins untere Ende der Zone 4.",
             "<strong>Zone 5 (VO2max):</strong> 106-120 %.",
-            "<strong>Zone 6 (anaerobe Kapazität):</strong> 121-150 %.",
-            "<strong>Zone 7 (neuromuskulär):</strong> über 150 %, zu kurz, um nach Watt zu pacen."
+            "<strong>Zone 6 (anaerobe Kapazität):</strong> über 120 %, ohne feste Obergrenze.",
+            "<strong>Zone 7 (neuromuskulär):</strong> maximale Sprints. Coggan legt dafür keinen Prozentsatz der FTP fest, und die Belastungen sind zu kurz, um nach Watt zu pacen."
           ]
         },
         {
