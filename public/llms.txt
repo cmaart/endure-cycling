@@ -22,6 +22,10 @@ Full text of every product, comparison and guide page in one file: https://www.e
 
 - [ENDURE vs Zwift](https://www.endure-cycling.com/vs/zwift/)
 - [ENDURE vs TrainerRoad](https://www.endure-cycling.com/vs/trainerroad/)
+- [ENDURE vs JOIN](https://www.endure-cycling.com/vs/join/)
+- [ENDURE vs enduco](https://www.endure-cycling.com/vs/enduco/)
+- [ENDURE vs TrainingPeaks](https://www.endure-cycling.com/vs/trainingpeaks/)
+- [ENDURE vs AI Endurance](https://www.endure-cycling.com/vs/ai-endurance/)
 - [ENDURE vs Rouvy](https://www.endure-cycling.com/vs/rouvy/)
 - [ENDURE vs MyWhoosh](https://www.endure-cycling.com/vs/mywhoosh/)
 - [ENDURE vs Wahoo SYSTM](https://www.endure-cycling.com/vs/wahoo-systm/)

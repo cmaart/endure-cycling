@@ -22,7 +22,11 @@ const vsLabels: Record<(typeof vsKeys)[number], string> = {
   rouvy: t.vsRouvy,
   mywhoosh: t.vsMywhoosh,
   'wahoo-systm': t.vsWahooSystm,
-  'trainingpeaks-virtual': t.vsTrainingpeaksVirtual
+  'trainingpeaks-virtual': t.vsTrainingpeaksVirtual,
+  join: t.vsJoin,
+  enduco: t.vsEnduco,
+  trainingpeaks: t.vsTrainingpeaks,
+  'ai-endurance': t.vsAiEndurance
 };
 const vsLinks = vsKeys.map((key) => ({ href: localeHref(lang, `/vs/${key}`), label: vsLabels[key] }));
 

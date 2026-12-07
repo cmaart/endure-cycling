@@ -7,10 +7,14 @@ export type VsKey =
   | 'rouvy'
   | 'mywhoosh'
   | 'wahoo-systm'
-  | 'trainingpeaks-virtual';
+  | 'trainingpeaks-virtual'
+  | 'join'
+  | 'enduco'
+  | 'trainingpeaks'
+  | 'ai-endurance';
 
 /** Every comparison page, in the order the footer and llms.txt list them. */
-export const vsKeys: VsKey[] = ['zwift', 'trainerroad', 'rouvy', 'mywhoosh', 'wahoo-systm', 'trainingpeaks-virtual'];
+export const vsKeys: VsKey[] = ['zwift', 'trainerroad', 'join', 'enduco', 'trainingpeaks', 'ai-endurance', 'rouvy', 'mywhoosh', 'wahoo-systm', 'trainingpeaks-virtual'];
 
 export const vsContent = {
   en: {
@@ -471,6 +475,303 @@ export const vsContent = {
       ctaBody: "Download ENDURE on iOS, Android or Windows, connect your trainer, and see your FTP, VO2max, lactate and heat metrics in one place. The first 14 days cost nothing.",
       disclaimer: "TrainingPeaks and TrainingPeaks Virtual are trademarks of Peaksware, LLC. This comparison reflects publicly available information as of October 2026 and describes ENDURE's current feature set. Check both vendors for current details.",
       backHome: "Back to Homepage"
+    },
+    join: {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "JOIN Alternative: ENDURE, AI Coach and Trainer Control in One App",
+      seoDescription: "JOIN alternative for iOS, Android and Windows: an AI coach you can talk to, ERG workouts on your smart trainer, FTP and VO2max from your rides. 14 days free.",
+      breadcrumb: "JOIN alternative",
+      h1: "ENDURE: the JOIN alternative with a coach you can talk to",
+      subtitle: "Looking to switch? Here is how the two apps differ.",
+      directAnswer: "ENDURE is an alternative to JOIN for riders who want to discuss their plan with the coach and ride the session in the same app. JOIN is an adaptive cycling plan that rebuilds itself when your availability changes or you skip a workout. ENDURE's AI coach plans each day from your recent rides and a morning check-in, drafts the coming weeks toward your goal event when you ask, and explains every session. You change the plan in chat, and the app runs the workout on your smart trainer in ERG mode.",
+      intro: "Both apps plan cycling training around the time you have. JOIN adapts the plan by itself as soon as something changes. ENDURE shows you a draft with the reasons, lets you change it in a conversation, and then steers your trainer through the session.",
+      tableCaption: "Feature comparison",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "JOIN",
+      rows: [
+        { feature: "Core focus", endure: "AI coach, training planning and physiological analysis", other: "Adaptive cycling training plan" },
+        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Subscription, monthly or annual, with a 7-day free trial" },
+        { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks", other: "Plan adapts instantly to changes in availability and to skipped or swapped workouts" },
+        { feature: "Changing the plan", endure: "In chat with the coach, in your own words. You apply each draft", other: "Availability settings and shuffling workouts" },
+        { feature: "Goal event", endure: "The coach drafts the coming weeks toward your event date", other: "Plans built toward a goal" },
+        { feature: "Smart trainer control (ERG)", endure: "Yes, in the app over Bluetooth", other: "Indoor workout player" },
+        { feature: "Workout on your bike computer", endure: "Today's and tomorrow's workout appear on a Garmin or Wahoo device", other: "Integrations with Garmin, Zwift and others" },
+        { feature: "FTP & VO2max trends", endure: "Both modelled from your ride data, without a test", other: "eFTP tracking and FTP change detection" },
+        { feature: "Lactate LT1 / LT2", endure: "In-ride logging and automatic threshold estimation", other: "Not available" },
+        { feature: "CORE body temperature", endure: "Native sensor integration with live heat zones", other: "Not available" },
+        { feature: "Ride imports", endure: "Strava, intervals.icu, Garmin Connect, Wahoo", other: "Strava, Garmin and others" },
+        { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "iOS and Android, plus a web dashboard" }
+      ],
+      chooseEndureTitle: "Choose ENDURE if you…",
+      chooseEndure: [
+        "want to tell the coach about a cold, a business trip or tired legs and get a changed plan back",
+        "want the reason for every session in plain words",
+        "ride indoors and want the planned workout to run on your trainer without a second app",
+        "want FTP and VO2max from the rides you already do",
+        "measure lactate or ride with a CORE sensor"
+      ],
+      chooseOtherTitle: "Choose JOIN if you…",
+      chooseOther: [
+        "want a plan that rebuilds itself with no conversation",
+        "like JOIN's large workout library and its workout grades",
+        "already train with JOIN and are happy with it"
+      ],
+      switchTitle: "Switching from JOIN? Here is what you keep",
+      switchBullets: [
+        "<strong>Your history:</strong> connect Strava, intervals.icu or Wahoo and ENDURE imports your past rides. The coach plans from them on the first day.",
+        "<strong>Your devices:</strong> Garmin and Wahoo bike computers receive the workout for today and tomorrow. Smart trainers run it in ERG mode over Bluetooth.",
+        "<strong>Your goal:</strong> enter your event with its date and the coach aims the coming weeks at it.",
+        "<strong>Your available time:</strong> tell the coach in the planner which days you can ride and how long."
+      ],
+      bothTitle: "Can you use both?",
+      bothBody: "You can, though two plans for the same legs will contradict each other. If you want to compare them, let one app do the planning and use the other for analysis. ENDURE reads every ride that arrives through Strava, intervals.icu, Garmin Connect or Wahoo, whichever app planned it.",
+      faq: [
+        {
+          q: "Does ENDURE adapt the plan automatically like JOIN?",
+          a: "ENDURE handles change differently. Each morning the coach reads a short check-in and your recent rides and may propose one change to today's session. For the coming weeks it writes a draft when you ask, and you apply it. Nothing in your calendar moves without you seeing it first."
+        },
+        {
+          q: "Can I ride the workout indoors with ENDURE?",
+          a: "Yes. ENDURE controls smart trainers over the Bluetooth standard FTMS in ERG mode, on a phone, a tablet or a Windows PC. The session the coach planned starts from the Today screen."
+        },
+        {
+          q: "Does ENDURE send workouts to my Garmin or Wahoo?",
+          a: "Yes. Once you connect Garmin Connect or Wahoo, the workout for today and tomorrow appears on your device and updates when the plan changes."
+        },
+        {
+          q: "Does ENDURE need an FTP test?",
+          a: "No. ENDURE estimates FTP and VO2max from rides with power and heart rate and keeps both up to date. You can still enter an FTP by hand."
+        }
+      ],
+      ctaTitle: "Try ENDURE free for 14 days on iOS, Android & Windows",
+      ctaBody: "Download ENDURE on iOS, Android or Windows, connect your rides, and let the coach draft your coming weeks. The first 14 days cost nothing.",
+      disclaimer: "JOIN is a trademark of its respective owner. This comparison reflects publicly available information as of December 2026 and describes ENDURE's current feature set. Check both vendors for current details.",
+      backHome: "Back to Homepage"
+    },
+    enduco: {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "enduco Alternative for Cyclists: ENDURE with Trainer Control",
+      seoDescription: "enduco alternative for cyclists on iOS, Android and Windows: AI coach, training planning toward your event, ERG workouts on your smart trainer. 14 days free.",
+      breadcrumb: "enduco alternative",
+      h1: "ENDURE: the enduco alternative built for cycling",
+      subtitle: "Looking to switch? Here is how the two apps differ.",
+      directAnswer: "ENDURE is an alternative to enduco for cyclists who want the plan, the indoor session and the analysis in one app. enduco writes adaptive training plans for running, cycling and triathlon and sends the sessions to your watch or bike computer. ENDURE covers cycling only. Its AI coach plans each day and the coming weeks toward your goal event, the app runs the workout on your smart trainer in ERG mode, and every ride feeds your FTP and VO2max trend.",
+      intro: "Both apps plan training with AI and let you talk to a coach in a chat. enduco spreads across three sports and leaves the riding to your devices. ENDURE stays with the bike and also controls the trainer and reads the physiology out of each ride.",
+      tableCaption: "Feature comparison",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "enduco",
+      rows: [
+        { feature: "Core focus", endure: "AI coach, training planning and physiological analysis for cycling", other: "Adaptive training plans for running, cycling and triathlon" },
+        { feature: "Sports", endure: "Cycling", other: "Running, cycling, triathlon; swim sessions for triathletes" },
+        { feature: "Price", endure: "One subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Two tiers, Pro and Pro+, with a 14-day free trial for new customers" },
+        { feature: "Coach chat", endure: "Included in the subscription", other: "Weekly message limit that depends on the tier" },
+        { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason", other: "Daily feeling check-in suggests adjustments; the plan adapts to missed sessions" },
+        { feature: "Goal event", endure: "The coach drafts the coming weeks toward your event date", other: "Season plan with phases toward your goal; several competitions" },
+        { feature: "Smart trainer control (ERG)", endure: "Yes, in the app over Bluetooth", other: "Workouts are exported to devices and other apps, also as .fit, .erg or .mrc files" },
+        { feature: "Workout on your device", endure: "Today's and tomorrow's workout appear on a Garmin or Wahoo device", other: "Export to watches and bike computers from Garmin, Wahoo and others" },
+        { feature: "FTP & VO2max trends", endure: "Both modelled from your ride data, without a test", other: "Fitness is set during onboarding and tracked over time" },
+        { feature: "Lactate LT1 / LT2", endure: "In-ride logging and automatic threshold estimation", other: "Not available" },
+        { feature: "CORE body temperature", endure: "Native sensor integration with live heat zones", other: "Not available" },
+        { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "iOS and Android" }
+      ],
+      chooseEndureTitle: "Choose ENDURE if you…",
+      chooseEndure: [
+        "ride a bike and nothing else needs planning",
+        "train indoors and want the planned workout to run on your trainer in the same app",
+        "want FTP and VO2max from the rides you already do",
+        "want the coach chat included in one subscription",
+        "measure lactate or ride with a CORE sensor"
+      ],
+      chooseOtherTitle: "Choose enduco if you…",
+      chooseOther: [
+        "run or race triathlon as well as ride",
+        "want one plan across several sports",
+        "do every session with a watch and need no trainer control"
+      ],
+      switchTitle: "Switching from enduco? Here is what you keep",
+      switchBullets: [
+        "<strong>Your history:</strong> connect Strava, intervals.icu or Wahoo and ENDURE imports your past rides. The coach plans from them on the first day.",
+        "<strong>Your devices:</strong> Garmin and Wahoo bike computers receive the workout for today and tomorrow.",
+        "<strong>Your goal:</strong> enter your event with its date and the coach aims the coming weeks at it.",
+        "<strong>Your workout files:</strong> ENDURE imports .ZWO, .MRC and .ERG files and exports its own workouts in the same formats."
+      ],
+      bothTitle: "Can you use both?",
+      bothBody: "Yes, if you split the work. Triathletes can keep enduco for the run and swim plan and ride their bike sessions in ENDURE, which controls the trainer and tracks FTP and VO2max. Two cycling plans at the same time will contradict each other, so pick one app for that.",
+      faq: [
+        {
+          q: "Does ENDURE plan running or triathlon?",
+          a: "No. ENDURE plans cycling. If running and swimming need a plan too, enduco covers that."
+        },
+        {
+          q: "Is the coach chat included in ENDURE?",
+          a: "Yes, the chat is part of ENDURE Premium. You can ask about a session, move a ride or tell the coach you are ill, and it answers with a changed plan you can apply."
+        },
+        {
+          q: "Can I ride the workout indoors with ENDURE?",
+          a: "Yes. ENDURE controls smart trainers over the Bluetooth standard FTMS in ERG mode, on a phone, a tablet or a Windows PC."
+        },
+        {
+          q: "Does ENDURE work with Garmin and Wahoo?",
+          a: "Yes. Rides from Garmin Connect and Wahoo arrive in ENDURE directly, and the workout for today and tomorrow appears on your device."
+        }
+      ],
+      ctaTitle: "Try ENDURE free for 14 days on iOS, Android & Windows",
+      ctaBody: "Download ENDURE on iOS, Android or Windows, connect your rides, and let the coach draft your coming weeks. The first 14 days cost nothing.",
+      disclaimer: "enduco is a trademark of endurance coach GmbH. This comparison reflects publicly available information as of December 2026 and describes ENDURE's current feature set. Check both vendors for current details.",
+      backHome: "Back to Homepage"
+    },
+    trainingpeaks: {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "TrainingPeaks Alternative: ENDURE with an AI Coach Included",
+      seoDescription: "TrainingPeaks alternative for cyclists: an AI coach that plans your training, ERG workouts on your trainer, Garmin and Wahoo sync. iOS, Android, Windows. 14 days free.",
+      breadcrumb: "TrainingPeaks alternative",
+      h1: "ENDURE: the TrainingPeaks alternative that brings its own coach",
+      subtitle: "Looking to switch? Here is how the two differ.",
+      directAnswer: "ENDURE is an alternative to TrainingPeaks for cyclists who train without a human coach. TrainingPeaks is a calendar and analysis platform: the plan in it comes from a coach you hire or a training plan you buy, and neither is part of Premium. In ENDURE the planning is part of the subscription. The AI coach plans each day from your rides, drafts the coming weeks toward your goal event and changes them in chat. The app also runs the workout on your smart trainer.",
+      intro: "TrainingPeaks has been the standard tool for coaches and their athletes for years, and it has belonged to Garmin since July 2026. It is a strong choice when a coach writes your plan. ENDURE is for riders who want the plan written for them without hiring anyone, on whatever bike computer they own.",
+      tableCaption: "Feature comparison",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "TrainingPeaks",
+      rows: [
+        { feature: "Core focus", endure: "AI coach, training planning and physiological analysis for cycling", other: "Training calendar and analysis for coached athletes, many sports" },
+        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Free Basic tier; Premium subscription with a 14-day trial" },
+        { feature: "Who writes the plan", endure: "The AI coach, included in the subscription", other: "A coach or a purchased training plan, both sold separately from Premium" },
+        { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason", other: "Depends on your coach" },
+        { feature: "Changing the plan", endure: "In chat with the coach, in your own words", other: "Drag and drop in the calendar (Premium), or your coach does it" },
+        { feature: "Smart trainer control (ERG)", endure: "Yes, in the app over Bluetooth", other: "In the separate TrainingPeaks Virtual app, included in Premium" },
+        { feature: "Workout on your device", endure: "Today's and tomorrow's workout appear on a Garmin or Wahoo device", other: "Planned workouts sync to Garmin, Wahoo, Hammerhead, Coros and others (Premium)" },
+        { feature: "Fitness and load", endure: "Load forecast, FTP and VO2max modelled from your rides", other: "Performance Management Chart with fitness, fatigue and form (Premium)" },
+        { feature: "Lactate LT1 / LT2", endure: "In-ride logging and automatic threshold estimation", other: "Not built in" },
+        { feature: "CORE body temperature", endure: "Native sensor integration with live heat zones", other: "No heat zones" },
+        { feature: "Owner", endure: "ENDURE, an independent company from Austria", other: "Garmin, since July 2026" },
+        { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "Web, iOS, Android" }
+      ],
+      chooseEndureTitle: "Choose ENDURE if you…",
+      chooseEndure: [
+        "train without a human coach and want the plan included",
+        "want to change the plan by writing a sentence",
+        "ride indoors and want plan, trainer control and analysis in one app",
+        "want FTP and VO2max from your rides without a test",
+        "ride with a Wahoo and want an app that is tied to no device maker"
+      ],
+      chooseOtherTitle: "Choose TrainingPeaks if you…",
+      chooseOther: [
+        "work with a coach who uses TrainingPeaks",
+        "bought a plan from an author you trust and want to follow it",
+        "train for triathlon or several sports in one calendar",
+        "rely on the Performance Management Chart and its long history"
+      ],
+      switchTitle: "Switching from TrainingPeaks? Here is what you keep",
+      switchBullets: [
+        "<strong>Your history:</strong> connect Strava, intervals.icu or Wahoo and ENDURE imports your past rides, so your FTP and VO2max trend and the coach start with real data.",
+        "<strong>Your bike computer:</strong> Garmin and Wahoo devices receive the workout for today and tomorrow, and rides from both arrive in ENDURE directly.",
+        "<strong>Your workouts:</strong> export a session from TrainingPeaks as a .ZWO, .MRC or .ERG file and ENDURE imports it.",
+        "<strong>Your trainer:</strong> ENDURE controls smart trainers over the Bluetooth standard FTMS, so the hardware stays."
+      ],
+      bothTitle: "Can you use both?",
+      bothBody: "Yes. Rides recorded in ENDURE reach TrainingPeaks through Strava if you have set up that connection there. Some riders keep the free TrainingPeaks tier as a log and let ENDURE do the planning and the indoor sessions.",
+      faq: [
+        {
+          q: "What changed for TrainingPeaks users when Garmin bought it?",
+          a: "Garmin announced the purchase of TrainingPeaks and TrainHeroic in July 2026 and has not announced changes to the platform. TrainingPeaks still works with devices from Wahoo, Hammerhead, Coros and others. ENDURE belongs to no device maker and connects to Garmin Connect and Wahoo alike."
+        },
+        {
+          q: "Does ENDURE sync with TrainingPeaks?",
+          a: "There is no direct connection. ENDURE connects to Strava, intervals.icu, Garmin Connect and Wahoo. Workouts move from TrainingPeaks to ENDURE as .ZWO, .MRC or .ERG files, and rides recorded in ENDURE reach TrainingPeaks through Strava."
+        },
+        {
+          q: "Do I need to buy a training plan in ENDURE?",
+          a: "No. Planning is part of ENDURE Premium. Tap Plan with coach and the AI coach drafts the coming weeks in your calendar from your recent rides and training load, aimed at your goal event. You change the draft in chat and apply it."
+        },
+        {
+          q: "Can a human coach work with me in ENDURE?",
+          a: "No. ENDURE has no coach accounts. If a coach writes your training, TrainingPeaks is built for that."
+        }
+      ],
+      ctaTitle: "Try ENDURE free for 14 days on iOS, Android & Windows",
+      ctaBody: "Download ENDURE on iOS, Android or Windows, connect your rides, and let the coach draft your coming weeks. The first 14 days cost nothing.",
+      disclaimer: "TrainingPeaks is a trademark of its respective owner. This comparison reflects publicly available information as of December 2026 and describes ENDURE's current feature set. Check both vendors for current details.",
+      backHome: "Back to Homepage"
+    },
+    'ai-endurance': {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "AI Endurance Alternative for Cyclists: ENDURE Cycling",
+      seoDescription: "AI Endurance alternative for cyclists: AI coach, training planning toward your event and ERG workouts on your smart trainer in one app. iOS, Android, Windows. 14 days free.",
+      breadcrumb: "AI Endurance alternative",
+      h1: "ENDURE: the AI Endurance alternative that also rides the workout",
+      subtitle: "Two different apps with similar names. Here is how they differ.",
+      directAnswer: "ENDURE and AI Endurance are separate products from separate companies. AI Endurance is an AI coach for running, cycling, triathlon and duathlon that builds a plan toward a goal race and sends the workouts to your watch, bike computer or indoor app. ENDURE is a cycling app from Austria. Its AI coach plans each day and the coming weeks toward your goal event, and the app itself runs the session on your smart trainer in ERG mode and analyses every ride.",
+      intro: "Both apps have an AI coach with a chat, plan toward a race and read your thresholds from everyday training. AI Endurance covers more sports and hands the session to another device or app. ENDURE covers cycling and keeps planning, riding and analysis in one place.",
+      tableCaption: "Feature comparison",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "AI Endurance",
+      rows: [
+        { feature: "Core focus", endure: "AI coach, training planning and physiological analysis for cycling", other: "AI coach and training plans for several endurance sports" },
+        { feature: "Sports", endure: "Cycling", other: "Running, cycling, triathlon, duathlon" },
+        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Subscription, monthly or annual, with a 14-day free trial and no payment details" },
+        { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason", other: "Proposes an easier workout when recovery data says you are not recovered" },
+        { feature: "Changing the plan", endure: "In chat with the coach. You apply each draft", other: "In chat with the coach. You confirm each change on a card" },
+        { feature: "Goal event", endure: "The coach drafts the coming weeks toward your event date", other: "Plan toward a goal race with taper; B and C races" },
+        { feature: "Smart trainer control (ERG)", endure: "Yes, in the app over Bluetooth", other: "Workouts are sent to Zwift, Rouvy, TrainerDay and to devices" },
+        { feature: "Workout on your device", endure: "Today's and tomorrow's workout appear on a Garmin or Wahoo device", other: "Garmin, Suunto, Coros, Wahoo, Hammerhead" },
+        { feature: "Thresholds", endure: "FTP and VO2max modelled from your rides; lactate LT1/LT2 from logged readings", other: "FTP, critical power and thresholds modelled from training, with DFA alpha 1" },
+        { feature: "CORE body temperature", endure: "Native sensor integration with live heat zones", other: "Not available" },
+        { feature: "Ride imports", endure: "Strava, intervals.icu, Garmin Connect, Wahoo", other: "Garmin, Suunto, Coros, Polar, Wahoo, Strava, Zwift and others" },
+        { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "Web, iOS, Android" }
+      ],
+      chooseEndureTitle: "Choose ENDURE if you…",
+      chooseEndure: [
+        "ride a bike and nothing else needs planning",
+        "train indoors and want the planned workout to run on your trainer in the same app",
+        "measure lactate or ride with a CORE sensor",
+        "want a Windows app next to your phone"
+      ],
+      chooseOtherTitle: "Choose AI Endurance if you…",
+      chooseOther: [
+        "run or race triathlon as well as ride",
+        "use a Suunto, Coros or Polar device",
+        "want HRV and DFA alpha 1 to steer your training",
+        "already ride your indoor sessions in Zwift or Rouvy and want to stay there"
+      ],
+      switchTitle: "Switching from AI Endurance? Here is what you keep",
+      switchBullets: [
+        "<strong>Your history:</strong> connect Strava, intervals.icu or Wahoo and ENDURE imports your past rides. The coach plans from them on the first day.",
+        "<strong>Your devices:</strong> Garmin and Wahoo bike computers receive the workout for today and tomorrow.",
+        "<strong>Your goal:</strong> enter your event with its date and the coach aims the coming weeks at it.",
+        "<strong>Your indoor app:</strong> if you want to keep riding in Zwift, one tap sends an ENDURE workout there as a custom workout."
+      ],
+      bothTitle: "Can you use both?",
+      bothBody: "Triathletes can. Let AI Endurance plan the run and the swim and ride the bike sessions in ENDURE, which controls the trainer and tracks FTP and VO2max. Two cycling plans at once will contradict each other, so one of the two apps should own that part.",
+      faq: [
+        {
+          q: "Is ENDURE the same as AI Endurance?",
+          a: "No. ENDURE (endure-cycling.com) is a cycling app from Austria. AI Endurance is a product of AI Endurance Inc. The two companies have nothing to do with each other."
+        },
+        {
+          q: "Does ENDURE plan running or triathlon?",
+          a: "No. ENDURE plans cycling. For a plan across several sports, AI Endurance is the better fit."
+        },
+        {
+          q: "Can I ride the workout indoors with ENDURE?",
+          a: "Yes. ENDURE controls smart trainers over the Bluetooth standard FTMS in ERG mode, on a phone, a tablet or a Windows PC. You do not need a second indoor app."
+        },
+        {
+          q: "Does ENDURE need a fitness test?",
+          a: "No. ENDURE estimates FTP and VO2max from rides with power and heart rate. Lactate thresholds LT1 and LT2 are estimated once you log lactate readings during a ride."
+        }
+      ],
+      ctaTitle: "Try ENDURE free for 14 days on iOS, Android & Windows",
+      ctaBody: "Download ENDURE on iOS, Android or Windows, connect your rides, and let the coach draft your coming weeks. The first 14 days cost nothing.",
+      disclaimer: "AI Endurance is a trademark of AI Endurance Inc. This comparison reflects publicly available information as of December 2026 and describes ENDURE's current feature set. Check both vendors for current details.",
+      backHome: "Back to Homepage"
     }
   },
   de: {
@@ -930,6 +1231,303 @@ export const vsContent = {
       ctaTitle: "Probier ENDURE 14 Tage gratis auf iOS, Android & Windows",
       ctaBody: "Lade ENDURE für iOS, Android oder Windows, verbinde deinen Trainer und sieh FTP, VO2max, Laktat und Heat-Metriken an einem Ort. Die ersten 14 Tage kosten nichts.",
       disclaimer: "TrainingPeaks und TrainingPeaks Virtual sind Marken von Peaksware, LLC. Dieser Vergleich basiert auf öffentlich verfügbaren Informationen (Stand Oktober 2026) und beschreibt den aktuellen Funktionsumfang von ENDURE. Aktuelle Details bitte bei beiden Anbietern prüfen.",
+      backHome: "Zurück zur Startseite"
+    },
+    join: {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "JOIN Alternative: ENDURE mit KI-Coach und Trainer-Steuerung",
+      seoDescription: "JOIN Alternative für iOS, Android und Windows: ein KI-Coach, mit dem du reden kannst, ERG-Workouts am Smart Trainer, FTP und VO2max aus deinen Fahrten. 14 Tage gratis.",
+      breadcrumb: "JOIN Alternative",
+      h1: "ENDURE: die JOIN Alternative mit einem Coach, mit dem du reden kannst",
+      subtitle: "Du überlegst zu wechseln? So unterscheiden sich die beiden Apps.",
+      directAnswer: "ENDURE ist eine Alternative zu JOIN für alle, die ihren Plan mit dem Coach besprechen und die Einheit in derselben App fahren wollen. JOIN ist ein adaptiver Rad-Trainingsplan, der sich neu aufbaut, wenn sich deine verfügbare Zeit ändert oder du ein Workout auslässt. Der KI-Coach von ENDURE plant jeden Tag aus deinen letzten Fahrten und einem Morgen-Check-in, entwirft auf Wunsch die kommenden Wochen bis zu deinem Zielevent und begründet jede Einheit. Du änderst den Plan im Chat, und die App fährt das Workout im ERG-Modus auf deinem Smart Trainer.",
+      intro: "Beide Apps planen Radtraining rund um die Zeit, die du hast. JOIN passt den Plan von selbst an, sobald sich etwas ändert. ENDURE zeigt dir einen Entwurf mit Begründung, lässt ihn dich im Gespräch ändern und steuert danach deinen Trainer durch die Einheit.",
+      tableCaption: "Feature-Vergleich",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "JOIN",
+      rows: [
+        { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse", other: "Adaptiver Rad-Trainingsplan" },
+        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Abo, monatlich oder jährlich, 7 Tage gratis" },
+        { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen", other: "Plan passt sich sofort an geänderte Verfügbarkeit und an ausgelassene oder getauschte Workouts an" },
+        { feature: "Plan ändern", endure: "Im Chat mit dem Coach, in deinen Worten. Du übernimmst jeden Entwurf selbst", other: "Verfügbarkeit einstellen und Workouts tauschen" },
+        { feature: "Zielevent", endure: "Der Coach entwirft die kommenden Wochen auf dein Eventdatum hin", other: "Pläne auf ein Ziel hin" },
+        { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, in der App über Bluetooth", other: "Indoor-Workout-Player" },
+        { feature: "Workout am Radcomputer", endure: "Das Workout für heute und morgen erscheint am Garmin- oder Wahoo-Gerät", other: "Anbindung an Garmin, Zwift und weitere" },
+        { feature: "FTP- & VO2max-Trends", endure: "Beide aus deinen Fahrtdaten modelliert, ohne Test", other: "eFTP-Verlauf und Erkennung von FTP-Änderungen" },
+        { feature: "Laktat LT1 / LT2", endure: "Eintrag während der Fahrt und automatische Schwellen-Schätzung", other: "Nicht verfügbar" },
+        { feature: "CORE Körpertemperatur", endure: "Native Sensor-Integration mit Live Heat Zones", other: "Nicht verfügbar" },
+        { feature: "Import von Fahrten", endure: "Strava, intervals.icu, Garmin Connect, Wahoo", other: "Strava, Garmin und weitere" },
+        { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "iOS und Android, dazu ein Web-Dashboard" }
+      ],
+      chooseEndureTitle: "Wähle ENDURE, wenn du…",
+      chooseEndure: [
+        "dem Coach von einer Erkältung, einer Dienstreise oder müden Beinen erzählen und einen geänderten Plan zurückbekommen willst",
+        "zu jeder Einheit die Begründung in klaren Worten lesen willst",
+        "indoor fährst und das geplante Workout ohne zweite App auf dem Trainer laufen soll",
+        "FTP und VO2max aus den Fahrten haben willst, die du ohnehin fährst",
+        "Laktat misst oder mit CORE-Sensor fährst"
+      ],
+      chooseOtherTitle: "Wähle JOIN, wenn du…",
+      chooseOther: [
+        "einen Plan willst, der sich ohne Gespräch von selbst umbaut",
+        "die große Workout-Bibliothek von JOIN und die Workout-Bewertungen magst",
+        "schon mit JOIN trainierst und zufrieden bist"
+      ],
+      switchTitle: "Wechsel von JOIN? Das behältst du",
+      switchBullets: [
+        "<strong>Deine Historie:</strong> verbinde Strava, intervals.icu oder Wahoo, und ENDURE importiert deine bisherigen Fahrten. Der Coach plant vom ersten Tag an damit.",
+        "<strong>Deine Geräte:</strong> Radcomputer von Garmin und Wahoo bekommen das Workout für heute und morgen. Smart Trainer fahren es im ERG-Modus über Bluetooth.",
+        "<strong>Dein Ziel:</strong> trag dein Event mit Datum ein, und der Coach richtet die kommenden Wochen darauf aus.",
+        "<strong>Deine Zeit:</strong> sag dem Coach im Planer, an welchen Tagen du fahren kannst und wie lange."
+      ],
+      bothTitle: "Kannst du beide nutzen?",
+      bothBody: "Das geht, aber zwei Pläne für dieselben Beine widersprechen sich. Wenn du vergleichen willst, lass eine App planen und nutz die andere zur Analyse. ENDURE liest jede Fahrt, die über Strava, intervals.icu, Garmin Connect oder Wahoo ankommt, egal welche App sie geplant hat.",
+      faq: [
+        {
+          q: "Passt ENDURE den Plan automatisch an wie JOIN?",
+          a: "ENDURE geht mit Änderungen anders um. Jeden Morgen liest der Coach einen kurzen Check-in und deine letzten Fahrten und schlägt bei Bedarf eine Änderung für die heutige Einheit vor. Für die kommenden Wochen schreibt er auf Wunsch einen Entwurf, den du übernimmst. In deinem Kalender verschiebt sich nichts, bevor du es gesehen hast."
+        },
+        {
+          q: "Kann ich das Workout mit ENDURE indoor fahren?",
+          a: "Ja. ENDURE steuert Smart Trainer über den Bluetooth-Standard FTMS im ERG-Modus, am Handy, am Tablet oder am Windows-PC. Die Einheit, die der Coach geplant hat, startest du direkt vom Heute-Screen."
+        },
+        {
+          q: "Schickt ENDURE Workouts an meinen Garmin oder Wahoo?",
+          a: "Ja. Sobald du Garmin Connect oder Wahoo verbunden hast, erscheint das Workout für heute und morgen auf deinem Gerät und wird aktualisiert, wenn sich der Plan ändert."
+        },
+        {
+          q: "Braucht ENDURE einen FTP-Test?",
+          a: "Nein. ENDURE schätzt FTP und VO2max aus Fahrten mit Leistung und Herzfrequenz und hält beide aktuell. Du kannst deinen FTP trotzdem von Hand eintragen."
+        }
+      ],
+      ctaTitle: "Probier ENDURE 14 Tage gratis auf iOS, Android & Windows",
+      ctaBody: "Lade ENDURE für iOS, Android oder Windows, verbinde deine Fahrten und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage kosten nichts.",
+      disclaimer: "JOIN ist eine Marke des jeweiligen Inhabers. Dieser Vergleich basiert auf öffentlich verfügbaren Informationen (Stand Dezember 2026) und beschreibt den aktuellen Funktionsumfang von ENDURE. Aktuelle Details bitte bei beiden Anbietern prüfen.",
+      backHome: "Zurück zur Startseite"
+    },
+    enduco: {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "enduco Alternative für Radfahrer: ENDURE mit Trainer-Steuerung",
+      seoDescription: "enduco Alternative für Radfahrer auf iOS, Android und Windows: KI-Coach, Trainingsplanung bis zu deinem Event, ERG-Workouts am Smart Trainer. 14 Tage gratis.",
+      breadcrumb: "enduco Alternative",
+      h1: "ENDURE: die enduco Alternative nur fürs Rad",
+      subtitle: "Du überlegst zu wechseln? So unterscheiden sich die beiden Apps.",
+      directAnswer: "ENDURE ist eine Alternative zu enduco für Radfahrer, die Plan, Indoor-Einheit und Analyse in einer App wollen. enduco schreibt adaptive Trainingspläne für Laufen, Radfahren und Triathlon und schickt die Einheiten an deine Uhr oder deinen Radcomputer. ENDURE deckt nur Radfahren ab. Der KI-Coach plant jeden Tag und die kommenden Wochen bis zu deinem Zielevent, die App fährt das Workout im ERG-Modus auf deinem Smart Trainer, und jede Fahrt fließt in deinen FTP- und VO2max-Trend.",
+      intro: "Beide Apps planen Training mit KI und haben einen Coach im Chat. enduco verteilt sich auf drei Sportarten und überlässt das Fahren deinen Geräten. ENDURE bleibt beim Rad, steuert zusätzlich den Trainer und liest die Physiologie aus jeder Fahrt.",
+      tableCaption: "Feature-Vergleich",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "enduco",
+      rows: [
+        { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse fürs Rad", other: "Adaptive Trainingspläne für Laufen, Radfahren und Triathlon" },
+        { feature: "Sportarten", endure: "Radfahren", other: "Laufen, Radfahren, Triathlon; Schwimmeinheiten für Triathleten" },
+        { feature: "Preis", endure: "Ein Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Zwei Stufen, Pro und Pro+, 14 Tage gratis für Neukunden" },
+        { feature: "Coach-Chat", endure: "Im Abo enthalten", other: "Nachrichtenlimit pro Woche, je nach Stufe" },
+        { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung", other: "Täglicher Gefühls-Check-in schlägt Anpassungen vor; der Plan reagiert auf ausgefallene Einheiten" },
+        { feature: "Zielevent", endure: "Der Coach entwirft die kommenden Wochen auf dein Eventdatum hin", other: "Saisonplan mit Phasen bis zum Ziel; mehrere Wettkämpfe" },
+        { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, in der App über Bluetooth", other: "Workouts werden an Geräte und andere Apps exportiert, auch als .fit-, .erg- oder .mrc-Datei" },
+        { feature: "Workout am Gerät", endure: "Das Workout für heute und morgen erscheint am Garmin- oder Wahoo-Gerät", other: "Export an Uhren und Radcomputer von Garmin, Wahoo und weiteren" },
+        { feature: "FTP- & VO2max-Trends", endure: "Beide aus deinen Fahrtdaten modelliert, ohne Test", other: "Fitness wird beim Einstieg bestimmt und im Verlauf angezeigt" },
+        { feature: "Laktat LT1 / LT2", endure: "Eintrag während der Fahrt und automatische Schwellen-Schätzung", other: "Nicht verfügbar" },
+        { feature: "CORE Körpertemperatur", endure: "Native Sensor-Integration mit Live Heat Zones", other: "Nicht verfügbar" },
+        { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "iOS und Android" }
+      ],
+      chooseEndureTitle: "Wähle ENDURE, wenn du…",
+      chooseEndure: [
+        "Rad fährst und sonst nichts geplant werden muss",
+        "indoor trainierst und das geplante Workout in derselben App auf dem Trainer laufen soll",
+        "FTP und VO2max aus den Fahrten haben willst, die du ohnehin fährst",
+        "den Coach-Chat im einen Abo dabeihaben willst",
+        "Laktat misst oder mit CORE-Sensor fährst"
+      ],
+      chooseOtherTitle: "Wähle enduco, wenn du…",
+      chooseOther: [
+        "neben dem Rad auch läufst oder Triathlon machst",
+        "einen Plan über mehrere Sportarten willst",
+        "jede Einheit mit der Uhr machst und keine Trainer-Steuerung brauchst"
+      ],
+      switchTitle: "Wechsel von enduco? Das behältst du",
+      switchBullets: [
+        "<strong>Deine Historie:</strong> verbinde Strava, intervals.icu oder Wahoo, und ENDURE importiert deine bisherigen Fahrten. Der Coach plant vom ersten Tag an damit.",
+        "<strong>Deine Geräte:</strong> Radcomputer von Garmin und Wahoo bekommen das Workout für heute und morgen.",
+        "<strong>Dein Ziel:</strong> trag dein Event mit Datum ein, und der Coach richtet die kommenden Wochen darauf aus.",
+        "<strong>Deine Workout-Dateien:</strong> ENDURE importiert .ZWO-, .MRC- und .ERG-Dateien und exportiert eigene Workouts in denselben Formaten."
+      ],
+      bothTitle: "Kannst du beide nutzen?",
+      bothBody: "Ja, wenn du die Aufgaben teilst. Triathleten können den Lauf- und Schwimmplan bei enduco lassen und die Radeinheiten in ENDURE fahren, das den Trainer steuert und FTP und VO2max verfolgt. Zwei Radpläne gleichzeitig widersprechen sich, dafür solltest du dich für eine App entscheiden.",
+      faq: [
+        {
+          q: "Plant ENDURE auch Laufen oder Triathlon?",
+          a: "Nein. ENDURE plant Radtraining. Wenn auch Laufen und Schwimmen einen Plan brauchen, deckt enduco das ab."
+        },
+        {
+          q: "Ist der Coach-Chat in ENDURE enthalten?",
+          a: "Ja, der Chat gehört zu ENDURE Premium. Du kannst nach einer Einheit fragen, eine Fahrt verschieben oder dem Coach sagen, dass du krank bist, und bekommst einen geänderten Plan, den du übernehmen kannst."
+        },
+        {
+          q: "Kann ich das Workout mit ENDURE indoor fahren?",
+          a: "Ja. ENDURE steuert Smart Trainer über den Bluetooth-Standard FTMS im ERG-Modus, am Handy, am Tablet oder am Windows-PC."
+        },
+        {
+          q: "Funktioniert ENDURE mit Garmin und Wahoo?",
+          a: "Ja. Fahrten aus Garmin Connect und Wahoo kommen direkt in ENDURE an, und das Workout für heute und morgen erscheint auf deinem Gerät."
+        }
+      ],
+      ctaTitle: "Probier ENDURE 14 Tage gratis auf iOS, Android & Windows",
+      ctaBody: "Lade ENDURE für iOS, Android oder Windows, verbinde deine Fahrten und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage kosten nichts.",
+      disclaimer: "enduco ist eine Marke der endurance coach GmbH. Dieser Vergleich basiert auf öffentlich verfügbaren Informationen (Stand Dezember 2026) und beschreibt den aktuellen Funktionsumfang von ENDURE. Aktuelle Details bitte bei beiden Anbietern prüfen.",
+      backHome: "Zurück zur Startseite"
+    },
+    trainingpeaks: {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "TrainingPeaks Alternative: ENDURE mit KI-Coach im Abo",
+      seoDescription: "TrainingPeaks Alternative für Radfahrer: ein KI-Coach, der dein Training plant, ERG-Workouts am Trainer, Garmin- und Wahoo-Sync. iOS, Android, Windows. 14 Tage gratis.",
+      breadcrumb: "TrainingPeaks Alternative",
+      h1: "ENDURE: die TrainingPeaks Alternative, die ihren Coach mitbringt",
+      subtitle: "Du überlegst zu wechseln? So unterscheiden sich die beiden.",
+      directAnswer: "ENDURE ist eine Alternative zu TrainingPeaks für Radfahrer, die ohne menschlichen Trainer trainieren. TrainingPeaks ist eine Kalender- und Analyseplattform: Der Plan darin kommt von einem Trainer, den du engagierst, oder von einem gekauften Trainingsplan, und beides ist in Premium nicht enthalten. Bei ENDURE gehört die Planung zum Abo. Der KI-Coach plant jeden Tag aus deinen Fahrten, entwirft die kommenden Wochen bis zu deinem Zielevent und ändert sie im Chat. Die App fährt das Workout auch gleich auf deinem Smart Trainer.",
+      intro: "TrainingPeaks ist seit Jahren das Standardwerkzeug für Trainer und ihre Athleten und gehört seit Juli 2026 zu Garmin. Wenn ein Trainer deinen Plan schreibt, ist es eine gute Wahl. ENDURE ist für alle, die ihren Plan geschrieben bekommen wollen, ohne jemanden zu engagieren, und das mit jedem Radcomputer.",
+      tableCaption: "Feature-Vergleich",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "TrainingPeaks",
+      rows: [
+        { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse fürs Rad", other: "Trainingskalender und Analyse für betreute Athleten, viele Sportarten" },
+        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Kostenlose Basic-Stufe; Premium-Abo mit 14 Tagen Testzeit" },
+        { feature: "Wer den Plan schreibt", endure: "Der KI-Coach, im Abo enthalten", other: "Ein Trainer oder ein gekaufter Trainingsplan, beides getrennt von Premium zu bezahlen" },
+        { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung", other: "Hängt von deinem Trainer ab" },
+        { feature: "Plan ändern", endure: "Im Chat mit dem Coach, in deinen Worten", other: "Per Drag-and-drop im Kalender (Premium), oder dein Trainer macht es" },
+        { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, in der App über Bluetooth", other: "In der eigenen App TrainingPeaks Virtual, in Premium enthalten" },
+        { feature: "Workout am Gerät", endure: "Das Workout für heute und morgen erscheint am Garmin- oder Wahoo-Gerät", other: "Geplante Workouts gehen an Garmin, Wahoo, Hammerhead, Coros und weitere (Premium)" },
+        { feature: "Fitness und Belastung", endure: "Belastungsprognose, FTP und VO2max aus deinen Fahrten modelliert", other: "Performance Management Chart mit Fitness, Ermüdung und Form (Premium)" },
+        { feature: "Laktat LT1 / LT2", endure: "Eintrag während der Fahrt und automatische Schwellen-Schätzung", other: "Nicht eingebaut" },
+        { feature: "CORE Körpertemperatur", endure: "Native Sensor-Integration mit Live Heat Zones", other: "Keine Heat Zones" },
+        { feature: "Eigentümer", endure: "ENDURE, ein unabhängiges Unternehmen aus Österreich", other: "Garmin, seit Juli 2026" },
+        { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "Web, iOS, Android" }
+      ],
+      chooseEndureTitle: "Wähle ENDURE, wenn du…",
+      chooseEndure: [
+        "ohne menschlichen Trainer trainierst und der Plan dabei sein soll",
+        "den Plan mit einem Satz ändern willst",
+        "indoor fährst und Plan, Trainer-Steuerung und Analyse in einer App willst",
+        "FTP und VO2max ohne Test aus deinen Fahrten haben willst",
+        "mit Wahoo fährst und eine App willst, die keinem Gerätehersteller gehört"
+      ],
+      chooseOtherTitle: "Wähle TrainingPeaks, wenn du…",
+      chooseOther: [
+        "mit einem Trainer arbeitest, der TrainingPeaks nutzt",
+        "einen Plan von einem Autor gekauft hast, dem du vertraust",
+        "Triathlon oder mehrere Sportarten in einem Kalender planst",
+        "auf das Performance Management Chart und seine lange Historie baust"
+      ],
+      switchTitle: "Wechsel von TrainingPeaks? Das behältst du",
+      switchBullets: [
+        "<strong>Deine Historie:</strong> verbinde Strava, intervals.icu oder Wahoo, und ENDURE importiert deine bisherigen Fahrten. So starten dein FTP- und VO2max-Trend und der Coach mit echten Daten.",
+        "<strong>Deinen Radcomputer:</strong> Geräte von Garmin und Wahoo bekommen das Workout für heute und morgen, und Fahrten von beiden kommen direkt in ENDURE an.",
+        "<strong>Deine Workouts:</strong> exportier eine Einheit aus TrainingPeaks als .ZWO-, .MRC- oder .ERG-Datei, ENDURE importiert sie.",
+        "<strong>Deinen Trainer:</strong> ENDURE steuert Smart Trainer über den Bluetooth-Standard FTMS, die Hardware bleibt."
+      ],
+      bothTitle: "Kannst du beide nutzen?",
+      bothBody: "Ja. In ENDURE aufgezeichnete Fahrten erreichen TrainingPeaks über Strava, wenn du diese Verbindung dort eingerichtet hast. Manche behalten die kostenlose TrainingPeaks-Stufe als Trainingstagebuch und lassen ENDURE planen und die Indoor-Einheiten fahren.",
+      faq: [
+        {
+          q: "Was hat sich für TrainingPeaks-Nutzer durch den Kauf durch Garmin geändert?",
+          a: "Garmin hat den Kauf von TrainingPeaks und TrainHeroic im Juli 2026 bekannt gegeben und keine Änderungen an der Plattform angekündigt. TrainingPeaks arbeitet weiter mit Geräten von Wahoo, Hammerhead, Coros und anderen. ENDURE gehört keinem Gerätehersteller und verbindet sich mit Garmin Connect genauso wie mit Wahoo."
+        },
+        {
+          q: "Synchronisiert ENDURE mit TrainingPeaks?",
+          a: "Eine direkte Verbindung gibt es nicht. ENDURE verbindet sich mit Strava, intervals.icu, Garmin Connect und Wahoo. Workouts kommen als .ZWO-, .MRC- oder .ERG-Datei von TrainingPeaks zu ENDURE, und in ENDURE aufgezeichnete Fahrten erreichen TrainingPeaks über Strava."
+        },
+        {
+          q: "Muss ich in ENDURE einen Trainingsplan kaufen?",
+          a: "Nein. Die Planung gehört zu ENDURE Premium. Tipp auf Mit Coach planen, und der KI-Coach entwirft die kommenden Wochen in deinem Kalender aus deinen letzten Fahrten und deiner Trainingsbelastung, ausgerichtet auf dein Zielevent. Du änderst den Entwurf im Chat und übernimmst ihn."
+        },
+        {
+          q: "Kann ein menschlicher Trainer in ENDURE mit mir arbeiten?",
+          a: "Nein. ENDURE hat keine Trainer-Accounts. Wenn ein Trainer dein Training schreibt, ist TrainingPeaks dafür gebaut."
+        }
+      ],
+      ctaTitle: "Probier ENDURE 14 Tage gratis auf iOS, Android & Windows",
+      ctaBody: "Lade ENDURE für iOS, Android oder Windows, verbinde deine Fahrten und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage kosten nichts.",
+      disclaimer: "TrainingPeaks ist eine Marke des jeweiligen Inhabers. Dieser Vergleich basiert auf öffentlich verfügbaren Informationen (Stand Dezember 2026) und beschreibt den aktuellen Funktionsumfang von ENDURE. Aktuelle Details bitte bei beiden Anbietern prüfen.",
+      backHome: "Zurück zur Startseite"
+    },
+    'ai-endurance': {
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      seoTitle: "AI Endurance Alternative für Radfahrer: ENDURE Cycling",
+      seoDescription: "AI Endurance Alternative für Radfahrer: KI-Coach, Trainingsplanung bis zu deinem Event und ERG-Workouts am Smart Trainer in einer App. iOS, Android, Windows. 14 Tage gratis.",
+      breadcrumb: "AI Endurance Alternative",
+      h1: "ENDURE: die AI Endurance Alternative, die das Workout auch fährt",
+      subtitle: "Zwei verschiedene Apps mit ähnlichem Namen. So unterscheiden sie sich.",
+      directAnswer: "ENDURE und AI Endurance sind getrennte Produkte von getrennten Unternehmen. AI Endurance ist ein KI-Coach für Laufen, Radfahren, Triathlon und Duathlon, der einen Plan bis zu einem Zielrennen aufbaut und die Workouts an Uhr, Radcomputer oder Indoor-App schickt. ENDURE ist eine Rad-App aus Österreich. Der KI-Coach plant jeden Tag und die kommenden Wochen bis zu deinem Zielevent, und die App selbst fährt die Einheit im ERG-Modus auf deinem Smart Trainer und wertet jede Fahrt aus.",
+      intro: "Beide Apps haben einen KI-Coach mit Chat, planen auf ein Rennen hin und lesen deine Schwellen aus dem normalen Training. AI Endurance deckt mehr Sportarten ab und gibt die Einheit an ein anderes Gerät oder eine andere App weiter. ENDURE deckt Radfahren ab und hält Planung, Fahren und Analyse an einem Ort.",
+      tableCaption: "Feature-Vergleich",
+      colFeature: "Feature",
+      colEndure: "ENDURE",
+      colOther: "AI Endurance",
+      rows: [
+        { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse fürs Rad", other: "KI-Coach und Trainingspläne für mehrere Ausdauersportarten" },
+        { feature: "Sportarten", endure: "Radfahren", other: "Laufen, Radfahren, Triathlon, Duathlon" },
+        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten" },
+        { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung", other: "Schlägt ein leichteres Workout vor, wenn die Erholungsdaten zeigen, dass du nicht erholt bist" },
+        { feature: "Plan ändern", endure: "Im Chat mit dem Coach. Du übernimmst jeden Entwurf selbst", other: "Im Chat mit dem Coach. Du bestätigst jede Änderung auf einer Karte" },
+        { feature: "Zielevent", endure: "Der Coach entwirft die kommenden Wochen auf dein Eventdatum hin", other: "Plan bis zum Zielrennen mit Tapering; B- und C-Rennen" },
+        { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, in der App über Bluetooth", other: "Workouts gehen an Zwift, Rouvy, TrainerDay und an Geräte" },
+        { feature: "Workout am Gerät", endure: "Das Workout für heute und morgen erscheint am Garmin- oder Wahoo-Gerät", other: "Garmin, Suunto, Coros, Wahoo, Hammerhead" },
+        { feature: "Schwellen", endure: "FTP und VO2max aus deinen Fahrten modelliert; Laktat LT1/LT2 aus eingetragenen Messwerten", other: "FTP, Critical Power und Schwellen aus dem Training modelliert, mit DFA alpha 1" },
+        { feature: "CORE Körpertemperatur", endure: "Native Sensor-Integration mit Live Heat Zones", other: "Nicht verfügbar" },
+        { feature: "Import von Fahrten", endure: "Strava, intervals.icu, Garmin Connect, Wahoo", other: "Garmin, Suunto, Coros, Polar, Wahoo, Strava, Zwift und weitere" },
+        { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "Web, iOS, Android" }
+      ],
+      chooseEndureTitle: "Wähle ENDURE, wenn du…",
+      chooseEndure: [
+        "Rad fährst und sonst nichts geplant werden muss",
+        "indoor trainierst und das geplante Workout in derselben App auf dem Trainer laufen soll",
+        "Laktat misst oder mit CORE-Sensor fährst",
+        "neben dem Handy eine Windows-App willst"
+      ],
+      chooseOtherTitle: "Wähle AI Endurance, wenn du…",
+      chooseOther: [
+        "neben dem Rad auch läufst oder Triathlon machst",
+        "ein Gerät von Suunto, Coros oder Polar nutzt",
+        "dein Training nach HRV und DFA alpha 1 steuern willst",
+        "deine Indoor-Einheiten schon in Zwift oder Rouvy fährst und dort bleiben willst"
+      ],
+      switchTitle: "Wechsel von AI Endurance? Das behältst du",
+      switchBullets: [
+        "<strong>Deine Historie:</strong> verbinde Strava, intervals.icu oder Wahoo, und ENDURE importiert deine bisherigen Fahrten. Der Coach plant vom ersten Tag an damit.",
+        "<strong>Deine Geräte:</strong> Radcomputer von Garmin und Wahoo bekommen das Workout für heute und morgen.",
+        "<strong>Dein Ziel:</strong> trag dein Event mit Datum ein, und der Coach richtet die kommenden Wochen darauf aus.",
+        "<strong>Deine Indoor-App:</strong> wenn du weiter in Zwift fahren willst, schickt ein Tipp das ENDURE-Workout als Custom Workout dorthin."
+      ],
+      bothTitle: "Kannst du beide nutzen?",
+      bothBody: "Triathleten können das. Lass AI Endurance Laufen und Schwimmen planen und fahr die Radeinheiten in ENDURE, das den Trainer steuert und FTP und VO2max verfolgt. Zwei Radpläne gleichzeitig widersprechen sich, diesen Teil sollte eine der beiden Apps übernehmen.",
+      faq: [
+        {
+          q: "Ist ENDURE dasselbe wie AI Endurance?",
+          a: "Nein. ENDURE (endure-cycling.com) ist eine Rad-App aus Österreich. AI Endurance ist ein Produkt der AI Endurance Inc. Die beiden Unternehmen haben nichts miteinander zu tun."
+        },
+        {
+          q: "Plant ENDURE auch Laufen oder Triathlon?",
+          a: "Nein. ENDURE plant Radtraining. Für einen Plan über mehrere Sportarten passt AI Endurance besser."
+        },
+        {
+          q: "Kann ich das Workout mit ENDURE indoor fahren?",
+          a: "Ja. ENDURE steuert Smart Trainer über den Bluetooth-Standard FTMS im ERG-Modus, am Handy, am Tablet oder am Windows-PC. Eine zweite Indoor-App brauchst du nicht."
+        },
+        {
+          q: "Braucht ENDURE einen Leistungstest?",
+          a: "Nein. ENDURE schätzt FTP und VO2max aus Fahrten mit Leistung und Herzfrequenz. Die Laktatschwellen LT1 und LT2 werden geschätzt, sobald du während einer Fahrt Laktatwerte einträgst."
+        }
+      ],
+      ctaTitle: "Probier ENDURE 14 Tage gratis auf iOS, Android & Windows",
+      ctaBody: "Lade ENDURE für iOS, Android oder Windows, verbinde deine Fahrten und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage kosten nichts.",
+      disclaimer: "AI Endurance ist eine Marke der AI Endurance Inc. Dieser Vergleich basiert auf öffentlich verfügbaren Informationen (Stand Dezember 2026) und beschreibt den aktuellen Funktionsumfang von ENDURE. Aktuelle Details bitte bei beiden Anbietern prüfen.",
       backHome: "Zurück zur Startseite"
     }
   }
