@@ -94,8 +94,8 @@ const articleSchema = {
         <section class="mb-12">
           <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{t.events.title}</h2>
           <p class="text-lg leading-relaxed mb-6">{t.events.intro}</p>
-          <!-- Five columns do not fit the text column: the table scrolls sideways and the event name stays put. -->
-          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <!-- Five columns do not fit the text column. From lg up the table breaks out of it, centred on the page, so nothing scrolls; on narrower screens it scrolls sideways and the event name stays put. -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 lg:relative lg:left-1/2 lg:w-[min(68rem,calc(100vw-3rem))] lg:-translate-x-1/2">
             <table class="w-full min-w-[58rem] text-left border-collapse text-sm">
               <caption class="sr-only">{t.events.title}</caption>
               <thead>
