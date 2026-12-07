@@ -35,12 +35,12 @@ export const invite: Record<Lang, InviteStrings> = {
   en: {
     seoTitle: 'Your invite to ENDURE: 30 days of Premium free',
     seoDescription:
-      'A friend invited you to ENDURE, the AI cycling coach. With their invite code your free trial runs 30 days instead of 14. No payment details needed.',
+      'A friend invited you to ENDURE, the AI cycling coach. With their invite code you train 30 days free. No payment details needed.',
     eyebrow: 'INVITE',
     headline: '30 days of ENDURE Premium,',
     headlineHighlight: 'on your friend.',
     intro:
-      'A friend invited you to ENDURE, the AI cycling coach for your training indoors and outdoors. With their code your free trial runs 30 days instead of 14. No payment details needed.',
+      'A friend invited you to ENDURE, the AI cycling coach for your training indoors and outdoors. With their code you train 30 days free. No payment details needed.',
     codeLabel: 'YOUR INVITE CODE',
     copy: 'Copy code',
     copied: 'Copied',
@@ -70,12 +70,12 @@ export const invite: Record<Lang, InviteStrings> = {
   de: {
     seoTitle: 'Deine Einladung zu ENDURE: 30 Tage Premium gratis',
     seoDescription:
-      'Du wurdest zu ENDURE eingeladen, dem KI-Radcoach. Mit dem Einladungscode testest du 30 statt 14 Tage gratis. Ohne Zahlungsdaten.',
+      'Du wurdest zu ENDURE eingeladen, dem KI-Radcoach. Mit dem Einladungscode testest du 30 Tage gratis. Ohne Zahlungsdaten.',
     eyebrow: 'EINLADUNG',
     headline: '30 Tage ENDURE Premium,',
     headlineHighlight: 'dank deiner Einladung.',
     intro:
-      'Du wurdest zu ENDURE eingeladen, dem KI-Radcoach für dein Training drinnen und draußen. Mit dem Code testest du 30 statt 14 Tage gratis. Ohne Zahlungsdaten.',
+      'Du wurdest zu ENDURE eingeladen, dem KI-Radcoach für dein Training drinnen und draußen. Mit dem Code testest du 30 Tage gratis. Ohne Zahlungsdaten.',
     codeLabel: 'DEIN EINLADUNGSCODE',
     copy: 'Code kopieren',
     copied: 'Kopiert',
