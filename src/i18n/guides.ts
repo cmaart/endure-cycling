@@ -26,41 +26,28 @@ interface GuideSection {
   climbs?: GuideClimb[];
 }
 
-export type GuideEventStatus = 'open' | 'soon' | 'lottery' | 'soldout';
-
+/** An example event: only facts that hold from year to year, no date and no registration status. */
 export interface GuideEvent {
   name: string;
   place: string;
-  /** Organiser's page. */
+  /** Organiser's page, where the date and the registration live. */
   url: string;
-  /** Start date for the Event JSON-LD; left out while the date is unconfirmed. */
-  iso?: string;
-  /** Full date, read out and used as the tooltip of the date block. */
-  date: string;
-  day: string;
+  /** Usual time of year: `part` ("Late") over `month` ("AUG"). */
   month: string;
-  /** Date not confirmed by the organiser yet. */
-  tentative?: boolean;
-  status: GuideEventStatus;
+  part: string;
   /** Longest route; the row leads with it. */
   distance: string;
   gain?: string;
   /** Shorter routes or the format. */
   detail?: string;
   climbs?: string;
-  /** One line under the status pill. */
-  note?: string;
 }
 
-/** Event calendar, rendered by EventCalendar.astro between the direct answer and the sections. */
+/** Example events, rendered by EventCalendar.astro between the direct answer and the sections. */
 export interface GuideEvents {
   title: string;
   intro: string;
-  filterLabel: string;
-  filterAll: string;
-  tentative: string;
   climbsLabel: string;
-  status: Record<GuideEventStatus, string>;
   rows: GuideEvent[];
 }
 
@@ -468,9 +455,9 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       backToGuides: "All guides"
     },
     'cycling-marathon-training': {
-      seoTitle: "Cycling Marathon Training 2027: Ötztaler, Dreiländergiro & Co.",
-      seoDescription: "14 cycling marathons in Austria and the Alps for 2027 with dates, routes and registration, what they demand, and how an AI coach plans your training toward the event.",
-      h1: "Cycling Marathons 2027: 14 Alpine Events and How to Train for Them",
+      seoTitle: "Cycling Marathon Training: Ötztaler, Dreiländergiro & Co.",
+      seoDescription: "What a cycling marathon in the Alps demands, 14 example events from the Ötztaler to the Maratona with routes and climbs, and how an AI coach plans your training toward the event.",
+      h1: "Cycling Marathon Training: How to Prepare for the Ötztaler & Co.",
       hero: {
         src: "/assets/press/key-visual-rider-road.webp",
         width: 1600,
@@ -482,34 +469,30 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       dateModified: "2026-12-07",
       directAnswer: "A cycling marathon is decided on long climbs ridden at steady power, hours into the day. Preparing for one means building endurance, getting used to long efforts just below threshold, and practising pacing and eating on the bike. Pick your event early, because several of the big ones are drawn by lottery or sell out months ahead. Then train toward its date. In ENDURE you enter the event and the AI coach plans your training up to it.",
       events: {
-        title: "Which cycling marathons are worth planning for in 2027?",
-        intro: "Fourteen events in Austria and the neighbouring Alps, in calendar order, each with its longest route. Dates and registration status come from the organisers and were checked on 7 December 2026. Check the organiser's page before you book anything.",
-        filterLabel: "Filter by registration",
-        filterAll: "All",
-        tentative: "expected",
+        title: "Which cycling marathons can you train for?",
+        intro: "Fourteen well-known events in Austria and the neighbouring Alps as examples, in the order of the season, each with its longest route. Dates and registration change every year and are on the organiser's page.",
         climbsLabel: "Climbs",
-        status: { open: "Registration open", soon: "Not open yet", lottery: "Lottery", soldout: "Sold out" },
         rows: [
-          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", iso: "2027-04-25", date: "25 April 2027", day: "25", month: "APR", status: 'open', distance: "125 km", detail: "Flat lap of the lake. Time trial the day before" },
-          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", iso: "2027-06-06", date: "6 June 2027", day: "6", month: "JUN", status: 'soon', distance: "28.9 km", gain: "1,815 m", detail: "To the Edelweißspitze. To the Fuscher Törl 27.3 km, 1,672 m", climbs: "Großglockner High Alpine Road, closed to cars", note: "Opens 10 December 2026" },
-          { name: "Dolomitenradrundfahrt", place: "Lienz, East Tyrol", url: "https://www.dolomitensport.at/", iso: "2027-06-13", date: "13 June 2027", day: "13", month: "JUN", status: 'open', distance: "218 km", gain: "5,060 m", detail: "The SuperGiroDolomiti. The classic lap is 112 km, 1,870 m", climbs: "Gailbergsattel, Kartitscher Sattel. The SuperGiro finishes on Monte Zoncolan" },
-          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Upper Austria", url: "https://www.mondsee-radmarathon.com/", iso: "2027-06-20", date: "20 June 2027", day: "20", month: "JUN", status: 'soldout', distance: "200 km", gain: "2,600 m", detail: "Also 140 km and 75 km", climbs: "Rolling, no major pass", note: "Place exchange planned for May" },
-          { name: "Dreiländergiro", place: "Nauders, Tyrol", url: "https://www.dreilaendergiro.at/", iso: "2027-06-27", date: "27 June 2027", day: "27", month: "JUN", status: 'soon', distance: "168 km", gain: "3,600 m", detail: "Also 120 km, 3,000 m", climbs: "Reschenpass, Stelvio, Umbrail. The long route adds the Ofenpass", note: "Sold out early in recent years" },
-          { name: "Maratona dles Dolomites", place: "Alta Badia, South Tyrol", url: "https://www.maratona.it/en/", iso: "2027-07-04", date: "4 July 2027", day: "4", month: "JUL", status: 'lottery', distance: "138 km", gain: "4,230 m", detail: "Also 106 km and 55 km", climbs: "Campolongo, Pordoi, Sella, Gardena. The long route adds Giau, Falzarego and Valparola", note: "Drawn for 2027. Charity places on 18 March" },
-          { name: "Wachau Radmarathon", place: "Mautern, Lower Austria", url: "https://www.wachau-radmarathon.at/", iso: "2027-07-18", date: "18 July 2027", day: "18", month: "JUL", status: 'open', distance: "202 km", gain: "3,129 m", detail: "Also 105 km and 53 km", climbs: "Seiberer, Jauerling, Maria Langegg" },
-          { name: "Rad am Ring", place: "Nürburgring, Germany", url: "https://www.radamring.de/", iso: "2027-07-23", date: "23 to 25 July 2027", day: "23-25", month: "JUL", status: 'open', distance: "24 h", detail: "24-hour race on the Nordschleife. Also a 75 km race and a 22 km time trial", climbs: "The climbs of the Nordschleife, lap after lap", note: "The 24-hour places go first" },
-          { name: "Arlberg Giro", place: "St. Anton, Tyrol", url: "https://www.arlberg-giro.com/", iso: "2027-08-01", date: "1 August 2027", day: "1", month: "AUG", status: 'soldout', distance: "150 km", gain: "2,500 m", climbs: "Arlbergpass, Silvretta High Alpine Road" },
-          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tyrol", url: "https://www.kufsteinerland-radmarathon.at/", iso: "2027-08-22", date: "22 August 2027", day: "22", month: "AUG", status: 'open', distance: "120 km", gain: "1,800 m", detail: "Also 95 km and 48 km", climbs: "Hinterthiersee, Brandenberg" },
-          { name: "Ötztaler Radmarathon", place: "Sölden, Tyrol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", iso: "2027-08-29", date: "29 August 2027", day: "29", month: "AUG", status: 'lottery', distance: "227 km", gain: "5,500 m", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch", note: "For 2026 registration ran in January, with the draw in mid-February" },
-          { name: "Alpenbrevet", place: "Andermatt, Switzerland", url: "https://www.alpenbrevet.ch/", iso: "2027-09-04", date: "4 September 2027", day: "4", month: "SEP", status: 'soon', distance: "267 km", gain: "6,800 m", detail: "Four routes. The shortest is 64 km, 2,100 m", climbs: "Two to five passes from Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten and Grimsel", note: "Sold out within days in recent years" },
-          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tyrol", url: "https://www.echtsteil.at/", iso: "2027-09-05", date: "5 September 2027", day: "5", month: "SEP", status: 'open', distance: "216 km", gain: "4,400 m", climbs: "Pass Thurn, Gerlospass, finish on the Kitzbüheler Horn", note: "1,800 places" },
-          { name: "King of the Lake", place: "Attersee, Upper Austria", url: "https://www.kotl.at/", date: "Expected 18 September 2027", day: "18", month: "SEP", tentative: true, status: 'lottery', distance: "47.2 km", detail: "Time trial around the lake on closed roads", note: "For 2026 registration ran in April" }
+          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", month: "APR", part: "Late", distance: "125 km", detail: "Flat lap of the lake. Time trial the day before" },
+          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", month: "JUN", part: "Early", distance: "28.9 km", gain: "1,815 m", detail: "To the Edelweißspitze. To the Fuscher Törl 27.3 km, 1,672 m", climbs: "Großglockner High Alpine Road, closed to cars" },
+          { name: "Dolomitenradrundfahrt", place: "Lienz, East Tyrol", url: "https://www.dolomitensport.at/", month: "JUN", part: "Mid", distance: "218 km", gain: "5,060 m", detail: "The SuperGiroDolomiti. The classic lap is 112 km, 1,870 m", climbs: "Gailbergsattel, Kartitscher Sattel. The SuperGiro finishes on Monte Zoncolan" },
+          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Upper Austria", url: "https://www.mondsee-radmarathon.com/", month: "JUN", part: "Mid", distance: "200 km", gain: "2,600 m", detail: "Also 140 km and 75 km", climbs: "Rolling, no major pass" },
+          { name: "Dreiländergiro", place: "Nauders, Tyrol", url: "https://www.dreilaendergiro.at/", month: "JUN", part: "Late", distance: "168 km", gain: "3,600 m", detail: "Also 120 km, 3,000 m", climbs: "Reschenpass, Stelvio, Umbrail. The long route adds the Ofenpass" },
+          { name: "Maratona dles Dolomites", place: "Alta Badia, South Tyrol", url: "https://www.maratona.it/en/", month: "JUL", part: "Early", distance: "138 km", gain: "4,230 m", detail: "Also 106 km and 55 km", climbs: "Campolongo, Pordoi, Sella, Gardena. The long route adds Giau, Falzarego and Valparola" },
+          { name: "Wachau Radmarathon", place: "Mautern, Lower Austria", url: "https://www.wachau-radmarathon.at/", month: "JUL", part: "Mid", distance: "202 km", gain: "3,129 m", detail: "Also 105 km and 53 km", climbs: "Seiberer, Jauerling, Maria Langegg" },
+          { name: "Rad am Ring", place: "Nürburgring, Germany", url: "https://www.radamring.de/", month: "JUL", part: "Late", distance: "24 h", detail: "24-hour race on the Nordschleife. Also a 75 km race and a 22 km time trial", climbs: "The climbs of the Nordschleife, lap after lap" },
+          { name: "Arlberg Giro", place: "St. Anton, Tyrol", url: "https://www.arlberg-giro.com/", month: "AUG", part: "Early", distance: "150 km", gain: "2,500 m", climbs: "Arlbergpass, Silvretta High Alpine Road" },
+          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tyrol", url: "https://www.kufsteinerland-radmarathon.at/", month: "AUG", part: "Late", distance: "120 km", gain: "1,800 m", detail: "Also 95 km and 48 km", climbs: "Hinterthiersee, Brandenberg" },
+          { name: "Ötztaler Radmarathon", place: "Sölden, Tyrol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", month: "AUG", part: "Late", distance: "227 km", gain: "5,500 m", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch" },
+          { name: "Alpenbrevet", place: "Andermatt, Switzerland", url: "https://www.alpenbrevet.ch/", month: "SEP", part: "Early", distance: "267 km", gain: "6,800 m", detail: "Four routes. The shortest is 64 km, 2,100 m", climbs: "Two to five passes from Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten and Grimsel" },
+          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tyrol", url: "https://www.echtsteil.at/", month: "SEP", part: "Early", distance: "216 km", gain: "4,400 m", climbs: "Pass Thurn, Gerlospass, finish on the Kitzbüheler Horn" },
+          { name: "King of the Lake", place: "Attersee, Upper Austria", url: "https://www.kotl.at/", month: "SEP", part: "Mid", distance: "47.2 km", detail: "Time trial around the lake on closed roads" }
         ]
       },
       sections: [
         {
           title: "When do you have to register?",
-          body: "Earlier than most riders expect. The Ötztaler takes around 25,000 applications for 4,000 places and draws them by lottery, and the Maratona dles Dolomites drew its 2027 places in November. The Arlberg Giro and the Mondsee marathon are sold out for 2027 already, and the Alpenbrevet has filled within days in recent years. If your first choice does not work out, the Kufsteinerland, Wachau and Kitzbühel marathons, the Dolomitenradrundfahrt and the Glocknerkönig take entries in open registration."
+          body: "Earlier than most riders expect. The Ötztaler, the Maratona dles Dolomites and King of the Lake draw their places by lottery, and the Ötztaler gets several applications for every place. Others such as the Arlberg Giro, the Mondsee marathon and the Alpenbrevet tend to sell out months ahead. Pick your event in winter and look up the registration window on the organiser's page. If your first choice does not work out, many of the smaller marathons take entries well into spring."
         },
         {
           title: "What does a cycling marathon demand from you?",
@@ -922,9 +905,9 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       backToGuides: "Alle Guides"
     },
     'cycling-marathon-training': {
-      seoTitle: "Radmarathon 2027: Termine, Strecken & Training | Ötztaler & Co.",
-      seoDescription: "14 Radmarathons in Österreich und den Alpen 2027 mit Termin, Strecke und Anmeldung, was sie verlangen und wie ein KI-Coach dein Training bis zum Event plant.",
-      h1: "Radmarathon 2027: 14 Events und das Training dafür",
+      seoTitle: "Radmarathon-Training: Ötztaler, Dreiländergiro & Co.",
+      seoDescription: "Was ein Radmarathon in den Alpen verlangt, 14 Beispiel-Events vom Ötztaler bis zur Maratona mit Strecken und Anstiegen, und wie ein KI-Coach dein Training bis zum Event plant.",
+      h1: "Radmarathon-Training: so bereitest du dich auf Ötztaler & Co. vor",
       hero: {
         src: "/assets/press/key-visual-rider-road.webp",
         width: 1600,
@@ -936,34 +919,30 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       dateModified: "2026-12-07",
       directAnswer: "Ein Radmarathon entscheidet sich an langen Anstiegen, die du Stunden nach dem Start mit gleichmäßiger Leistung fährst. Die Vorbereitung besteht aus Grundlagenausdauer, langen Belastungen knapp unter der Schwelle und geübter Renneinteilung samt Verpflegung. Such dir dein Event früh aus, denn mehrere große werden verlost oder sind Monate vorher ausverkauft. Dann trainierst du auf das Datum hin. In ENDURE trägst du das Event ein, und der KI-Coach plant dein Training bis dorthin.",
       events: {
-        title: "Welche Radmarathons lohnen sich 2027?",
-        intro: "Vierzehn Events in Österreich und den angrenzenden Alpen, nach Datum geordnet, jeweils mit der längsten Strecke. Termine und Anmeldestand stammen von den Veranstaltern und wurden am 7. Dezember 2026 geprüft. Schau vor einer Buchung auf die Seite des Veranstalters.",
-        filterLabel: "Nach Anmeldung filtern",
-        filterAll: "Alle",
-        tentative: "voraussichtlich",
+        title: "Für welche Radmarathons kannst du trainieren?",
+        intro: "Vierzehn bekannte Events in Österreich und den angrenzenden Alpen als Beispiele, in der Reihenfolge der Saison, jeweils mit der längsten Strecke. Termine und Anmeldung ändern sich jedes Jahr und stehen auf der Seite des Veranstalters.",
         climbsLabel: "Anstiege",
-        status: { open: "Anmeldung offen", soon: "Noch nicht offen", lottery: "Verlosung", soldout: "Ausverkauft" },
         rows: [
-          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", iso: "2027-04-25", date: "25. April 2027", day: "25", month: "APR", status: 'open', distance: "125 km", detail: "Flach um den See. Zeitfahren am Vortag" },
-          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", iso: "2027-06-06", date: "6. Juni 2027", day: "6", month: "JUN", status: 'soon', distance: "28,9 km", gain: "1.815 hm", detail: "Zur Edelweißspitze. Bis zum Fuscher Törl 27,3 km, 1.672 hm", climbs: "Großglockner Hochalpenstraße, für Autos gesperrt", note: "Ab 10. Dezember 2026" },
-          { name: "Dolomitenradrundfahrt", place: "Lienz, Osttirol", url: "https://www.dolomitensport.at/", iso: "2027-06-13", date: "13. Juni 2027", day: "13", month: "JUN", status: 'open', distance: "218 km", gain: "5.060 hm", detail: "Der SuperGiroDolomiti. Die klassische Runde hat 112 km, 1.870 hm", climbs: "Gailbergsattel, Kartitscher Sattel. Der SuperGiro endet am Monte Zoncolan" },
-          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Oberösterreich", url: "https://www.mondsee-radmarathon.com/", iso: "2027-06-20", date: "20. Juni 2027", day: "20", month: "JUN", status: 'soldout', distance: "200 km", gain: "2.600 hm", detail: "Auch 140 km und 75 km", climbs: "Wellig, kein großer Pass", note: "Startplatzbörse für Mai geplant" },
-          { name: "Dreiländergiro", place: "Nauders, Tirol", url: "https://www.dreilaendergiro.at/", iso: "2027-06-27", date: "27. Juni 2027", day: "27", month: "JUN", status: 'soon', distance: "168 km", gain: "3.600 hm", detail: "Auch 120 km, 3.000 hm", climbs: "Reschenpass, Stilfser Joch, Umbrail. Die lange Runde zusätzlich Ofenpass", note: "Zuletzt früh ausverkauft" },
-          { name: "Maratona dles Dolomites", place: "Alta Badia, Südtirol", url: "https://www.maratona.it/de/", iso: "2027-07-04", date: "4. Juli 2027", day: "4", month: "JUL", status: 'lottery', distance: "138 km", gain: "4.230 hm", detail: "Auch 106 km und 55 km", climbs: "Campolongo, Pordoi, Sella, Grödner Joch. Die lange Runde zusätzlich Giau, Falzarego und Valparola", note: "Für 2027 gezogen. Charity-Plätze am 18. März" },
-          { name: "Wachau Radmarathon", place: "Mautern, Niederösterreich", url: "https://www.wachau-radmarathon.at/", iso: "2027-07-18", date: "18. Juli 2027", day: "18", month: "JUL", status: 'open', distance: "202 km", gain: "3.129 hm", detail: "Auch 105 km und 53 km", climbs: "Seiberer, Jauerling, Maria Langegg" },
-          { name: "Rad am Ring", place: "Nürburgring, Deutschland", url: "https://www.radamring.de/", iso: "2027-07-23", date: "23. bis 25. Juli 2027", day: "23-25", month: "JUL", status: 'open', distance: "24 h", detail: "24-Stunden-Rennen auf der Nordschleife. Auch 75-km-Rennen und 22 km Zeitfahren", climbs: "Die Anstiege der Nordschleife, Runde für Runde", note: "Die 24-Stunden-Plätze sind zuerst weg" },
-          { name: "Arlberg Giro", place: "St. Anton, Tirol", url: "https://www.arlberg-giro.com/", iso: "2027-08-01", date: "1. August 2027", day: "1", month: "AUG", status: 'soldout', distance: "150 km", gain: "2.500 hm", climbs: "Arlbergpass, Silvretta Hochalpenstraße" },
-          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tirol", url: "https://www.kufsteinerland-radmarathon.at/", iso: "2027-08-22", date: "22. August 2027", day: "22", month: "AUG", status: 'open', distance: "120 km", gain: "1.800 hm", detail: "Auch 95 km und 48 km", climbs: "Hinterthiersee, Brandenberg" },
-          { name: "Ötztaler Radmarathon", place: "Sölden, Tirol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", iso: "2027-08-29", date: "29. August 2027", day: "29", month: "AUG", status: 'lottery', distance: "227 km", gain: "5.500 hm", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch", note: "Für 2026 lief die Anmeldung im Jänner, gezogen wurde Mitte Februar" },
-          { name: "Alpenbrevet", place: "Andermatt, Schweiz", url: "https://www.alpenbrevet.ch/", iso: "2027-09-04", date: "4. September 2027", day: "4", month: "SEP", status: 'soon', distance: "267 km", gain: "6.800 hm", detail: "Vier Strecken. Die kürzeste hat 64 km, 2.100 hm", climbs: "Zwei bis fünf Pässe aus Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten und Grimsel", note: "Zuletzt binnen Tagen ausverkauft" },
-          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tirol", url: "https://www.echtsteil.at/", iso: "2027-09-05", date: "5. September 2027", day: "5", month: "SEP", status: 'open', distance: "216 km", gain: "4.400 hm", climbs: "Pass Thurn, Gerlospass, Ziel am Kitzbüheler Horn", note: "1.800 Plätze" },
-          { name: "King of the Lake", place: "Attersee, Oberösterreich", url: "https://www.kotl.at/", date: "Voraussichtlich 18. September 2027", day: "18", month: "SEP", tentative: true, status: 'lottery', distance: "47,2 km", detail: "Zeitfahren um den See auf gesperrter Straße", note: "Für 2026 lief die Anmeldung im April" }
+          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", month: "APR", part: "Ende", distance: "125 km", detail: "Flach um den See. Zeitfahren am Vortag" },
+          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", month: "JUN", part: "Anfang", distance: "28,9 km", gain: "1.815 hm", detail: "Zur Edelweißspitze. Bis zum Fuscher Törl 27,3 km, 1.672 hm", climbs: "Großglockner Hochalpenstraße, für Autos gesperrt" },
+          { name: "Dolomitenradrundfahrt", place: "Lienz, Osttirol", url: "https://www.dolomitensport.at/", month: "JUN", part: "Mitte", distance: "218 km", gain: "5.060 hm", detail: "Der SuperGiroDolomiti. Die klassische Runde hat 112 km, 1.870 hm", climbs: "Gailbergsattel, Kartitscher Sattel. Der SuperGiro endet am Monte Zoncolan" },
+          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Oberösterreich", url: "https://www.mondsee-radmarathon.com/", month: "JUN", part: "Mitte", distance: "200 km", gain: "2.600 hm", detail: "Auch 140 km und 75 km", climbs: "Wellig, kein großer Pass" },
+          { name: "Dreiländergiro", place: "Nauders, Tirol", url: "https://www.dreilaendergiro.at/", month: "JUN", part: "Ende", distance: "168 km", gain: "3.600 hm", detail: "Auch 120 km, 3.000 hm", climbs: "Reschenpass, Stilfser Joch, Umbrail. Die lange Runde zusätzlich Ofenpass" },
+          { name: "Maratona dles Dolomites", place: "Alta Badia, Südtirol", url: "https://www.maratona.it/de/", month: "JUL", part: "Anfang", distance: "138 km", gain: "4.230 hm", detail: "Auch 106 km und 55 km", climbs: "Campolongo, Pordoi, Sella, Grödner Joch. Die lange Runde zusätzlich Giau, Falzarego und Valparola" },
+          { name: "Wachau Radmarathon", place: "Mautern, Niederösterreich", url: "https://www.wachau-radmarathon.at/", month: "JUL", part: "Mitte", distance: "202 km", gain: "3.129 hm", detail: "Auch 105 km und 53 km", climbs: "Seiberer, Jauerling, Maria Langegg" },
+          { name: "Rad am Ring", place: "Nürburgring, Deutschland", url: "https://www.radamring.de/", month: "JUL", part: "Ende", distance: "24 h", detail: "24-Stunden-Rennen auf der Nordschleife. Auch 75-km-Rennen und 22 km Zeitfahren", climbs: "Die Anstiege der Nordschleife, Runde für Runde" },
+          { name: "Arlberg Giro", place: "St. Anton, Tirol", url: "https://www.arlberg-giro.com/", month: "AUG", part: "Anfang", distance: "150 km", gain: "2.500 hm", climbs: "Arlbergpass, Silvretta Hochalpenstraße" },
+          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tirol", url: "https://www.kufsteinerland-radmarathon.at/", month: "AUG", part: "Ende", distance: "120 km", gain: "1.800 hm", detail: "Auch 95 km und 48 km", climbs: "Hinterthiersee, Brandenberg" },
+          { name: "Ötztaler Radmarathon", place: "Sölden, Tirol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", month: "AUG", part: "Ende", distance: "227 km", gain: "5.500 hm", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch" },
+          { name: "Alpenbrevet", place: "Andermatt, Schweiz", url: "https://www.alpenbrevet.ch/", month: "SEP", part: "Anfang", distance: "267 km", gain: "6.800 hm", detail: "Vier Strecken. Die kürzeste hat 64 km, 2.100 hm", climbs: "Zwei bis fünf Pässe aus Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten und Grimsel" },
+          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tirol", url: "https://www.echtsteil.at/", month: "SEP", part: "Anfang", distance: "216 km", gain: "4.400 hm", climbs: "Pass Thurn, Gerlospass, Ziel am Kitzbüheler Horn" },
+          { name: "King of the Lake", place: "Attersee, Oberösterreich", url: "https://www.kotl.at/", month: "SEP", part: "Mitte", distance: "47,2 km", detail: "Zeitfahren um den See auf gesperrter Straße" }
         ]
       },
       sections: [
         {
           title: "Wann musst du dich anmelden?",
-          body: "Früher, als die meisten denken. Für den Ötztaler bewerben sich rund 25.000 Leute um 4.000 Startplätze, die verlost werden, und die Maratona dles Dolomites hat ihre Plätze für 2027 schon im November gezogen. Arlberg Giro und Mondsee Radmarathon sind für 2027 bereits ausverkauft, das Alpenbrevet war zuletzt binnen Tagen voll. Klappt es mit dem Wunsch-Event nicht, nehmen Kufsteinerland, Wachau und Kitzbüheler Radmarathon, die Dolomitenradrundfahrt und der Glocknerkönig Anmeldungen ohne Verlosung."
+          body: "Früher, als die meisten denken. Ötztaler, Maratona dles Dolomites und King of the Lake verlosen ihre Startplätze, und beim Ötztaler kommen mehrere Bewerbungen auf jeden Platz. Andere wie Arlberg Giro, Mondsee Radmarathon und Alpenbrevet sind oft Monate vorher ausverkauft. Such dir dein Event im Winter aus und schau beim Veranstalter nach dem Anmeldefenster. Klappt es mit dem Wunsch-Event nicht, nehmen viele kleinere Radmarathons bis ins Frühjahr Anmeldungen."
         },
         {
           title: "Was verlangt ein Radmarathon von dir?",

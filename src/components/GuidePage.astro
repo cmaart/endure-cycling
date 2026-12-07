@@ -75,29 +75,10 @@ const articleSchema = {
   }
 };
 
-// Dated events as schema.org SportsEvent entries; an unconfirmed date stays out.
-const eventListSchema = t.events && {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": t.events.title,
-  "itemListElement": t.events.rows.filter((row) => row.iso).map((row, idx) => ({
-    "@type": "ListItem",
-    "position": idx + 1,
-    "item": {
-      "@type": "SportsEvent",
-      "name": row.name,
-      "sport": "Cycling",
-      "startDate": row.iso,
-      "location": { "@type": "Place", "name": row.place, "address": row.place },
-      "url": row.url
-    }
-  }))
-};
 ---
 
 <Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.h1}>
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
-  {eventListSchema && <script type="application/ld+json" set:html={JSON.stringify(eventListSchema)} slot="head" />}
 
   <!--
     Two layouts share this markup. A guide with `hero` gets the picture hero

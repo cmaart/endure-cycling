@@ -41,7 +41,7 @@ Full text of every product, comparison and guide page in one file: https://www.e
 - [Lactate threshold training](https://www.endure-cycling.com/guides/lactate-threshold-training/)
 - [Heat training with the CORE sensor](https://www.endure-cycling.com/guides/heat-training-core-sensor/)
 - [.ZWO, .MRC and .ERG workout files](https://www.endure-cycling.com/guides/zwo-mrc-erg-files/)
-- [Cycling marathon training](https://www.endure-cycling.com/guides/cycling-marathon-training/): 14 cycling marathons in Austria and the Alps for 2027 (Ötztaler, Dreiländergiro, Glocknerkönig, Maratona, Alpenbrevet) with dates, routes and registration, what they demand, and how the ENDURE AI coach plans toward the event date
+- [Cycling marathon training](https://www.endure-cycling.com/guides/cycling-marathon-training/): what a cycling marathon in the Alps demands, 14 example events (Ötztaler, Dreiländergiro, Glocknerkönig, Maratona, Alpenbrevet) with routes and climbs, and how the ENDURE AI coach plans toward the event date
 
 ## Free calculators
 
