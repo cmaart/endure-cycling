@@ -132,7 +132,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           },
           {
             feature: 'Lactate LT1/LT2 and CORE heat zones',
-            cells: ['Both built in', 'Not available', 'Not available', 'Not available', 'Not built in', 'Not available'],
+            cells: ['Both built in', 'Not available', 'Not available', 'Not available', 'Not available', 'Not available'],
           },
           {
             feature: 'Pricing model',
@@ -198,7 +198,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           {
             feature: 'Virtual world and racing',
             cells: [
-              'None',
+              'Not available',
               'Virtual worlds, races, group rides',
               'Filmed roads, races, group rides',
               'Several worlds, races, group rides',
@@ -367,7 +367,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           },
           {
             feature: 'Laktat LT1/LT2 und CORE Heat Zones',
-            cells: ['Beides eingebaut', 'Nicht verfügbar', 'Nicht verfügbar', 'Nicht verfügbar', 'Nicht eingebaut', 'Nicht verfügbar'],
+            cells: ['Beides eingebaut', 'Nicht verfügbar', 'Nicht verfügbar', 'Nicht verfügbar', 'Nicht verfügbar', 'Nicht verfügbar'],
           },
           {
             feature: 'Preismodell',
@@ -433,7 +433,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           {
             feature: 'Virtuelle Welt und Rennen',
             cells: [
-              'Keine',
+              'Nicht verfügbar',
               'Virtuelle Welten, Rennen, Gruppenfahrten',
               'Gefilmte Straßen, Rennen, Gruppenfahrten',
               'Mehrere Welten, Rennen, Gruppenfahrten',
