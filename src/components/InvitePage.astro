@@ -1,0 +1,202 @@
+---
+/**
+ * Invite landing page (`/invite/?code=<CODE>`): the page an invite link from
+ * the app opens. Static like the rest of the site, so the code is read from the
+ * query string in the browser and never sent anywhere.
+ *
+ * Not indexed and not in the sitemap: it is only reached through a personal link.
+ */
+import Layout from '../layouts/Layout.astro';
+import Footer from './Footer.astro';
+import StoreBadges from './StoreBadges.astro';
+import { invite } from '../i18n/invite';
+
+interface Props {
+  lang: 'en' | 'de';
+}
+
+const { lang } = Astro.props;
+const t = invite[lang];
+---
+
+<Layout lang={lang} title={t.seoTitle} description={t.seoDescription} noindex>
+  <main>
+    <!-- First screen: the offer, the code, the stores -->
+    <section class="page-container pt-8 pb-16 md:pt-12 md:pb-24">
+      <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="mono-label mb-4 text-accent">{t.eyebrow}</p>
+          <h1 class="mb-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.025em] text-slate-900 text-balance md:text-5xl">
+            {t.headline} <span class="text-accent">{t.headlineHighlight}</span>
+          </h1>
+          <p class="mb-7 max-w-[560px] text-lg font-medium text-slate-600 text-pretty">{t.intro}</p>
+
+          <div class="invite-code mb-7" data-invite-box>
+            <div class="font-mono text-xs tracking-[0.08em] text-slate-300">{t.codeLabel}</div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-4" data-invite-filled hidden>
+              <output class="invite-code-value" data-invite-code aria-live="polite"></output>
+              <button type="button" class="invite-copy" data-invite-copy data-label={t.copy} data-done={t.copied}>
+                {t.copy}
+              </button>
+            </div>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-300" data-invite-empty>{t.noCode}</p>
+          </div>
+
+          <div data-placement="invite_hero" class="flex flex-wrap items-center gap-3">
+            <StoreBadges lang={lang} />
+          </div>
+          <p class="mt-4 text-sm font-medium text-slate-600">{t.badgesNote}</p>
+          <a class="invite-open mt-1 text-sm font-semibold text-accent" data-invite-open hidden href="#">
+            {t.openInApp} →
+          </a>
+        </div>
+
+        <div class="phone-frame mx-auto w-[240px] sm:w-[280px] lg:w-[300px]">
+          <img
+            src={`/assets/coach/${lang}/today.webp`}
+            alt={t.phoneAlt}
+            width="720"
+            height="1600"
+            fetchpriority="high"
+            decoding="async"
+            class="h-auto w-full"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- How the code turns into 30 days -->
+    <section class="py-20 md:py-28">
+      <div class="page-container">
+        <h2 class="mb-12 text-4xl font-bold tracking-[-0.02em] text-slate-900 text-balance md:text-5xl">
+          {t.stepsTitle} <span class="text-accent">{t.stepsHighlight}</span>
+        </h2>
+
+        <ol class="grid gap-5 md:grid-cols-3">
+          {t.steps.map((step) => (
+            <li class="card-surface flex flex-col gap-3 p-9">
+              <div class="font-mono text-[13px] text-accent">{step.n}</div>
+              <h3 class="text-xl font-bold text-slate-900">{step.title}</h3>
+              <p class="text-[15px] leading-relaxed text-slate-600">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-5 grid gap-5 md:grid-cols-3">
+          <p class="flex items-center gap-2.5 font-mono text-[13px] text-slate-600 md:col-span-1">
+            <span class="h-2 w-2 shrink-0 rounded-full bg-accent"></span>
+            {t.rule}
+          </p>
+          <div class="rounded-[20px] bg-slate-900 p-9 text-endure-bg-primary md:col-span-2">
+            <h3 class="text-xl font-bold">{t.laterTitle}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-slate-300">{t.laterText}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .invite-code {
+    max-width: 560px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    background: var(--color-slate-900);
+    color: var(--color-endure-bg-primary);
+  }
+  .invite-code-value {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(30px, 6vw, 44px);
+    line-height: 1.1;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    user-select: all;
+  }
+  .invite-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: var(--color-accent);
+    color: var(--color-endure-bg-primary);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+  .invite-copy:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+  }
+  .invite-copy:active {
+    transform: translateY(0);
+  }
+  .invite-copy:focus-visible,
+  .invite-open:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .invite-open {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .invite-open:hover {
+    text-decoration: underline;
+  }
+  .invite-open[hidden],
+  [data-invite-filled][hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .invite-copy,
+    .invite-copy:hover {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // The code alphabet of the app: 8 characters, upper case, without 0 O 1 I L.
+  const CODE = /^[A-HJKMNP-Z2-9]{8}$/;
+
+  const raw = new URLSearchParams(location.search).get('code') ?? '';
+  const code = raw.toUpperCase().replace(/[\s\-_]/g, '');
+
+  if (CODE.test(code)) {
+    const value = document.querySelector<HTMLElement>('[data-invite-code]');
+    const filled = document.querySelector<HTMLElement>('[data-invite-filled]');
+    const empty = document.querySelector<HTMLElement>('[data-invite-empty]');
+    const open = document.querySelector<HTMLAnchorElement>('[data-invite-open]');
+    const copy = document.querySelector<HTMLButtonElement>('[data-invite-copy]');
+
+    if (value) value.textContent = code;
+    if (filled) filled.hidden = false;
+    if (empty) empty.hidden = true;
+    if (open) {
+      open.href = `endurecycling://invite/${code}`;
+      open.hidden = false;
+    }
+
+    let reset: number | undefined;
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code);
+      } catch {
+        // No clipboard access: the code stays selectable (user-select: all).
+        return;
+      }
+      copy.textContent = copy.dataset.done ?? '';
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        copy.textContent = copy.dataset.label ?? '';
+      }, 2000);
+    });
+  }
+</script>

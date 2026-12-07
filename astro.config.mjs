@@ -73,7 +73,9 @@ export default defineConfig({
         defaultLocale: 'en',
         locales: { en: 'en', de: 'de' }
       },
+      // The invite landing page is reached through personal links only (noindex).
       filter: (page) =>
+        !/\/invite\/$/.test(page) &&
         !englishOnlyRoutes.some((route) => page.replace(/\/$/, '').endsWith(`/${route}`)),
       // The integration emits `en` and `de` alternates but never x-default, so we
       // add it here to match the hreflang set Layout renders in <head>.

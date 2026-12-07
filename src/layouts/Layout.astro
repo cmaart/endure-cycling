@@ -25,6 +25,8 @@ interface Props {
   ogImage?: string;
   /** Nav floats over a full-bleed photo hero (homepage). */
   navOverlay?: boolean;
+  /** Keeps the page out of search results (personal landing pages such as /invite/). */
+  noindex?: boolean;
 }
 
 const { lang = (Astro.currentLocale as 'en' | 'de') || 'en' } = Astro.props;
@@ -139,7 +141,7 @@ const storeUrls = Object.values(config.platforms)
     )}
     
     <!-- Additional SEO -->
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={Astro.props.noindex ? 'noindex' : 'index, follow'} />
     <meta name="author" content="ENDURE" />
     
     <!-- Open Graph / Social -->
