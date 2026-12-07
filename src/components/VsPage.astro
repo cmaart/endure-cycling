@@ -6,6 +6,9 @@ import { getVsContent, type VsKey } from '../i18n/vs';
 import { config } from '../config';
 import StoreBadges from './StoreBadges.astro';
 import { localeHref, localeUrl, siteUrl } from '../utils/paths';
+import ArticleHero from './ArticleHero.astro';
+import ArticleAside from './ArticleAside.astro';
+import { sectionId, type ArticleImage } from '../i18n/article';
 
 interface Props {
   lang: 'en' | 'de';
@@ -20,6 +23,28 @@ const canonicalUrl = localeUrl(lang, `/vs/${competitor}`);
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString(lang === 'de' ? 'de-AT' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const updatedLabel = lang === 'de' ? 'Aktualisiert' : 'Updated';
+
+// The hero shows the part of ENDURE the comparison is about: the coach for the
+// AI-coaching apps, the ride screen for the indoor apps.
+const coachApps: VsKey[] = ['trainerroad', 'join', 'enduco', 'trainingpeaks', 'ai-endurance'];
+const hero: ArticleImage = coachApps.includes(competitor)
+  ? {
+      src: `/assets/coach/${lang}/today.webp`,
+      width: 720,
+      height: 1600,
+      alt: lang === 'de'
+        ? 'Heute-Screen in ENDURE: Erholung 78, Morgen-Check-in und die Einheit des Coaches für heute mit Begründung'
+        : "Today screen in ENDURE: recovery 78, the morning check-in and the coach's session for today with its reason",
+    }
+  : {
+      src: `/assets/app/${lang}/ride_screen.webp`,
+      width: 900,
+      height: 2000,
+      alt: lang === 'de'
+        ? 'ENDURE Ride-Screen im ERG-Modus: Sweet-Spot-Intervall 4 von 8 bei 245 W Ziel, mit Leistung, Puls und Workout-Profil'
+        : 'ENDURE ride screen in ERG mode: sweet spot interval 4 of 8 at a 245 W target, with power, heart rate and the workout profile',
+    };
+const railTitles = [t.tableCaption, t.switchTitle, t.chooseEndureTitle, t.bothTitle];
 
 // The comparison is dated content: answer engines weigh freshness, so the page
 // carries its own publish/modified dates in schema and in the visible copy.
@@ -52,9 +77,10 @@ const faqSchema = {
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} slot="head" />
 
-  <main class="container mx-auto px-6 pt-10 pb-24 max-w-4xl text-slate-800">
-    <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-3">{t.h1}</h1>
-    <p class="text-xl md:text-2xl text-slate-600 font-semibold mb-3">{t.subtitle}</p>
+  <main class="pb-24 text-slate-800">
+    <ArticleHero lang={lang} title={t.h1} subtitle={t.subtitle} image={hero} placement="vs_hero" />
+    <div class="page-container mt-12 grid gap-x-16 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
+    <div class="min-w-0 max-w-3xl">
     <p class="font-mono text-xs tracking-[0.04em] text-slate-500 mb-8">{updatedLabel} <time datetime={t.dateModified}>{formatDate(t.dateModified)}</time></p>
 
     <!-- Direct answer (featured-snippet target) -->
@@ -65,11 +91,12 @@ const faqSchema = {
     <p class="text-lg leading-relaxed mb-12">{t.intro}</p>
 
     <!-- Comparison table -->
-    <div class="overflow-x-auto mb-14">
-      <table class="w-full text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+    <!-- Below `sm` each row stacks: the feature as a heading, then the two apps with their names as labels. -->
+    <div id={sectionId(0)} class="mb-14 scroll-mt-8 overflow-hidden rounded-2xl border border-slate-200">
+      <table class="vs-table w-full text-left border-collapse">
         <caption class="sr-only">{t.tableCaption}</caption>
         <thead>
-          <tr class="bg-slate-100">
+          <tr class="bg-slate-100 max-sm:sr-only">
             <th class="py-4 px-5 text-sm font-bold text-slate-900">{t.colFeature}</th>
             <th class="py-4 px-5 text-sm font-bold text-accent">{t.colEndure}</th>
             <th class="py-4 px-5 text-sm font-bold text-slate-900">{t.colOther}</th>
@@ -77,14 +104,14 @@ const faqSchema = {
         </thead>
         <tbody>
           {t.rows.map((row, idx) => (
-            <tr class={idx % 2 === 1 ? 'bg-slate-50' : ''}>
-              <th scope="row" class="py-4 px-5 align-top font-semibold text-slate-900 border-t border-slate-200">
+            <tr class={idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'}>
+              <th scope="row" class="py-4 px-5 align-top font-semibold text-slate-900 border-t border-slate-200 max-sm:pb-1 max-sm:text-lg">
                 {row.feature}
               </th>
-              <td class="py-4 px-5 align-top text-slate-700 font-medium border-t border-slate-200">
+              <td data-label={t.colEndure} class="vs-endure py-4 px-5 align-top text-slate-700 font-medium border-t border-slate-200 max-sm:border-t-0 max-sm:py-2">
                 {row.endure}
               </td>
-              <td class="py-4 px-5 align-top text-slate-600 font-medium border-t border-slate-200">
+              <td data-label={t.colOther} class="py-4 px-5 align-top text-slate-600 font-medium border-t border-slate-200 max-sm:border-t-0 max-sm:pt-2">
                 {row.other}
               </td>
             </tr>
@@ -97,7 +124,7 @@ const faqSchema = {
       Switch section: the "alternative" query is a migration intent, so the page
       answers "what do I lose by leaving?" before it compares features further.
     -->
-    <section class="card-surface p-6 md:p-8 mb-14">
+    <section id={sectionId(1)} class="card-surface p-6 md:p-8 mb-14 scroll-mt-8">
       <h2 class="text-2xl font-bold text-slate-900 mb-5">{t.switchTitle}</h2>
       <ul class="space-y-3">
         {t.switchBullets.map((item) => (
@@ -114,7 +141,7 @@ const faqSchema = {
     </section>
 
     <!-- Choose lists -->
-    <div class="grid md:grid-cols-2 gap-8 mb-14">
+    <div id={sectionId(2)} class="grid md:grid-cols-2 gap-8 mb-14 scroll-mt-8">
       <div class="card-surface p-6">
         <h2 class="text-xl font-bold text-slate-900 mb-4">{t.chooseEndureTitle}</h2>
         <ul class="space-y-3">
@@ -148,7 +175,7 @@ const faqSchema = {
     </div>
 
     <!-- Both -->
-    <section class="mb-14">
+    <section id={sectionId(3)} class="mb-14 scroll-mt-8">
       <h2 class="text-2xl font-bold text-slate-900 mb-3">{t.bothTitle}</h2>
       <p class="text-lg leading-relaxed">{t.bothBody}</p>
     </section>
@@ -167,7 +194,7 @@ const faqSchema = {
     <section class="text-center card-surface p-8 mb-10">
       <h2 class="text-2xl font-bold text-slate-900 mb-3">{t.ctaTitle}</h2>
       <p class="text-lg leading-relaxed mb-6">{t.ctaBody}</p>
-      <div class="flex flex-wrap justify-center items-center gap-4">
+      <div data-placement="vs_cta" class="flex flex-wrap justify-center items-center gap-4">
         <StoreBadges lang={lang} lazy />
       </div>
     </section>
@@ -177,6 +204,27 @@ const faqSchema = {
     <a href={homeHref} class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
       ← {t.backHome}
     </a>
+    </div>
+    <ArticleAside lang={lang} sections={railTitles} title={t.ctaTitle} placement="vs_rail" />
+    </div>
   </main>
   <Footer />
 </Layout>
+
+<style>
+  @media (max-width: 639px) {
+    .vs-table, .vs-table tbody, .vs-table tr, .vs-table th, .vs-table td { display: block; }
+    .vs-table td::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-slate-500);
+    }
+    .vs-table td.vs-endure::before { color: var(--color-accent); }
+  }
+</style>

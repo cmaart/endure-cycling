@@ -1,7 +1,8 @@
 ---
 /**
  * Picture hero for feature and guide pages that set `hero` in their content:
- * headline and store badges on the left, the product on the right. Below `lg`
+ * headline and store badges on the left, the product on the right (a portrait
+ * screenshot in a phone frame). Below `lg`
  * the badges come before the picture, so they stay on a phone's first screen.
  */
 import StoreBadges from './StoreBadges.astro';
@@ -24,6 +25,8 @@ interface Props {
 
 const { lang, title, subtitle, beta, image, note, placement } = Astro.props;
 const s = getArticleStrings(lang);
+// A phone screenshot is shown at phone size in a device frame, never stretched across the column.
+const portrait = image.height > image.width;
 ---
 
 <div class="page-container pt-8 md:pt-12">
@@ -40,16 +43,30 @@ const s = getArticleStrings(lang);
       <WebAppLink lang={lang} placement={`${placement}_web`} class="mt-1" />
     </div>
 
-    <div class="overflow-hidden rounded-3xl border border-slate-200 shadow-[0_30px_80px_rgba(22,24,29,0.14)]">
-      <img
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        fetchpriority="high"
-        decoding="async"
-        class="h-auto w-full transition-transform duration-500 ease-out motion-safe:hover:scale-[1.02]"
-      />
-    </div>
+    {portrait ? (
+      <div class="phone-frame mx-auto w-[240px] sm:w-[280px] lg:w-[300px]">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          fetchpriority="high"
+          decoding="async"
+          class="h-auto w-full"
+        />
+      </div>
+    ) : (
+      <div class="overflow-hidden rounded-3xl border border-slate-200 shadow-[0_30px_80px_rgba(22,24,29,0.14)]">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          fetchpriority="high"
+          decoding="async"
+          class="h-auto w-full transition-transform duration-500 ease-out motion-safe:hover:scale-[1.02]"
+        />
+      </div>
+    )}
   </div>
 </div>

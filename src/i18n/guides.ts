@@ -22,29 +22,52 @@ interface GuideSection {
   ordered?: boolean;
   image?: ArticleImage;
   video?: ArticleVideo;
+  /** Climb cards under the text (ClimbCards.astro). */
+  climbs?: GuideClimb[];
 }
 
-interface GuideEvent {
+export type GuideEventStatus = 'open' | 'soon' | 'lottery' | 'soldout';
+
+export interface GuideEvent {
   name: string;
   place: string;
   /** Organiser's page. */
   url: string;
+  /** Start date for the Event JSON-LD; left out while the date is unconfirmed. */
+  iso?: string;
+  /** Full date, read out and used as the tooltip of the date block. */
   date: string;
-  route: string;
-  climbs: string;
-  registration: string;
+  day: string;
+  month: string;
+  /** Date not confirmed by the organiser yet. */
+  tentative?: boolean;
+  status: GuideEventStatus;
+  /** Longest route; the row leads with it. */
+  distance: string;
+  gain?: string;
+  /** Shorter routes or the format. */
+  detail?: string;
+  climbs?: string;
+  /** One line under the status pill. */
+  note?: string;
 }
 
-/** Event calendar table, rendered between the direct answer and the sections. */
-interface GuideEvents {
+/** Event calendar, rendered by EventCalendar.astro between the direct answer and the sections. */
+export interface GuideEvents {
   title: string;
   intro: string;
-  colEvent: string;
-  colDate: string;
-  colRoute: string;
-  colClimbs: string;
-  colRegistration: string;
+  filterLabel: string;
+  filterAll: string;
+  tentative: string;
+  climbsLabel: string;
+  status: Record<GuideEventStatus, string>;
   rows: GuideEvent[];
+}
+
+/** A climb from src/data/climbs.json, shown as a card that opens the climb calculator on it. */
+export interface GuideClimb {
+  slug: string;
+  note: string;
 }
 
 export interface Guide {
@@ -161,6 +184,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "Heat Training with the CORE Sensor: Heat Zones Explained",
       seoDescription: "How heat training works, what the CORE body temperature sensor measures, what heat zones are, and how to run indoor heat sessions with ENDURE.",
       h1: "Heat Training with the CORE Sensor: Heat Zones Explained",
+      hero: {
+        src: "/assets/app/en/core_heat_screen.webp",
+        width: 1080,
+        height: 2400,
+        alt: "ENDURE ride screen in ERG mode with 246 W, heart rate, cadence and a core body temperature of 37.4 °C in heat zone 3"
+      },
       datePublished: "2026-07-20",
       dateModified: "2026-07-20",
       directAnswer: "Heat training means riding with a deliberately elevated core body temperature (typically around 38.5 °C) to trigger adaptations like increased plasma volume and improved cooling. The CORE sensor measures core temperature continuously, and heat zones turn that number into controllable training ranges, the same way power zones structure your watts.",
@@ -205,6 +234,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "FTP Test & Power Zones: How to Test and Calculate Yours",
       seoDescription: "Which FTP test to ride, how to calculate your power zones from the result, and how often to retest: a practical guide for cyclists training indoors.",
       h1: "FTP Test and Power Zones: Testing and Calculating Yours",
+      hero: {
+        src: "/assets/app/en/ftp_detail.webp",
+        width: 720,
+        height: 1600,
+        alt: "FTP trend in ENDURE: 279 W, the curve over one year and the rides that moved the value"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-12-01",
       directAnswer: "FTP (functional threshold power) is the power you can hold for roughly an hour, and it is the number most training zones are calculated from. The common field tests are a 20-minute effort multiplied by 0.95, a ramp test to exhaustion with about 0.75 of your best one-minute power, or a continuously modelled estimate from your ride data. Zones are then set as percentages of that value.",
@@ -257,6 +292,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "Zone 2 Training for Cyclists: How Much, How Hard, Why",
       seoDescription: "What zone 2 training is, why it works, how to tell you are actually in it, and how to do it indoors without the session drifting upward.",
       h1: "Zone 2 Training: How Much, How Hard, and Why It Works",
+      hero: {
+        src: "/assets/app/en/time_in_zones.webp",
+        width: 1080,
+        height: 2400,
+        alt: "Weekly overview in ENDURE: 6 h 51 min in 6 sessions, split by cycling and running per day"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-07-29",
       directAnswer: "Zone 2 is steady endurance riding below your first lactate threshold (LT1), roughly 56 to 75% of FTP. It is an intensity you could hold for hours while still speaking in full sentences. It builds aerobic capacity at a low fatigue cost, which is why most endurance programmes put the majority of weekly volume there.",
@@ -332,6 +373,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "Sweet Spot vs Polarized Training: Which Fits Your Week?",
       seoDescription: "Sweet spot, polarized and pyramidal training compared: what each model asks of you, what the evidence supports, and how to pick based on your available hours.",
       h1: "Sweet Spot vs Polarized Training: Which Model Fits You?",
+      hero: {
+        src: "/assets/app/en/ride_screen.webp",
+        width: 900,
+        height: 2000,
+        alt: "ENDURE ride screen in ERG mode: sweet spot interval 4 of 8 at a 245 W target, with power, heart rate and the workout profile"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-07-27",
       directAnswer: "Sweet spot training concentrates work just below threshold, around 88-94% of FTP, to accumulate a large training load in limited hours. Polarized training splits the week into mostly easy riding below LT1 and a small amount of genuinely hard work above LT2, deliberately avoiding the middle. Sweet spot suits time-constrained riders; polarized suits higher volume.",
@@ -376,6 +423,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: ".ZWO, .MRC and .ERG Workout Files: Formats and Import",
       seoDescription: "What .ZWO, .MRC and .ERG workout files contain, how they differ, and how to import them into ENDURE to ride them in ERG mode on iOS, Android or Windows.",
       h1: ".ZWO, .MRC and .ERG: Workout Files Explained",
+      hero: {
+        src: "/assets/app/en/workout_library.webp",
+        width: 1080,
+        height: 2364,
+        alt: "Workout library in ENDURE with filters by training goal and each workout drawn as a power profile"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-07-27",
       directAnswer: "A workout file is a list of intervals with a target for each one. .ZWO is Zwift's XML format and expresses targets as a percentage of FTP; .MRC and .ERG are older plain-text formats, where .MRC uses percentages and .ERG uses absolute watts. ENDURE imports all three and rides them in ERG mode.",
@@ -414,87 +467,101 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       ctaBody: "On iOS, Android and Windows, free for the first 14 days: import .ZWO, .MRC and .ERG files and ride them in ERG mode on any FTMS smart trainer.",
       backToGuides: "All guides"
     },
-    'cycling-marathon-training': {
-      seoTitle: "Cycling Marathon Training 2027: Ötztaler, Dreiländergiro & Co.",
-      seoDescription: "14 cycling marathons in Austria and the Alps for 2027 with dates, routes and registration, what they demand, and how an AI coach plans your training toward the event.",
-      h1: "Cycling Marathon Training: 14 Alpine Events for 2027 and How to Prepare",
-      datePublished: "2026-12-07",
-      dateModified: "2026-12-07",
-      directAnswer: "A cycling marathon is decided on long climbs ridden at steady power, hours into the day. Preparing for one means building endurance, getting used to long efforts just below threshold, and practising pacing and eating on the bike. Pick your event early, because several of the big ones are drawn by lottery or sell out months ahead. Then train toward its date. In ENDURE you enter the event and the AI coach plans your training up to it.",
-      events: {
-        title: "Which cycling marathons are worth planning for in 2027?",
-        intro: "Fourteen events in Austria and the neighbouring Alps, in calendar order. Dates, routes and registration status are taken from the organisers and were checked on 7 December 2026. Check the organiser's page before you book anything.",
-        colEvent: "Event",
-        colDate: "Date 2027",
-        colRoute: "Routes",
-        colClimbs: "Climbs",
-        colRegistration: "Registration",
-        rows: [
-          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", date: "25 April", route: "About 125 km around the lake, flat. Time trial the day before", climbs: "None", registration: "Open" },
-          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", date: "6 June", route: "28.9 km, 1,815 m to the Edelweißspitze, or 27.3 km, 1,672 m to the Fuscher Törl", climbs: "Großglockner High Alpine Road, closed to cars", registration: "Opens 10 December 2026" },
-          { name: "Dolomitenradrundfahrt and SuperGiroDolomiti", place: "Lienz, East Tyrol", url: "https://www.dolomitensport.at/", date: "13 June", route: "112 km, 1,870 m, or 218 km, 5,060 m", climbs: "Gailbergsattel, Kartitscher Sattel. The SuperGiro finishes on Monte Zoncolan", registration: "Open" },
-          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Upper Austria", url: "https://www.mondsee-radmarathon.com/", date: "20 June", route: "200 km, 2,600 m. Also 140 km and 75 km", climbs: "Rolling, no major pass", registration: "2027 sold out. Place exchange planned for May" },
-          { name: "Dreiländergiro", place: "Nauders, Tyrol", url: "https://www.dreilaendergiro.at/", date: "27 June", route: "168 km, 3,600 m, or 120 km, 3,000 m", climbs: "Reschenpass, Stelvio, Umbrail. The long route adds the Ofenpass", registration: "Sells out early" },
-          { name: "Maratona dles Dolomites", place: "Alta Badia, South Tyrol", url: "https://www.maratona.it/en/", date: "4 July", route: "138 km, 4,230 m. Also 106 km and 55 km", climbs: "Campolongo, Pordoi, Sella, Gardena. The long route adds Giau, Falzarego and Valparola", registration: "Lottery, drawn for 2027. Charity places on 18 March" },
-          { name: "Wachau Radmarathon", place: "Mautern, Lower Austria", url: "https://www.wachau-radmarathon.at/", date: "18 July", route: "202 km, 3,129 m. Also 105 km and 53 km", climbs: "Seiberer, Jauerling, Maria Langegg", registration: "Open" },
-          { name: "Rad am Ring", place: "Nürburgring, Germany", url: "https://www.radamring.de/", date: "23 to 25 July", route: "24-hour race, 75 km race and 22 km time trial on the Nordschleife", climbs: "The climbs of the Nordschleife, lap after lap", registration: "Open. The 24-hour places go first" },
-          { name: "Arlberg Giro", place: "St. Anton, Tyrol", url: "https://www.arlberg-giro.com/", date: "1 August", route: "150 km, about 2,500 m", climbs: "Arlbergpass, Silvretta High Alpine Road", registration: "2027 sold out" },
-          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tyrol", url: "https://www.kufsteinerland-radmarathon.at/", date: "22 August", route: "120 km, 1,800 m. Also 95 km and 48 km", climbs: "Hinterthiersee, Brandenberg", registration: "Open" },
-          { name: "Ötztaler Radmarathon", place: "Sölden, Tyrol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", date: "29 August", route: "227 km, 5,500 m", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch", registration: "Lottery. For 2026 registration ran 1 to 31 January, with the draw in mid-February" },
-          { name: "Alpenbrevet", place: "Andermatt, Switzerland", url: "https://www.alpenbrevet.ch/", date: "4 September", route: "Four routes from 64 km, 2,100 m to 267 km, 6,800 m", climbs: "Two to five passes from Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten and Grimsel", registration: "Not open yet. Sold out within days in recent years" },
-          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tyrol", url: "https://www.echtsteil.at/", date: "5 September", route: "216 km, 4,400 m", climbs: "Pass Thurn, Gerlospass, finish on the Kitzbüheler Horn", registration: "Open, 1,800 places" },
-          { name: "King of the Lake", place: "Attersee, Upper Austria", url: "https://www.kotl.at/", date: "Expected 18 September", route: "47.2 km time trial around the lake on closed roads", climbs: "None", registration: "Lottery. For 2026 registration ran in April" }
-        ]
-      },
-      sections: [
-        {
-          title: "When do you have to register?",
-          body: "Earlier than most riders expect. The Ötztaler takes around 25,000 applications for 4,000 places and draws them by lottery, and the Maratona dles Dolomites drew its 2027 places in November. The Arlberg Giro and the Mondsee marathon are sold out for 2027 already, and the Alpenbrevet has filled within days in recent years. If your first choice does not work out, the Kufsteinerland, Wachau and Kitzbühel marathons, the Dolomitenradrundfahrt and the Glocknerkönig take entries in open registration."
-        },
-        {
-          title: "What does a cycling marathon demand from you?",
-          body: "Time in the saddle and steady climbing. On the Ötztaler the last pass, the Timmelsjoch, starts after you have already ridden three others. What limits most riders there is how well they can still hold a moderate power late in the day. A high five-minute power helps little. Three things make the difference.",
-          bullets: [
-            "<strong>Endurance:</strong> long, easy rides are the base. They raise the power you can hold for hours and let you repeat training day after day.",
-            "<strong>Long efforts below threshold:</strong> a pass takes one to two hours. Sweet spot and tempo intervals that grow longer over time prepare you for that better than short, hard repeats.",
-            "<strong>Fueling and pacing:</strong> eating and drinking on the bike is a skill, and so is holding back on the first climb. Practise both on your long rides, well before the event."
-          ]
-        },
-        {
-          title: "How do you train for long climbs without mountains nearby?",
-          body: "On a smart trainer. In ERG mode the trainer holds the target power for as long as the interval lasts, which is exactly the effort of a long pass: constant pressure with no descent to recover on. Two or three such sessions a week through the winter build the climbing endurance that flat roads cannot give you, and the long rides follow outdoors once the weather allows."
-        },
-        {
-          title: "How do you pace a pass?",
-          body: "By power, and by knowing beforehand how long the climb will take you. Our free climb time calculator works that out from your weight and the power you can hold. Some of the climbs from the events above are already in it.",
-          bullets: [
-            "<a href=\"/calculators/climb-time/?c=kuehtai-oetz\" class=\"text-accent font-semibold hover:underline\">Kühtai from Oetz</a>, the first pass of the Ötztaler",
-            "<a href=\"/calculators/climb-time/?c=jaufenpass-sterzing\" class=\"text-accent font-semibold hover:underline\">Jaufenpass from Sterzing</a> and <a href=\"/calculators/climb-time/?c=timmelsjoch-st-leonhard\" class=\"text-accent font-semibold hover:underline\">Timmelsjoch from St. Leonhard</a>, the last two",
-            "<a href=\"/calculators/climb-time/?c=grossglockner-fuscher-toerl-bruck\" class=\"text-accent font-semibold hover:underline\">Fuscher Törl from Bruck</a>, the Glocknerkönig",
-            "<a href=\"/calculators/climb-time/?c=stelvio-prato\" class=\"text-accent font-semibold hover:underline\">Stelvio from Prato</a>, the main climb of the Dreiländergiro",
-            "<a href=\"/calculators/climb-time/?c=kitzbueheler-horn\" class=\"text-accent font-semibold hover:underline\">Kitzbüheler Horn</a>, the finish of the Kitzbüheler Radmarathon",
-            "<a href=\"/calculators/climb-time/?c=giau-selva-di-cadore\" class=\"text-accent font-semibold hover:underline\">Passo Giau from Selva di Cadore</a>, the hardest climb of the Maratona"
-          ]
-        },
-        {
-          title: "How does the ENDURE coach plan toward your event?",
-          body: "You enter the event with its date and how important it is to you. The AI coach then plans from your recent rides and your training load toward that date, and it explains each session in plain words.",
-          bullets: [
-            "<strong>Plan with coach:</strong> one tap and the coach drafts the coming weeks in your calendar, around the days and hours you can ride. You change the draft in chat and apply it.",
-            "<strong>Every morning:</strong> a short check-in on how you feel. If the legs are tired or you slept badly, the coach may propose a change to today's session.",
-            "<strong>Indoors and outdoors:</strong> ENDURE runs the workout on your smart trainer in ERG mode. For outdoor rides the session for today and tomorrow appears on your Garmin or Wahoo.",
-            "<strong>No test needed:</strong> FTP and VO2max are estimated from the rides you do, so your power targets stay current while your form improves.",
-            "<strong>After every ride:</strong> the coach reviews what you rode, and the load forecast shows where your form is heading before the event."
-          ]
-        },
-        {
-          title: "What if life gets in the way?",
-          body: "It will. A cold, a week of travel or a stretch of bad weather is part of every preparation. Tell the coach in chat what happened, and it redrafts the coming weeks from where you are now. A fixed plan would leave you with sessions you missed."
-        }
-      ],
-      ctaTitle: "Plan your training toward your event",
-      ctaBody: "Download ENDURE on iOS, Android or Windows, enter your event and let the coach draft your coming weeks. The first 14 days are free, without payment details.",
-      backToGuides: "All guides"
+    'cycling-marathon-training': {
+      seoTitle: "Cycling Marathon Training 2027: Ötztaler, Dreiländergiro & Co.",
+      seoDescription: "14 cycling marathons in Austria and the Alps for 2027 with dates, routes and registration, what they demand, and how an AI coach plans your training toward the event.",
+      h1: "Cycling Marathons 2027: 14 Alpine Events and How to Train for Them",
+      hero: {
+        src: "/assets/press/key-visual-rider-road.webp",
+        width: 1600,
+        height: 900,
+        alt: "Road cyclist riding alone on an open country road under a wide sky"
+      },
+      heroNote: "Enter your event and the AI coach plans your training up to it. 14 days free, no payment details needed.",
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      directAnswer: "A cycling marathon is decided on long climbs ridden at steady power, hours into the day. Preparing for one means building endurance, getting used to long efforts just below threshold, and practising pacing and eating on the bike. Pick your event early, because several of the big ones are drawn by lottery or sell out months ahead. Then train toward its date. In ENDURE you enter the event and the AI coach plans your training up to it.",
+      events: {
+        title: "Which cycling marathons are worth planning for in 2027?",
+        intro: "Fourteen events in Austria and the neighbouring Alps, in calendar order, each with its longest route. Dates and registration status come from the organisers and were checked on 7 December 2026. Check the organiser's page before you book anything.",
+        filterLabel: "Filter by registration",
+        filterAll: "All",
+        tentative: "expected",
+        climbsLabel: "Climbs",
+        status: { open: "Registration open", soon: "Not open yet", lottery: "Lottery", soldout: "Sold out" },
+        rows: [
+          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", iso: "2027-04-25", date: "25 April 2027", day: "25", month: "APR", status: 'open', distance: "125 km", detail: "Flat lap of the lake. Time trial the day before" },
+          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", iso: "2027-06-06", date: "6 June 2027", day: "6", month: "JUN", status: 'soon', distance: "28.9 km", gain: "1,815 m", detail: "To the Edelweißspitze. To the Fuscher Törl 27.3 km, 1,672 m", climbs: "Großglockner High Alpine Road, closed to cars", note: "Opens 10 December 2026" },
+          { name: "Dolomitenradrundfahrt", place: "Lienz, East Tyrol", url: "https://www.dolomitensport.at/", iso: "2027-06-13", date: "13 June 2027", day: "13", month: "JUN", status: 'open', distance: "218 km", gain: "5,060 m", detail: "The SuperGiroDolomiti. The classic lap is 112 km, 1,870 m", climbs: "Gailbergsattel, Kartitscher Sattel. The SuperGiro finishes on Monte Zoncolan" },
+          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Upper Austria", url: "https://www.mondsee-radmarathon.com/", iso: "2027-06-20", date: "20 June 2027", day: "20", month: "JUN", status: 'soldout', distance: "200 km", gain: "2,600 m", detail: "Also 140 km and 75 km", climbs: "Rolling, no major pass", note: "Place exchange planned for May" },
+          { name: "Dreiländergiro", place: "Nauders, Tyrol", url: "https://www.dreilaendergiro.at/", iso: "2027-06-27", date: "27 June 2027", day: "27", month: "JUN", status: 'soon', distance: "168 km", gain: "3,600 m", detail: "Also 120 km, 3,000 m", climbs: "Reschenpass, Stelvio, Umbrail. The long route adds the Ofenpass", note: "Sold out early in recent years" },
+          { name: "Maratona dles Dolomites", place: "Alta Badia, South Tyrol", url: "https://www.maratona.it/en/", iso: "2027-07-04", date: "4 July 2027", day: "4", month: "JUL", status: 'lottery', distance: "138 km", gain: "4,230 m", detail: "Also 106 km and 55 km", climbs: "Campolongo, Pordoi, Sella, Gardena. The long route adds Giau, Falzarego and Valparola", note: "Drawn for 2027. Charity places on 18 March" },
+          { name: "Wachau Radmarathon", place: "Mautern, Lower Austria", url: "https://www.wachau-radmarathon.at/", iso: "2027-07-18", date: "18 July 2027", day: "18", month: "JUL", status: 'open', distance: "202 km", gain: "3,129 m", detail: "Also 105 km and 53 km", climbs: "Seiberer, Jauerling, Maria Langegg" },
+          { name: "Rad am Ring", place: "Nürburgring, Germany", url: "https://www.radamring.de/", iso: "2027-07-23", date: "23 to 25 July 2027", day: "23-25", month: "JUL", status: 'open', distance: "24 h", detail: "24-hour race on the Nordschleife. Also a 75 km race and a 22 km time trial", climbs: "The climbs of the Nordschleife, lap after lap", note: "The 24-hour places go first" },
+          { name: "Arlberg Giro", place: "St. Anton, Tyrol", url: "https://www.arlberg-giro.com/", iso: "2027-08-01", date: "1 August 2027", day: "1", month: "AUG", status: 'soldout', distance: "150 km", gain: "2,500 m", climbs: "Arlbergpass, Silvretta High Alpine Road" },
+          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tyrol", url: "https://www.kufsteinerland-radmarathon.at/", iso: "2027-08-22", date: "22 August 2027", day: "22", month: "AUG", status: 'open', distance: "120 km", gain: "1,800 m", detail: "Also 95 km and 48 km", climbs: "Hinterthiersee, Brandenberg" },
+          { name: "Ötztaler Radmarathon", place: "Sölden, Tyrol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", iso: "2027-08-29", date: "29 August 2027", day: "29", month: "AUG", status: 'lottery', distance: "227 km", gain: "5,500 m", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch", note: "For 2026 registration ran in January, with the draw in mid-February" },
+          { name: "Alpenbrevet", place: "Andermatt, Switzerland", url: "https://www.alpenbrevet.ch/", iso: "2027-09-04", date: "4 September 2027", day: "4", month: "SEP", status: 'soon', distance: "267 km", gain: "6,800 m", detail: "Four routes. The shortest is 64 km, 2,100 m", climbs: "Two to five passes from Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten and Grimsel", note: "Sold out within days in recent years" },
+          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tyrol", url: "https://www.echtsteil.at/", iso: "2027-09-05", date: "5 September 2027", day: "5", month: "SEP", status: 'open', distance: "216 km", gain: "4,400 m", climbs: "Pass Thurn, Gerlospass, finish on the Kitzbüheler Horn", note: "1,800 places" },
+          { name: "King of the Lake", place: "Attersee, Upper Austria", url: "https://www.kotl.at/", date: "Expected 18 September 2027", day: "18", month: "SEP", tentative: true, status: 'lottery', distance: "47.2 km", detail: "Time trial around the lake on closed roads", note: "For 2026 registration ran in April" }
+        ]
+      },
+      sections: [
+        {
+          title: "When do you have to register?",
+          body: "Earlier than most riders expect. The Ötztaler takes around 25,000 applications for 4,000 places and draws them by lottery, and the Maratona dles Dolomites drew its 2027 places in November. The Arlberg Giro and the Mondsee marathon are sold out for 2027 already, and the Alpenbrevet has filled within days in recent years. If your first choice does not work out, the Kufsteinerland, Wachau and Kitzbühel marathons, the Dolomitenradrundfahrt and the Glocknerkönig take entries in open registration."
+        },
+        {
+          title: "What does a cycling marathon demand from you?",
+          body: "Time in the saddle and steady climbing. On the Ötztaler the last pass, the Timmelsjoch, starts after you have already ridden three others. What limits most riders there is how well they can still hold a moderate power late in the day. A high five-minute power helps little. Three things make the difference.",
+          bullets: [
+            "<strong>Endurance:</strong> long, easy rides are the base. They raise the power you can hold for hours and let you repeat training day after day.",
+            "<strong>Long efforts below threshold:</strong> a pass takes one to two hours. Sweet spot and tempo intervals that grow longer over time prepare you for that better than short, hard repeats.",
+            "<strong>Fueling and pacing:</strong> eating and drinking on the bike is a skill, and so is holding back on the first climb. Practise both on your long rides, well before the event."
+          ]
+        },
+        {
+          title: "How do you train for long climbs without mountains nearby?",
+          body: "On a smart trainer. In ERG mode the trainer holds the target power for as long as the interval lasts, which is exactly the effort of a long pass: constant pressure with no descent to recover on. Two or three such sessions a week through the winter build the climbing endurance that flat roads cannot give you, and the long rides follow outdoors once the weather allows."
+        },
+        {
+          title: "How do you pace a pass?",
+          body: "By power, and by knowing beforehand how long the climb will take you. Our free climb time calculator works that out from your weight and the power you can hold. Seven climbs from the events above are already in it. Pick one to open it in the calculator.",
+          climbs: [
+            { slug: 'kuehtai-oetz', note: "The first pass of the Ötztaler" },
+            { slug: 'jaufenpass-sterzing', note: "The third pass of the Ötztaler" },
+            { slug: 'timmelsjoch-st-leonhard', note: "The last pass of the Ötztaler" },
+            { slug: 'grossglockner-fuscher-toerl-bruck', note: "The Glocknerkönig" },
+            { slug: 'stelvio-prato', note: "The main climb of the Dreiländergiro" },
+            { slug: 'kitzbueheler-horn', note: "The finish of the Kitzbüheler Radmarathon" },
+            { slug: 'giau-selva-di-cadore', note: "The hardest climb of the Maratona" }
+          ]
+        },
+        {
+          title: "How does the ENDURE coach plan toward your event?",
+          body: "You enter the event with its date and how important it is to you. The AI coach then plans from your recent rides and your training load toward that date, and it explains each session in plain words.",
+          bullets: [
+            "<strong>Plan with coach:</strong> one tap and the coach drafts the coming weeks in your calendar, around the days and hours you can ride. You change the draft in chat and apply it.",
+            "<strong>Every morning:</strong> a short check-in on how you feel. If the legs are tired or you slept badly, the coach may propose a change to today's session.",
+            "<strong>Indoors and outdoors:</strong> ENDURE runs the workout on your smart trainer in ERG mode. For outdoor rides the session for today and tomorrow appears on your Garmin or Wahoo.",
+            "<strong>No test needed:</strong> FTP and VO2max are estimated from the rides you do, so your power targets stay current while your form improves.",
+            "<strong>After every ride:</strong> the coach reviews what you rode, and the load forecast shows where your form is heading before the event."
+          ],
+          image: {
+            src: "/assets/coach/en/card-week.webp",
+            width: 800,
+            height: 465,
+            alt: "Week card in the ENDURE calendar with planned and completed load and the Plan with coach button"
+          }
+        },
+        {
+          title: "What if life gets in the way?",
+          body: "It will. A cold, a week of travel or a stretch of bad weather is part of every preparation. Tell the coach in chat what happened, and it redrafts the coming weeks from where you are now. A fixed plan would leave you with sessions you missed."
+        }
+      ],
+      ctaTitle: "Plan your training toward your event",
+      ctaBody: "Download ENDURE on iOS, Android or Windows, enter your event and let the coach draft your coming weeks. The first 14 days are free, without payment details.",
+      backToGuides: "All guides"
     }
   },
   de: {
@@ -571,6 +638,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "Hitzetraining mit dem CORE-Sensor: Heat Zones erklärt",
       seoDescription: "Wie Hitzetraining wirkt, was der CORE Körpertemperatur-Sensor misst, was Heat Zones sind und wie du Indoor-Hitzeeinheiten fährst, nativ integriert in ENDURE.",
       h1: "Hitzetraining mit dem CORE-Sensor: Heat Zones erklärt",
+      hero: {
+        src: "/assets/app/de/core_heat_screen.webp",
+        width: 1080,
+        height: 2400,
+        alt: "ENDURE Ride-Screen im ERG-Modus mit 246 W, Puls, Trittfrequenz und Körperkerntemperatur 37,4 °C in Heat Zone 3"
+      },
       datePublished: "2026-07-20",
       dateModified: "2026-07-20",
       directAnswer: "Hitzetraining heißt: fahren mit bewusst erhöhter Körperkerntemperatur (typischerweise um 38,5 °C), um Anpassungen wie mehr Plasmavolumen und bessere Kühlung auszulösen. Der CORE-Sensor misst die Kerntemperatur kontinuierlich, und Heat Zones machen daraus steuerbare Trainingsbereiche, so wie Wattzonen dein Training strukturieren.",
@@ -615,6 +688,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "FTP-Test & Wattzonen: testen und richtig berechnen",
       seoDescription: "Welchen FTP-Test du fahren solltest, wie du deine Wattzonen daraus berechnest und wie oft du nachtesten musst: ein praktischer Guide für Indoor-Training.",
       h1: "FTP-Test und Wattzonen: testen und berechnen",
+      hero: {
+        src: "/assets/app/de/ftp_detail.webp",
+        width: 720,
+        height: 1600,
+        alt: "FTP-Verlauf in ENDURE: 279 W, die Kurve über ein Jahr und die Fahrten, die den Wert bewegt haben"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-12-01",
       directAnswer: "Die FTP (Functional Threshold Power) ist die Leistung, die du etwa eine Stunde halten kannst, und die Zahl, aus der die meisten Trainingszonen berechnet werden. Übliche Feldtests sind ein 20-Minuten-Test mal 0,95, ein Rampentest bis zur Ausbelastung mal etwa 0,75 der besten Minute, oder eine laufend aus deinen Fahrtdaten modellierte Schätzung. Die Zonen werden dann als Prozentwerte davon gesetzt.",
@@ -667,6 +746,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "Zone-2-Training für Radsportler: wie viel, wie hart, warum",
       seoDescription: "Was Zone-2-Training ist, warum es wirkt, wie du erkennst, dass du wirklich drin bist, und wie du es indoor fährst, ohne nach oben zu driften.",
       h1: "Zone-2-Training: wie viel, wie hart und warum es wirkt",
+      hero: {
+        src: "/assets/app/de/time_in_zones.webp",
+        width: 1080,
+        height: 2400,
+        alt: "Wochenübersicht in ENDURE: 6 h 51 min in 6 Einheiten, pro Tag aufgeteilt nach Rad und Lauf"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-07-29",
       directAnswer: "Zone 2 ist gleichmäßiges Grundlagentraining unterhalb der ersten Laktatschwelle (LT1), etwa 56 bis 75 % der FTP. Es ist eine Intensität, die du stundenlang halten und dabei in vollen Sätzen sprechen kannst. Sie baut die aerobe Kapazität bei niedrigen Ermüdungskosten auf, weshalb die meisten Ausdauerprogramme den Großteil des Wochenvolumens dort platzieren.",
@@ -742,6 +827,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: "Sweet Spot vs. polarisiertes Training: was passt zu dir?",
       seoDescription: "Sweet Spot, polarisiertes und pyramidales Training im Vergleich: was jedes Modell verlangt, was die Studien stützen und wie du nach deinen Stunden entscheidest.",
       h1: "Sweet Spot vs. polarisiertes Training: welches Modell passt?",
+      hero: {
+        src: "/assets/app/de/ride_screen.webp",
+        width: 900,
+        height: 2000,
+        alt: "ENDURE Ride-Screen im ERG-Modus: Sweet-Spot-Intervall 4 von 8 bei 245 W Ziel, mit Leistung, Puls und Workout-Profil"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-07-27",
       directAnswer: "Sweet-Spot-Training bündelt die Arbeit knapp unter der Schwelle, bei etwa 88-94 % der FTP, um in wenigen Stunden viel Trainingsreiz zu sammeln. Polarisiertes Training teilt die Woche in überwiegend lockeres Fahren unter LT1 und einen kleinen Anteil wirklich harter Arbeit über LT2. Die Mitte wird bewusst ausgelassen. Sweet Spot passt zu knapper Zeit, polarisiert zu hohem Volumen.",
@@ -786,6 +877,12 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       seoTitle: ".ZWO, .MRC und .ERG: Workout-Dateien erklärt und importieren",
       seoDescription: "Was in .ZWO-, .MRC- und .ERG-Workout-Dateien steckt, wie sie sich unterscheiden und wie du sie in ENDURE importierst und im ERG-Modus fährst.",
       h1: ".ZWO, .MRC und .ERG: Workout-Dateien erklärt",
+      hero: {
+        src: "/assets/app/de/workout_library.webp",
+        width: 1080,
+        height: 2364,
+        alt: "Workout-Bibliothek in ENDURE mit Filtern nach Trainingsziel und jedem Workout als Leistungsprofil"
+      },
       datePublished: "2026-07-27",
       dateModified: "2026-07-27",
       directAnswer: "Eine Workout-Datei ist eine Liste von Intervallen mit je einem Ziel. .ZWO ist Zwifts XML-Format und gibt Ziele als Prozent der FTP an; .MRC und .ERG sind ältere Klartext-Formate, wobei .MRC Prozentwerte und .ERG absolute Watt verwendet. ENDURE importiert alle drei und fährt sie im ERG-Modus.",
@@ -824,87 +921,101 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
       ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: .ZWO-, .MRC- und .ERG-Dateien importieren und im ERG-Modus auf jedem FTMS-Smart-Trainer fahren.",
       backToGuides: "Alle Guides"
     },
-    'cycling-marathon-training': {
-      seoTitle: "Radmarathon 2027: Termine, Strecken & Training | Ötztaler & Co.",
-      seoDescription: "14 Radmarathons in Österreich und den Alpen 2027 mit Termin, Strecke und Anmeldung, was sie verlangen und wie ein KI-Coach dein Training bis zum Event plant.",
-      h1: "Radmarathon-Training: 14 Events für 2027 und wie du dich vorbereitest",
-      datePublished: "2026-12-07",
-      dateModified: "2026-12-07",
-      directAnswer: "Ein Radmarathon entscheidet sich an langen Anstiegen, die du Stunden nach dem Start mit gleichmäßiger Leistung fährst. Die Vorbereitung besteht aus Grundlagenausdauer, langen Belastungen knapp unter der Schwelle und geübter Renneinteilung samt Verpflegung. Such dir dein Event früh aus, denn mehrere große werden verlost oder sind Monate vorher ausverkauft. Dann trainierst du auf das Datum hin. In ENDURE trägst du das Event ein, und der KI-Coach plant dein Training bis dorthin.",
-      events: {
-        title: "Welche Radmarathons lohnen sich 2027?",
-        intro: "Vierzehn Events in Österreich und den angrenzenden Alpen, nach Datum geordnet. Termine, Strecken und Anmeldestand stammen von den Veranstaltern und wurden am 7. Dezember 2026 geprüft. Schau vor einer Buchung auf die Seite des Veranstalters.",
-        colEvent: "Event",
-        colDate: "Termin 2027",
-        colRoute: "Strecken",
-        colClimbs: "Anstiege",
-        colRegistration: "Anmeldung",
-        rows: [
-          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", date: "25. April", route: "Rund 125 km um den See, flach. Zeitfahren am Vortag", climbs: "Keine", registration: "Offen" },
-          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", date: "6. Juni", route: "28,9 km, 1.815 hm zur Edelweißspitze oder 27,3 km, 1.672 hm zum Fuscher Törl", climbs: "Großglockner Hochalpenstraße, für Autos gesperrt", registration: "Öffnet am 10. Dezember 2026" },
-          { name: "Dolomitenradrundfahrt und SuperGiroDolomiti", place: "Lienz, Osttirol", url: "https://www.dolomitensport.at/", date: "13. Juni", route: "112 km, 1.870 hm oder 218 km, 5.060 hm", climbs: "Gailbergsattel, Kartitscher Sattel. Der SuperGiro endet am Monte Zoncolan", registration: "Offen" },
-          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Oberösterreich", url: "https://www.mondsee-radmarathon.com/", date: "20. Juni", route: "200 km, 2.600 hm. Auch 140 km und 75 km", climbs: "Wellig, kein großer Pass", registration: "2027 ausverkauft. Startplatzbörse für Mai geplant" },
-          { name: "Dreiländergiro", place: "Nauders, Tirol", url: "https://www.dreilaendergiro.at/", date: "27. Juni", route: "168 km, 3.600 hm oder 120 km, 3.000 hm", climbs: "Reschenpass, Stilfser Joch, Umbrail. Die lange Runde zusätzlich Ofenpass", registration: "Früh ausverkauft" },
-          { name: "Maratona dles Dolomites", place: "Alta Badia, Südtirol", url: "https://www.maratona.it/de/", date: "4. Juli", route: "138 km, 4.230 hm. Auch 106 km und 55 km", climbs: "Campolongo, Pordoi, Sella, Grödner Joch. Die lange Runde zusätzlich Giau, Falzarego und Valparola", registration: "Verlosung, für 2027 gezogen. Charity-Plätze am 18. März" },
-          { name: "Wachau Radmarathon", place: "Mautern, Niederösterreich", url: "https://www.wachau-radmarathon.at/", date: "18. Juli", route: "202 km, 3.129 hm. Auch 105 km und 53 km", climbs: "Seiberer, Jauerling, Maria Langegg", registration: "Offen" },
-          { name: "Rad am Ring", place: "Nürburgring, Deutschland", url: "https://www.radamring.de/", date: "23. bis 25. Juli", route: "24-Stunden-Rennen, 75-km-Rennen und 22 km Zeitfahren auf der Nordschleife", climbs: "Die Anstiege der Nordschleife, Runde für Runde", registration: "Offen. Die 24-Stunden-Plätze sind zuerst weg" },
-          { name: "Arlberg Giro", place: "St. Anton, Tirol", url: "https://www.arlberg-giro.com/", date: "1. August", route: "150 km, rund 2.500 hm", climbs: "Arlbergpass, Silvretta Hochalpenstraße", registration: "2027 ausverkauft" },
-          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tirol", url: "https://www.kufsteinerland-radmarathon.at/", date: "22. August", route: "120 km, 1.800 hm. Auch 95 km und 48 km", climbs: "Hinterthiersee, Brandenberg", registration: "Offen" },
-          { name: "Ötztaler Radmarathon", place: "Sölden, Tirol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", date: "29. August", route: "227 km, 5.500 hm", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch", registration: "Verlosung. Für 2026 lief die Anmeldung vom 1. bis 31. Jänner, gezogen wurde Mitte Februar" },
-          { name: "Alpenbrevet", place: "Andermatt, Schweiz", url: "https://www.alpenbrevet.ch/", date: "4. September", route: "Vier Strecken von 64 km, 2.100 hm bis 267 km, 6.800 hm", climbs: "Zwei bis fünf Pässe aus Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten und Grimsel", registration: "Noch nicht offen. Zuletzt binnen Tagen ausverkauft" },
-          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tirol", url: "https://www.echtsteil.at/", date: "5. September", route: "216 km, 4.400 hm", climbs: "Pass Thurn, Gerlospass, Ziel am Kitzbüheler Horn", registration: "Offen, 1.800 Plätze" },
-          { name: "King of the Lake", place: "Attersee, Oberösterreich", url: "https://www.kotl.at/", date: "Voraussichtlich 18. September", route: "47,2 km Zeitfahren um den See auf gesperrter Straße", climbs: "Keine", registration: "Verlosung. Für 2026 lief die Anmeldung im April" }
-        ]
-      },
-      sections: [
-        {
-          title: "Wann musst du dich anmelden?",
-          body: "Früher, als die meisten denken. Für den Ötztaler bewerben sich rund 25.000 Leute um 4.000 Startplätze, die verlost werden, und die Maratona dles Dolomites hat ihre Plätze für 2027 schon im November gezogen. Arlberg Giro und Mondsee Radmarathon sind für 2027 bereits ausverkauft, das Alpenbrevet war zuletzt binnen Tagen voll. Klappt es mit dem Wunsch-Event nicht, nehmen Kufsteinerland, Wachau und Kitzbüheler Radmarathon, die Dolomitenradrundfahrt und der Glocknerkönig Anmeldungen ohne Verlosung."
-        },
-        {
-          title: "Was verlangt ein Radmarathon von dir?",
-          body: "Zeit im Sattel und gleichmäßiges Klettern. Beim Ötztaler beginnt der letzte Pass, das Timmelsjoch, wenn du schon drei andere in den Beinen hast. Die meisten scheitern dort daran, dass sie spät am Tag keine moderate Leistung mehr halten können. Eine hohe Fünf-Minuten-Leistung hilft wenig. Auf drei Dinge kommt es an.",
-          bullets: [
-            "<strong>Grundlagenausdauer:</strong> lange, lockere Ausfahrten sind die Basis. Sie heben die Leistung, die du über Stunden halten kannst, und du kannst Tag für Tag wieder trainieren.",
-            "<strong>Lange Belastungen unter der Schwelle:</strong> ein Pass dauert ein bis zwei Stunden. Sweet-Spot- und Tempo-Intervalle, die mit der Zeit länger werden, bereiten darauf besser vor als kurze, harte Wiederholungen.",
-            "<strong>Verpflegung und Einteilung:</strong> Essen und Trinken am Rad muss man üben, genauso wie das Zurückhalten am ersten Anstieg. Mach beides auf deinen langen Ausfahrten, lange vor dem Event."
-          ]
-        },
-        {
-          title: "Wie trainierst du lange Anstiege ohne Berge vor der Tür?",
-          body: "Am Smart Trainer. Im ERG-Modus hält der Trainer die Zielleistung, solange das Intervall dauert. Das entspricht genau der Belastung eines langen Passes: gleichmäßiger Druck ohne Abfahrt zum Erholen. Zwei oder drei solche Einheiten pro Woche über den Winter bauen die Kletterausdauer auf, die flache Straßen nicht hergeben. Die langen Ausfahrten kommen draußen dazu, sobald das Wetter es zulässt."
-        },
-        {
-          title: "Wie teilst du dir einen Pass ein?",
-          body: "Nach Watt, und indem du vorher weißt, wie lange du für den Anstieg brauchst. Unser kostenloser Bergrechner rechnet das aus deinem Gewicht und der Leistung aus, die du halten kannst. Einige Anstiege der Events oben sind schon hinterlegt.",
-          bullets: [
-            "<a href=\"/de/calculators/climb-time/?c=kuehtai-oetz\" class=\"text-accent font-semibold hover:underline\">Kühtai ab Oetz</a>, der erste Pass des Ötztalers",
-            "<a href=\"/de/calculators/climb-time/?c=jaufenpass-sterzing\" class=\"text-accent font-semibold hover:underline\">Jaufenpass ab Sterzing</a> und <a href=\"/de/calculators/climb-time/?c=timmelsjoch-st-leonhard\" class=\"text-accent font-semibold hover:underline\">Timmelsjoch ab St. Leonhard</a>, die letzten beiden",
-            "<a href=\"/de/calculators/climb-time/?c=grossglockner-fuscher-toerl-bruck\" class=\"text-accent font-semibold hover:underline\">Fuscher Törl ab Bruck</a>, der Glocknerkönig",
-            "<a href=\"/de/calculators/climb-time/?c=stelvio-prato\" class=\"text-accent font-semibold hover:underline\">Stilfser Joch ab Prad</a>, der Hauptanstieg des Dreiländergiro",
-            "<a href=\"/de/calculators/climb-time/?c=kitzbueheler-horn\" class=\"text-accent font-semibold hover:underline\">Kitzbüheler Horn</a>, das Ziel des Kitzbüheler Radmarathons",
-            "<a href=\"/de/calculators/climb-time/?c=giau-selva-di-cadore\" class=\"text-accent font-semibold hover:underline\">Passo Giau ab Selva di Cadore</a>, der härteste Anstieg der Maratona"
-          ]
-        },
-        {
-          title: "Wie plant der ENDURE-Coach auf dein Event hin?",
-          body: "Du trägst das Event mit Datum ein und wie wichtig es dir ist. Der KI-Coach plant dann aus deinen letzten Fahrten und deiner Trainingsbelastung auf dieses Datum hin und begründet jede Einheit in klaren Worten.",
-          bullets: [
-            "<strong>Mit Coach planen:</strong> ein Tipp, und der Coach entwirft die kommenden Wochen in deinem Kalender, passend zu den Tagen und Stunden, an denen du fahren kannst. Du änderst den Entwurf im Chat und übernimmst ihn.",
-            "<strong>Jeden Morgen:</strong> ein kurzer Check-in, wie es dir geht. Sind die Beine müde oder war die Nacht schlecht, schlägt der Coach bei Bedarf eine Änderung für die heutige Einheit vor.",
-            "<strong>Drinnen und draußen:</strong> ENDURE fährt das Workout im ERG-Modus auf deinem Smart Trainer. Für Ausfahrten erscheint die Einheit für heute und morgen auf deinem Garmin oder Wahoo.",
-            "<strong>Ohne Test:</strong> FTP und VO2max werden aus deinen Fahrten geschätzt. So bleiben deine Wattvorgaben aktuell, während die Form steigt.",
-            "<strong>Nach jeder Fahrt:</strong> der Coach wertet aus, was du gefahren bist, und die Belastungsprognose zeigt, wohin sich deine Form bis zum Event entwickelt."
-          ]
-        },
-        {
-          title: "Und wenn etwas dazwischenkommt?",
-          body: "Das passiert in jeder Vorbereitung: eine Erkältung, eine Woche auf Dienstreise, eine Schlechtwetterphase. Sag dem Coach im Chat, was los war, und er entwirft die kommenden Wochen neu, ausgehend von deinem jetzigen Stand. Ein starrer Plan ließe dich mit den verpassten Einheiten zurück."
-        }
-      ],
-      ctaTitle: "Plane dein Training bis zu deinem Event",
-      ctaBody: "Lade ENDURE für iOS, Android oder Windows, trag dein Event ein und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage sind gratis, ohne Zahlungsdaten.",
-      backToGuides: "Alle Guides"
+    'cycling-marathon-training': {
+      seoTitle: "Radmarathon 2027: Termine, Strecken & Training | Ötztaler & Co.",
+      seoDescription: "14 Radmarathons in Österreich und den Alpen 2027 mit Termin, Strecke und Anmeldung, was sie verlangen und wie ein KI-Coach dein Training bis zum Event plant.",
+      h1: "Radmarathon 2027: 14 Events und das Training dafür",
+      hero: {
+        src: "/assets/press/key-visual-rider-road.webp",
+        width: 1600,
+        height: 900,
+        alt: "Rennradfahrer allein auf einer freien Landstraße unter weitem Himmel"
+      },
+      heroNote: "Trag dein Event ein, und der KI-Coach plant dein Training bis dorthin. 14 Tage gratis, ohne Zahlungsdaten.",
+      datePublished: "2026-12-07",
+      dateModified: "2026-12-07",
+      directAnswer: "Ein Radmarathon entscheidet sich an langen Anstiegen, die du Stunden nach dem Start mit gleichmäßiger Leistung fährst. Die Vorbereitung besteht aus Grundlagenausdauer, langen Belastungen knapp unter der Schwelle und geübter Renneinteilung samt Verpflegung. Such dir dein Event früh aus, denn mehrere große werden verlost oder sind Monate vorher ausverkauft. Dann trainierst du auf das Datum hin. In ENDURE trägst du das Event ein, und der KI-Coach plant dein Training bis dorthin.",
+      events: {
+        title: "Welche Radmarathons lohnen sich 2027?",
+        intro: "Vierzehn Events in Österreich und den angrenzenden Alpen, nach Datum geordnet, jeweils mit der längsten Strecke. Termine und Anmeldestand stammen von den Veranstaltern und wurden am 7. Dezember 2026 geprüft. Schau vor einer Buchung auf die Seite des Veranstalters.",
+        filterLabel: "Nach Anmeldung filtern",
+        filterAll: "Alle",
+        tentative: "voraussichtlich",
+        climbsLabel: "Anstiege",
+        status: { open: "Anmeldung offen", soon: "Noch nicht offen", lottery: "Verlosung", soldout: "Ausverkauft" },
+        rows: [
+          { name: "Neusiedler See Radmarathon", place: "Mörbisch, Burgenland", url: "https://www.neusiedlersee-radmarathon.com/", iso: "2027-04-25", date: "25. April 2027", day: "25", month: "APR", status: 'open', distance: "125 km", detail: "Flach um den See. Zeitfahren am Vortag" },
+          { name: "Glocknerkönig", place: "Bruck, Salzburg", url: "https://www.glocknerkoenig.com/", iso: "2027-06-06", date: "6. Juni 2027", day: "6", month: "JUN", status: 'soon', distance: "28,9 km", gain: "1.815 hm", detail: "Zur Edelweißspitze. Bis zum Fuscher Törl 27,3 km, 1.672 hm", climbs: "Großglockner Hochalpenstraße, für Autos gesperrt", note: "Ab 10. Dezember 2026" },
+          { name: "Dolomitenradrundfahrt", place: "Lienz, Osttirol", url: "https://www.dolomitensport.at/", iso: "2027-06-13", date: "13. Juni 2027", day: "13", month: "JUN", status: 'open', distance: "218 km", gain: "5.060 hm", detail: "Der SuperGiroDolomiti. Die klassische Runde hat 112 km, 1.870 hm", climbs: "Gailbergsattel, Kartitscher Sattel. Der SuperGiro endet am Monte Zoncolan" },
+          { name: "Mondsee 5-Seen Radmarathon", place: "Mondsee, Oberösterreich", url: "https://www.mondsee-radmarathon.com/", iso: "2027-06-20", date: "20. Juni 2027", day: "20", month: "JUN", status: 'soldout', distance: "200 km", gain: "2.600 hm", detail: "Auch 140 km und 75 km", climbs: "Wellig, kein großer Pass", note: "Startplatzbörse für Mai geplant" },
+          { name: "Dreiländergiro", place: "Nauders, Tirol", url: "https://www.dreilaendergiro.at/", iso: "2027-06-27", date: "27. Juni 2027", day: "27", month: "JUN", status: 'soon', distance: "168 km", gain: "3.600 hm", detail: "Auch 120 km, 3.000 hm", climbs: "Reschenpass, Stilfser Joch, Umbrail. Die lange Runde zusätzlich Ofenpass", note: "Zuletzt früh ausverkauft" },
+          { name: "Maratona dles Dolomites", place: "Alta Badia, Südtirol", url: "https://www.maratona.it/de/", iso: "2027-07-04", date: "4. Juli 2027", day: "4", month: "JUL", status: 'lottery', distance: "138 km", gain: "4.230 hm", detail: "Auch 106 km und 55 km", climbs: "Campolongo, Pordoi, Sella, Grödner Joch. Die lange Runde zusätzlich Giau, Falzarego und Valparola", note: "Für 2027 gezogen. Charity-Plätze am 18. März" },
+          { name: "Wachau Radmarathon", place: "Mautern, Niederösterreich", url: "https://www.wachau-radmarathon.at/", iso: "2027-07-18", date: "18. Juli 2027", day: "18", month: "JUL", status: 'open', distance: "202 km", gain: "3.129 hm", detail: "Auch 105 km und 53 km", climbs: "Seiberer, Jauerling, Maria Langegg" },
+          { name: "Rad am Ring", place: "Nürburgring, Deutschland", url: "https://www.radamring.de/", iso: "2027-07-23", date: "23. bis 25. Juli 2027", day: "23-25", month: "JUL", status: 'open', distance: "24 h", detail: "24-Stunden-Rennen auf der Nordschleife. Auch 75-km-Rennen und 22 km Zeitfahren", climbs: "Die Anstiege der Nordschleife, Runde für Runde", note: "Die 24-Stunden-Plätze sind zuerst weg" },
+          { name: "Arlberg Giro", place: "St. Anton, Tirol", url: "https://www.arlberg-giro.com/", iso: "2027-08-01", date: "1. August 2027", day: "1", month: "AUG", status: 'soldout', distance: "150 km", gain: "2.500 hm", climbs: "Arlbergpass, Silvretta Hochalpenstraße" },
+          { name: "Kufsteinerland Radmarathon", place: "Kufstein, Tirol", url: "https://www.kufsteinerland-radmarathon.at/", iso: "2027-08-22", date: "22. August 2027", day: "22", month: "AUG", status: 'open', distance: "120 km", gain: "1.800 hm", detail: "Auch 95 km und 48 km", climbs: "Hinterthiersee, Brandenberg" },
+          { name: "Ötztaler Radmarathon", place: "Sölden, Tirol", url: "https://www.soelden.com/de/events-freizeittipps/events/oetztaler-radmarathon", iso: "2027-08-29", date: "29. August 2027", day: "29", month: "AUG", status: 'lottery', distance: "227 km", gain: "5.500 hm", climbs: "Kühtai, Brenner, Jaufenpass, Timmelsjoch", note: "Für 2026 lief die Anmeldung im Jänner, gezogen wurde Mitte Februar" },
+          { name: "Alpenbrevet", place: "Andermatt, Schweiz", url: "https://www.alpenbrevet.ch/", iso: "2027-09-04", date: "4. September 2027", day: "4", month: "SEP", status: 'soon', distance: "267 km", gain: "6.800 hm", detail: "Vier Strecken. Die kürzeste hat 64 km, 2.100 hm", climbs: "Zwei bis fünf Pässe aus Gotthard, Nufenen, Furka, Lukmanier, Oberalp, Susten und Grimsel", note: "Zuletzt binnen Tagen ausverkauft" },
+          { name: "Kitzbüheler Radmarathon", place: "Kitzbühel, Tirol", url: "https://www.echtsteil.at/", iso: "2027-09-05", date: "5. September 2027", day: "5", month: "SEP", status: 'open', distance: "216 km", gain: "4.400 hm", climbs: "Pass Thurn, Gerlospass, Ziel am Kitzbüheler Horn", note: "1.800 Plätze" },
+          { name: "King of the Lake", place: "Attersee, Oberösterreich", url: "https://www.kotl.at/", date: "Voraussichtlich 18. September 2027", day: "18", month: "SEP", tentative: true, status: 'lottery', distance: "47,2 km", detail: "Zeitfahren um den See auf gesperrter Straße", note: "Für 2026 lief die Anmeldung im April" }
+        ]
+      },
+      sections: [
+        {
+          title: "Wann musst du dich anmelden?",
+          body: "Früher, als die meisten denken. Für den Ötztaler bewerben sich rund 25.000 Leute um 4.000 Startplätze, die verlost werden, und die Maratona dles Dolomites hat ihre Plätze für 2027 schon im November gezogen. Arlberg Giro und Mondsee Radmarathon sind für 2027 bereits ausverkauft, das Alpenbrevet war zuletzt binnen Tagen voll. Klappt es mit dem Wunsch-Event nicht, nehmen Kufsteinerland, Wachau und Kitzbüheler Radmarathon, die Dolomitenradrundfahrt und der Glocknerkönig Anmeldungen ohne Verlosung."
+        },
+        {
+          title: "Was verlangt ein Radmarathon von dir?",
+          body: "Zeit im Sattel und gleichmäßiges Klettern. Beim Ötztaler beginnt der letzte Pass, das Timmelsjoch, wenn du schon drei andere in den Beinen hast. Die meisten scheitern dort daran, dass sie spät am Tag keine moderate Leistung mehr halten können. Eine hohe Fünf-Minuten-Leistung hilft wenig. Auf drei Dinge kommt es an.",
+          bullets: [
+            "<strong>Grundlagenausdauer:</strong> lange, lockere Ausfahrten sind die Basis. Sie heben die Leistung, die du über Stunden halten kannst, und du kannst Tag für Tag wieder trainieren.",
+            "<strong>Lange Belastungen unter der Schwelle:</strong> ein Pass dauert ein bis zwei Stunden. Sweet-Spot- und Tempo-Intervalle, die mit der Zeit länger werden, bereiten darauf besser vor als kurze, harte Wiederholungen.",
+            "<strong>Verpflegung und Einteilung:</strong> Essen und Trinken am Rad muss man üben, genauso wie das Zurückhalten am ersten Anstieg. Mach beides auf deinen langen Ausfahrten, lange vor dem Event."
+          ]
+        },
+        {
+          title: "Wie trainierst du lange Anstiege ohne Berge vor der Tür?",
+          body: "Am Smart Trainer. Im ERG-Modus hält der Trainer die Zielleistung, solange das Intervall dauert. Das entspricht genau der Belastung eines langen Passes: gleichmäßiger Druck ohne Abfahrt zum Erholen. Zwei oder drei solche Einheiten pro Woche über den Winter bauen die Kletterausdauer auf, die flache Straßen nicht hergeben. Die langen Ausfahrten kommen draußen dazu, sobald das Wetter es zulässt."
+        },
+        {
+          title: "Wie teilst du dir einen Pass ein?",
+          body: "Nach Watt, und indem du vorher weißt, wie lange du für den Anstieg brauchst. Unser kostenloser Bergrechner rechnet das aus deinem Gewicht und der Leistung aus, die du halten kannst. Sieben Anstiege der Events oben sind schon hinterlegt. Tipp einen an, und der Rechner öffnet sich damit.",
+          climbs: [
+            { slug: 'kuehtai-oetz', note: "Der erste Pass des Ötztalers" },
+            { slug: 'jaufenpass-sterzing', note: "Der dritte Pass des Ötztalers" },
+            { slug: 'timmelsjoch-st-leonhard', note: "Der letzte Pass des Ötztalers" },
+            { slug: 'grossglockner-fuscher-toerl-bruck', note: "Der Glocknerkönig" },
+            { slug: 'stelvio-prato', note: "Der Hauptanstieg des Dreiländergiro" },
+            { slug: 'kitzbueheler-horn', note: "Das Ziel des Kitzbüheler Radmarathons" },
+            { slug: 'giau-selva-di-cadore', note: "Der härteste Anstieg der Maratona" }
+          ]
+        },
+        {
+          title: "Wie plant der ENDURE-Coach auf dein Event hin?",
+          body: "Du trägst das Event mit Datum ein und wie wichtig es dir ist. Der KI-Coach plant dann aus deinen letzten Fahrten und deiner Trainingsbelastung auf dieses Datum hin und begründet jede Einheit in klaren Worten.",
+          bullets: [
+            "<strong>Mit Coach planen:</strong> ein Tipp, und der Coach entwirft die kommenden Wochen in deinem Kalender, passend zu den Tagen und Stunden, an denen du fahren kannst. Du änderst den Entwurf im Chat und übernimmst ihn.",
+            "<strong>Jeden Morgen:</strong> ein kurzer Check-in, wie es dir geht. Sind die Beine müde oder war die Nacht schlecht, schlägt der Coach bei Bedarf eine Änderung für die heutige Einheit vor.",
+            "<strong>Drinnen und draußen:</strong> ENDURE fährt das Workout im ERG-Modus auf deinem Smart Trainer. Für Ausfahrten erscheint die Einheit für heute und morgen auf deinem Garmin oder Wahoo.",
+            "<strong>Ohne Test:</strong> FTP und VO2max werden aus deinen Fahrten geschätzt. So bleiben deine Wattvorgaben aktuell, während die Form steigt.",
+            "<strong>Nach jeder Fahrt:</strong> der Coach wertet aus, was du gefahren bist, und die Belastungsprognose zeigt, wohin sich deine Form bis zum Event entwickelt."
+          ],
+          image: {
+            src: "/assets/coach/de/card-week.webp",
+            width: 800,
+            height: 465,
+            alt: "Wochenkarte im ENDURE-Kalender mit geplanter und absolvierter Belastung und dem Button Mit Coach planen"
+          }
+        },
+        {
+          title: "Und wenn etwas dazwischenkommt?",
+          body: "Das passiert in jeder Vorbereitung: eine Erkältung, eine Woche auf Dienstreise, eine Schlechtwetterphase. Sag dem Coach im Chat, was los war, und er entwirft die kommenden Wochen neu, ausgehend von deinem jetzigen Stand. Ein starrer Plan ließe dich mit den verpassten Einheiten zurück."
+        }
+      ],
+      ctaTitle: "Plane dein Training bis zu deinem Event",
+      ctaBody: "Lade ENDURE für iOS, Android oder Windows, trag dein Event ein und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage sind gratis, ohne Zahlungsdaten.",
+      backToGuides: "Alle Guides"
     }
   }
 };

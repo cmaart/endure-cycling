@@ -94,6 +94,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'ENDURE has an AI cycling coach that plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. Change it in chat. iOS, Android, Windows.',
       breadcrumb: 'AI coach',
       h1: 'An AI cycling coach that plans your day from your own rides',
+      hero: {
+        src: "/assets/coach/en/today.webp",
+        width: 720,
+        height: 1600,
+        alt: "Today screen in ENDURE: recovery 78, the morning check-in and the coach's session for today with its reason"
+      },
       subtitle: 'Morning check-in, one recommended workout, the reason behind it. Change it in a chat.',
       directAnswer:
         'ENDURE has a built-in AI coach. Every morning it reads your recent rides, your training load and a short check-in, then puts one workout for today on your Today screen, with an easier and a harder alternative and the reason for the pick. If the day changes, you tell the coach in a chat and it proposes something else. After the ride it reviews what happened. On request the coach also plans the coming weeks in your calendar, aimed at your goal event, and you apply each draft yourself. It never lays out a fixed plan for months ahead.',
@@ -393,6 +399,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'ENDURE is the first cycling app that logs lactate readings during or after a ride and estimates LT1 and LT2, with a confidence tunnel around the curve.',
       breadcrumb: 'Lactate LT1 & LT2',
       h1: 'The lactate app that turns readings into thresholds',
+      hero: {
+        src: "/assets/lactate/lactate-curve.webp",
+        width: 1031,
+        height: 834,
+        alt: "ENDURE lactate curve fitted through logged readings, with LT1 at 252 W, LT2 at 295 W and a confidence tunnel"
+      },
       subtitle: 'Log in-ride or afterwards. LT1 and LT2 are estimated for you.',
       directAnswer:
         'ENDURE lets you enter lactate readings while you are still on the bike (or add them later from your ride history) and fits a curve through them to estimate LT1 and LT2 automatically, including a confidence tunnel that shows how well-supported the estimate is. It is the first cycling app to do this inside the ride itself.',
@@ -455,6 +467,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'ENDURE is the first indoor cycling app with native CORE sensor integration: pair over Bluetooth, see live heat zones while riding, analyse the trace afterwards.',
       breadcrumb: 'CORE heat zones',
       h1: 'Native CORE integration with live heat zones',
+      hero: {
+        src: "/assets/app/en/core_heat_screen.webp",
+        width: 1080,
+        height: 2400,
+        alt: "ENDURE ride screen in ERG mode with 246 W, heart rate, cadence and a core body temperature of 37.4 °C in heat zone 3"
+      },
       subtitle: 'Core body temperature as a training metric, not an afterthought.',
       directAnswer:
         'ENDURE pairs the CORE body temperature sensor natively over Bluetooth and shows your core temperature and current heat zone live on the ride screen. The full trace is recorded alongside power and heart rate, so a heat session can be steered while you ride and reviewed after it.',
@@ -512,6 +530,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'FTP and VO2max as trends, not single tests. ENDURE models both from your power and heart-rate data, indoor and Strava- or intervals.icu-synced outdoor rides.',
       breadcrumb: 'FTP & VO2max',
       h1: 'FTP and VO2max as trends, not one-off test results',
+      hero: {
+        src: "/assets/app/en/vo2max_detail.webp",
+        width: 1080,
+        height: 2400,
+        alt: "VO2max trend in ENDURE: 60.1, the curve over six months and the rides that moved the value"
+      },
       subtitle: 'Modelled continuously from the rides you already do.',
       directAnswer:
         'ENDURE models your FTP and VO2max from recorded power and heart-rate data across rides, so both appear as trends over weeks and months rather than as a number from a single all-out test. Indoor rides and Strava- or intervals.icu-synced outdoor rides feed the same picture.',
@@ -636,6 +660,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'ENDURE hat einen KI-Coach, der jeden Tag aus deinen Fahrten und einem Morgen-Check-in plant: ein Workout, zwei Alternativen, die Begründung. Im Chat änderbar. iOS, Android, Windows.',
       breadcrumb: 'KI-Coach',
       h1: 'Ein KI-Radcoach, der deinen Tag aus deinen eigenen Fahrten plant',
+      hero: {
+        src: "/assets/coach/de/today.webp",
+        width: 720,
+        height: 1600,
+        alt: "Heute-Screen in ENDURE: Erholung 78, Morgen-Check-in und die Einheit des Coaches für heute mit Begründung"
+      },
       subtitle: 'Morgen-Check-in, ein empfohlenes Workout, die Begründung dazu. Im Chat änderbar.',
       directAnswer:
         'ENDURE hat einen eingebauten KI-Coach. Jeden Morgen liest er deine letzten Fahrten, deine Trainingsbelastung und einen kurzen Check-in und legt ein Workout für heute auf deinen Heute-Screen, mit einer leichteren und einer härteren Alternative und der Begründung. Ändert sich der Tag, sagst du es dem Coach im Chat und er schlägt etwas anderes vor. Nach der Fahrt wertet er aus, was passiert ist. Auf Wunsch plant der Coach auch die kommenden Wochen in deinem Kalender, ausgerichtet auf dein Zielevent, und jeden Entwurf übernimmst du selbst. Einen starren Plan über Monate legt er nie an.',
@@ -935,6 +965,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'ENDURE ist die erste Cycling-App, die Laktatwerte während oder nach der Fahrt aufnimmt und LT1 und LT2 automatisch schätzt, mit Konfidenztunnel um die Kurve.',
       breadcrumb: 'Laktat LT1 & LT2',
       h1: 'Die Laktat-App, die aus Werten Schwellen macht',
+      hero: {
+        src: "/assets/lactate/lactate-curve.webp",
+        width: 1031,
+        height: 834,
+        alt: "Laktatkurve in ENDURE, durch eingetragene Messwerte gefittet, mit LT1 bei 252 W, LT2 bei 295 W und Konfidenztunnel"
+      },
       subtitle: 'Eintrag während oder nach der Fahrt. LT1 und LT2 kommen automatisch.',
       directAnswer:
         'In ENDURE trägst du Laktatwerte ein, während du noch auf dem Rad sitzt, oder ergänzt sie später aus der Fahrthistorie. Die App fittet eine Kurve durch deine Werte und schätzt LT1 und LT2 automatisch, inklusive Konfidenztunnel, der zeigt, wie belastbar die Schätzung ist. Als erste Cycling-App direkt in der Fahrt.',
@@ -997,6 +1033,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'ENDURE ist die erste Indoor-Cycling-App mit nativer CORE-Sensor-Integration: per Bluetooth koppeln, Live Heat Zones beim Fahren sehen, Verlauf danach auswerten.',
       breadcrumb: 'CORE Heat Zones',
       h1: 'Native CORE-Integration mit Live Heat Zones',
+      hero: {
+        src: "/assets/app/de/core_heat_screen.webp",
+        width: 1080,
+        height: 2400,
+        alt: "ENDURE Ride-Screen im ERG-Modus mit 246 W, Puls, Trittfrequenz und Körperkerntemperatur 37,4 °C in Heat Zone 3"
+      },
       subtitle: 'Körperkerntemperatur als Trainingsmetrik, nicht als Nebensache.',
       directAnswer:
         'ENDURE koppelt den CORE Körpertemperatur-Sensor nativ per Bluetooth und zeigt Kerntemperatur und aktuelle Heat Zone live am Ride-Screen. Der komplette Verlauf wird neben Watt und Herzfrequenz aufgezeichnet. Eine Hitzeeinheit lässt sich also während der Fahrt steuern und danach auswerten.',
@@ -1054,6 +1096,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         'FTP und VO2max als Trend statt Einzeltest. ENDURE modelliert beides aus Power- und Herzfrequenzdaten: indoor und Strava- oder intervals.icu-Outdoor-Fahrten.',
       breadcrumb: 'FTP & VO2max',
       h1: 'FTP und VO2max als Trend, nicht als einmaliges Testergebnis',
+      hero: {
+        src: "/assets/app/de/vo2max_detail.webp",
+        width: 1080,
+        height: 2400,
+        alt: "VO2max-Verlauf in ENDURE: 60,1, die Kurve über sechs Monate und die Fahrten, die den Wert bewegt haben"
+      },
       subtitle: 'Kontinuierlich modelliert aus den Fahrten, die du ohnehin machst.',
       directAnswer:
         'ENDURE modelliert FTP und VO2max aus deinen aufgezeichneten Power- und Herzfrequenzdaten über mehrere Fahrten. Beides erscheint dadurch als Trend über Wochen und Monate statt als Zahl aus einem einzelnen Alles-oder-nichts-Test. Indoor-Fahrten und per Strava oder intervals.icu synchronisierte Outdoor-Fahrten füttern dasselbe Bild.',
