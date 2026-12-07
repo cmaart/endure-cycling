@@ -5,6 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { englishOnlyRoutes } from './src/utils/paths';
 import { guides } from './src/i18n/guides';
 import { vsContent } from './src/i18n/vs';
+import { vsOverview } from './src/i18n/vsOverview';
 import { featurePages } from './src/i18n/features';
 import { calculatorPages } from './src/i18n/calculators';
 
@@ -20,6 +21,7 @@ const datedEntries = (map, prefix) =>
 const guideLastmod = new Map([
   ...datedEntries(guides, 'guides'),
   ...datedEntries(vsContent, 'vs'),
+  ...Object.entries(vsOverview).map(([lang, page]) => [pageUrl(lang, 'vs'), page.dateModified]),
   ...datedEntries(featurePages, 'features'),
   ...datedEntries(calculatorPages, 'calculators')
 ]);
