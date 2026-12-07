@@ -28,6 +28,7 @@ const vsLabels: Record<(typeof vsKeys)[number], string> = {
   trainingpeaks: t.vsTrainingpeaks,
   'ai-endurance': t.vsAiEndurance
 };
+const vsOverviewHref = localeHref(lang, '/vs');
 const vsLinks = vsKeys.map((key) => ({ href: localeHref(lang, `/vs/${key}`), label: vsLabels[key] }));
 
 // The legal pages exist in English only, so they never take the /de prefix.
@@ -138,6 +139,11 @@ const calculatorsHref = localeHref(lang, '/calculators');
           <li>
             <a href={guidesHref} class="text-slate-600 hover:text-accent transition-colors text-sm">
               {t.guides}
+            </a>
+          </li>
+          <li>
+            <a href={vsOverviewHref} class="text-slate-600 hover:text-accent transition-colors text-sm">
+              {t.vsOverview}
             </a>
           </li>
           {vsLinks.map((link) => (

@@ -535,6 +535,7 @@ export const translations = {
       ctaText: "Try ENDURE Premium free for 14 days. You don't enter any payment details and there is nothing to cancel.",
 
       linksTitle: "Links",
+      vsOverview: "App comparison",
       vsZwift: "Zwift alternative",
       vsTrainerroad: "TrainerRoad alternative",
       vsRouvy: "Rouvy alternative",
@@ -1137,6 +1138,7 @@ export const translations = {
       ctaText: "Teste ENDURE Premium 14 Tage kostenlos. Du gibst keine Zahlungsdaten an und musst nichts kündigen.",
 
       linksTitle: "Links",
+      vsOverview: "App-Vergleich",
       vsZwift: "Zwift Alternative",
       vsTrainerroad: "TrainerRoad Alternative",
       vsRouvy: "Rouvy Alternative",

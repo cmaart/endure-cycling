@@ -20,6 +20,7 @@ Full text of every product, comparison and guide page in one file: https://www.e
 
 ## Comparisons
 
+- [All comparisons in one table](https://www.endure-cycling.com/vs/): ENDURE next to ten other cycling training apps
 - [ENDURE vs Zwift](https://www.endure-cycling.com/vs/zwift/)
 - [ENDURE vs TrainerRoad](https://www.endure-cycling.com/vs/trainerroad/)
 - [ENDURE vs JOIN](https://www.endure-cycling.com/vs/join/)
