@@ -37,6 +37,7 @@ const guideCalculators: Partial<Record<GuideKey, CalculatorKey[]>> = {
   'sweet-spot-vs-polarized': ['power-zones'],
   'lactate-threshold-training': ['power-zones', 'heart-rate-zones'],
   'heat-training-core-sensor': ['heart-rate-zones'],
+  'cycling-marathon-training': ['climb-time', 'cycling-power', 'watts-per-kg'],
 };
 const calculators = (guideCalculators[guide] ?? []).map((k) => ({ href: localeHref(lang, `/calculators/${k}`), label: calculatorPages[lang][k].card.title }));
 
@@ -88,6 +89,45 @@ const articleSchema = {
       <p class="text-lg leading-relaxed font-medium bg-accent/[0.06] rounded-2xl px-6 py-5 mb-12">
         {t.directAnswer}
       </p>
+
+      {t.events && (
+        <section class="mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{t.events.title}</h2>
+          <p class="text-lg leading-relaxed mb-6">{t.events.intro}</p>
+          <!-- Five columns do not fit the text column: the table scrolls sideways and the event name stays put. -->
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full min-w-[58rem] text-left border-collapse text-sm">
+              <caption class="sr-only">{t.events.title}</caption>
+              <thead>
+                <tr class="bg-slate-100">
+                  <th scope="col" class="sticky left-0 z-10 bg-slate-100 py-3 px-4 w-44 font-bold text-slate-900">{t.events.colEvent}</th>
+                  <th scope="col" class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">{t.events.colDate}</th>
+                  <th scope="col" class="py-3 px-4 font-bold text-slate-900">{t.events.colRoute}</th>
+                  <th scope="col" class="py-3 px-4 font-bold text-slate-900">{t.events.colClimbs}</th>
+                  <th scope="col" class="py-3 px-4 font-bold text-slate-900">{t.events.colRegistration}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {t.events.rows.map((row, idx) => {
+                  const stripe = idx % 2 === 1 ? 'bg-slate-50' : 'bg-white';
+                  return (
+                    <tr class={stripe}>
+                      <th scope="row" class={`sticky left-0 z-10 ${stripe} py-3 px-4 align-top border-t border-slate-200`}>
+                        <a href={row.url} target="_blank" rel="noopener" class="font-semibold text-slate-900 underline decoration-slate-300 underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">{row.name}</a>
+                        <span class="block font-medium text-slate-500 mt-1">{row.place}</span>
+                      </th>
+                      <td class="py-3 px-4 align-top font-semibold text-slate-800 border-t border-slate-200 whitespace-nowrap">{row.date}</td>
+                      <td class="py-3 px-4 align-top font-medium text-slate-600 border-t border-slate-200">{row.route}</td>
+                      <td class="py-3 px-4 align-top font-medium text-slate-600 border-t border-slate-200">{row.climbs}</td>
+                      <td class="py-3 px-4 align-top font-medium text-slate-600 border-t border-slate-200">{row.registration}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       <div class="space-y-12">
         {t.sections.map((section, i) => (
