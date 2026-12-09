@@ -533,6 +533,21 @@ export const translations = {
         { file: "raw/en/05-ftp", caption: "FTP trend with the rides that moved the value" },
         { file: "raw/en/06-library", caption: "Workout library" }
       ],
+      tabletTitle: "Tablet",
+      tabletIntro: "The app on a tablet in landscape (2560 × 1600), without frame.",
+      tabletScreenshots: [
+        { file: "tablet/en/01-today", caption: "Today with the coach's note and the planned session", w: 2560, h: 1600 },
+        { file: "tablet/en/02-calendar", caption: "Month calendar with completed and planned sessions", w: 2560, h: 1600 },
+        { file: "tablet/en/03-planner", caption: "Week planner: the coach's draft next to the calendar", w: 2560, h: 1600 },
+        { file: "tablet/en/04-session", caption: "A planned session with its rating and workout profile", w: 2560, h: 1600 },
+        { file: "tablet/en/05-analysis", caption: "Deep analysis with the FTP trend", w: 2560, h: 1600 }
+      ],
+      desktopTitle: "Desktop",
+      desktopIntro: "ENDURE on Windows and as a web app in the browser.",
+      desktopScreenshots: [
+        { file: "desktop/en/01-windows-calendar", caption: "Windows app: calendar (1892 × 986)", w: 1892, h: 986 },
+        { file: "desktop/en/02-web-calendar", caption: "Web app in the browser: calendar (1920 × 1120)", w: 1920, h: 1120 }
+      ],
       assetsNote: "High-resolution originals and additional material are available on request.",
       contactTitle: "Press contact",
       contactBody: "Email us at info@endure-cycling.com. Journalists and reviewers get a full review account with every feature unlocked, usually the same day.",
@@ -1146,6 +1161,22 @@ export const translations = {
         { file: "raw/de/04-ride-review", caption: "Auswertung einer Fahrt durch den Coach" },
         { file: "raw/de/05-ftp", caption: "FTP-Verlauf mit den Fahrten, die den Wert bewegt haben" },
         { file: "raw/de/06-library", caption: "Workout-Bibliothek" }
+      ],
+      tabletTitle: "Tablet",
+      tabletIntro: "Die App auf dem Tablet im Querformat (2560 × 1600), ohne Rahmen.",
+      tabletScreenshots: [
+        { file: "tablet/de/01-today", caption: "Heute mit der Notiz des Coaches und der geplanten Einheit", w: 2560, h: 1600 },
+        { file: "tablet/de/02-calendar", caption: "Monatskalender mit absolvierten und geplanten Einheiten", w: 2560, h: 1600 },
+        { file: "tablet/de/03-planner", caption: "Wochenplaner: der Entwurf des Coaches neben dem Kalender", w: 2560, h: 1600 },
+        { file: "tablet/de/04-session", caption: "Eine geplante Einheit mit Bewertung und Workout-Profil", w: 2560, h: 1600 },
+        { file: "tablet/de/05-analysis", caption: "Detailanalyse mit dem FTP-Verlauf", w: 2560, h: 1600 },
+        { file: "tablet/de/06-library", caption: "Workout-Bibliothek mit Workout-Vorschau", w: 2560, h: 1600 }
+      ],
+      desktopTitle: "Desktop",
+      desktopIntro: "ENDURE unter Windows und als Web-App im Browser.",
+      desktopScreenshots: [
+        { file: "desktop/de/01-windows-calendar", caption: "Windows-App: Kalender (1892 × 986)", w: 1892, h: 986 },
+        { file: "desktop/de/02-web-calendar", caption: "Web-App im Browser: Kalender (1920 × 1120)", w: 1920, h: 1120 }
       ],
       assetsNote: "Hochauflösende Originale und weiteres Material stellen wir auf Anfrage gerne bereit.",
       contactTitle: "Pressekontakt",
