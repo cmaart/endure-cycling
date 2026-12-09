@@ -497,11 +497,11 @@ export const translations = {
       assetsTitle: "Logos, key visuals & screenshots",
       logosTitle: "Logos",
       logos: [
-        { label: "ENDURE lockup (black, transparent PNG)", href: "/assets/ENDURE_lockup_exact_icon_4k.png" },
-        { label: "ENDURE lockup (white, transparent PNG)", href: "/assets/ENDURE_lockup_exact_icon_4k_white_transparent.png" },
-        { label: "App icon (black, transparent PNG)", href: "/assets/ENDURE_E_icon_black_transparent_4k.png" },
-        { label: "App icon (white, transparent PNG)", href: "/assets/ENDURE_E_icon_white_transparent_4k.png" },
-        { label: "App icon (store, PNG)", href: "/assets/press/endure-app-icon.png" }
+        { label: "ENDURE lockup (black, transparent)", href: "/assets/ENDURE_lockup_exact_icon_4k.png", preview: "/assets/press/logos/ENDURE_lockup_exact_icon_4k.webp", dark: false },
+        { label: "ENDURE lockup (white, transparent)", href: "/assets/ENDURE_lockup_exact_icon_4k_white_transparent.png", preview: "/assets/press/logos/ENDURE_lockup_exact_icon_4k_white_transparent.webp", dark: true },
+        { label: "App icon (black, transparent)", href: "/assets/ENDURE_E_icon_black_transparent_4k.png", preview: "/assets/press/logos/ENDURE_E_icon_black_transparent_4k.webp", dark: false },
+        { label: "App icon (white, transparent)", href: "/assets/ENDURE_E_icon_white_transparent_4k.png", preview: "/assets/press/logos/ENDURE_E_icon_white_transparent_4k.webp", dark: true },
+        { label: "App icon (store)", href: "/assets/press/endure-app-icon.png", preview: "/assets/press/endure-app-icon.webp", dark: false }
       ],
       keyVisualsTitle: "Key visuals",
       keyVisualsIntro: "Landscape artwork for articles, social posts and store features. Preview below, full-resolution PNG on download.",
@@ -1111,11 +1111,11 @@ export const translations = {
       assetsTitle: "Logos, Key Visuals & Screenshots",
       logosTitle: "Logos",
       logos: [
-        { label: "ENDURE Lockup (schwarz, transparentes PNG)", href: "/assets/ENDURE_lockup_exact_icon_4k.png" },
-        { label: "ENDURE Lockup (weiß, transparentes PNG)", href: "/assets/ENDURE_lockup_exact_icon_4k_white_transparent.png" },
-        { label: "App-Icon (schwarz, transparentes PNG)", href: "/assets/ENDURE_E_icon_black_transparent_4k.png" },
-        { label: "App-Icon (weiß, transparentes PNG)", href: "/assets/ENDURE_E_icon_white_transparent_4k.png" },
-        { label: "App-Icon (Store, PNG)", href: "/assets/press/endure-app-icon.png" }
+        { label: "ENDURE Lockup (schwarz, transparent)", href: "/assets/ENDURE_lockup_exact_icon_4k.png", preview: "/assets/press/logos/ENDURE_lockup_exact_icon_4k.webp", dark: false },
+        { label: "ENDURE Lockup (weiß, transparent)", href: "/assets/ENDURE_lockup_exact_icon_4k_white_transparent.png", preview: "/assets/press/logos/ENDURE_lockup_exact_icon_4k_white_transparent.webp", dark: true },
+        { label: "App-Icon (schwarz, transparent)", href: "/assets/ENDURE_E_icon_black_transparent_4k.png", preview: "/assets/press/logos/ENDURE_E_icon_black_transparent_4k.webp", dark: false },
+        { label: "App-Icon (weiß, transparent)", href: "/assets/ENDURE_E_icon_white_transparent_4k.png", preview: "/assets/press/logos/ENDURE_E_icon_white_transparent_4k.webp", dark: true },
+        { label: "App-Icon (Store)", href: "/assets/press/endure-app-icon.png", preview: "/assets/press/endure-app-icon.webp", dark: false }
       ],
       keyVisualsTitle: "Key Visuals",
       keyVisualsIntro: "Querformat-Motive für Artikel, Social Posts und Store-Features. Vorschau unten, PNG in voller Auflösung zum Download.",
