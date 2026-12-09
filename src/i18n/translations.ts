@@ -493,6 +493,7 @@ export const translations = {
         }
       ],
       founderTitle: "About the founder",
+      founderPhotoAlt: "Christoph Martin, founder of ENDURE (1080 × 1080)",
       founderBody: "Christoph Martin is a software engineer and endurance athlete based in Austria. ENDURE is developed there, from the Bluetooth trainer control to the performance analytics. The app started from a simple frustration: indoor cycling apps were full of gimmicks, but thin on the honest analysis that actually makes riders faster.",
       assetsTitle: "Logos, key visuals & screenshots",
       logosTitle: "Logos",
@@ -1122,6 +1123,7 @@ export const translations = {
         }
       ],
       founderTitle: "Über den Gründer",
+      founderPhotoAlt: "Christoph Martin, Gründer von ENDURE (1080 × 1080)",
       founderBody: "Christoph Martin ist Softwareentwickler und Ausdauersportler aus Österreich. ENDURE wird dort entwickelt, von der Bluetooth-Trainersteuerung bis zur Leistungsanalyse. Die App entstand aus einem simplen Frust: Indoor-Cycling-Apps waren voller Spielereien, aber dünn bei der ehrlichen Analyse, die Sportler wirklich schneller macht.",
       assetsTitle: "Logos, Key Visuals & Screenshots",
       logosTitle: "Logos",
