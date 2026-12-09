@@ -461,30 +461,31 @@ export const translations = {
     },
     press: {
       seoTitle: "Press Kit | ENDURE Cycling",
-      seoDescription: "Press resources for ENDURE, the Austrian indoor cycling training app: fact sheet, story angles, founder bio, logos and screenshots.",
+      seoDescription: "Press resources for ENDURE, the Austrian cycling training app with an AI coach: fact sheet, story angles, founder bio, logos and screenshots.",
       headline: "Press Kit",
-      intro: "ENDURE is an indoor cycling app from Austria, built to compete with Zwift and TrainerRoad. Instead of a virtual world, it puts training and analysis first: it takes the rider's smart trainer through structured workouts, analyses every ride indoors and out, and tracks fitness from the rides they already do. ENDURE is available for iOS, Android and Windows, and as a web app in the browser.",
+      intro: "ENDURE is a cycling training app from Austria with an AI coach. The coach plans the training, and the app takes the smart trainer through each session and analyses every ride, indoors and out. FTP and VO2max are estimated from the rides people already do. ENDURE is available for iOS, Android and Windows, and as a web app in the browser.",
       factsTitle: "Fact sheet",
       facts: [
-        { label: "Product", value: "ENDURE, indoor cycling and training app" },
+        { label: "Product", value: "ENDURE, cycling training app with an AI coach and smart trainer control" },
         { label: "Origin", value: "Austria" },
-        { label: "Competes with", value: "Zwift, TrainerRoad" },
+        { label: "Competes with", value: "TrainerRoad, TrainingPeaks, JOIN" },
         { label: "Platforms", value: "iOS, Android & Windows, web app in the browser" },
+        { label: "Connects to", value: "Strava, Garmin, Wahoo, intervals.icu" },
         { label: "Pricing", value: "ENDURE Premium, {monthly} a month or {annual} a year. 14-day trial without payment details" },
         { label: "Founder", value: "Christoph Martin" },
         { label: "Website", value: "www.endure-cycling.com" },
         { label: "Contact", value: "info@endure-cycling.com" }
       ],
       anglesTitle: "Story angles",
-      anglesIntro: "Three areas where ENDURE differs from the established platforms. Each works as a standalone story:",
+      anglesIntro: "Three topics, each of which works as a standalone story:",
       angles: [
         {
-          title: "Training instead of a video game",
-          body: "Zwift sells a virtual world, TrainerRoad sells training plans. ENDURE puts the training itself first: a curated workout library that scales to the rider's FTP and a detailed analysis of every ride, indoors and out. On top sits an AI layer that suggests a session each day, reviews every workout and shows where the rider's untapped potential lies. ENDURE costs less than half of a Zwift subscription."
+          title: "An AI coach that plans the training",
+          body: "The rider sets the type of week and a load target, and the coach drafts the coming weeks around them, built toward a target event if there is one. Each session comes with the reason it was chosen. Changes go through chat: a rider who cannot train tomorrow says so, and the coach proposes how to move the sessions. Nothing changes in the calendar until the rider accepts it. Runs, swims and strength sessions sit in the same calendar."
         },
         {
-          title: "No more FTP tests",
-          body: "On Zwift and most other platforms riders still repeat ramp or 20-minute tests to keep their FTP current. ENDURE estimates FTP and VO2max continuously from normal rides, indoors and outdoors. Fitness changes with every ride, and the numbers follow without a test."
+          title: "FTP and VO2max from every ride",
+          body: "On many platforms riders still repeat ramp or 20-minute tests to keep their FTP current. ENDURE estimates FTP and VO2max continuously from normal rides, indoors and outdoors. Fitness changes with every ride, and the numbers follow without a test."
         },
         {
           title: "The technology between app and trainer",
@@ -505,22 +506,22 @@ export const translations = {
       keyVisualsTitle: "Key visuals",
       keyVisualsIntro: "Landscape artwork for articles, social posts and store features. Preview below, full-resolution PNG on download.",
       keyVisuals: [
-        { file: "key-visual-hero-en", caption: "Hero visual (English, 1920 × 1080): \"Stop doing FTP tests. Your rides are the test.\"" },
-        { file: "key-visual-hero-de", caption: "Hero visual (German, 1920 × 1080): \"Schluss mit FTP-Tests. Deine Fahrten sind der Test.\"" },
+        { file: "key-visual-hero-en", caption: "Hero visual (English, 1920 × 1080): \"Your cycling coach.\"" },
+        { file: "key-visual-hero-de", caption: "Hero visual (German, 1920 × 1080): \"Dein Coach fürs Radtraining.\"" },
         { file: "key-visual-rider-road", caption: "Rider on an open road, no text (2560 × 1440)" }
       ],
       screenshotsTitle: "Screenshots",
-      screenshotsIntro: "Store screenshots in full resolution (1290 × 2796). Click to open, download link below each image.",
+      screenshotsIntro: "Store screenshots in full resolution (1320 × 2868). Click to open, download link below each image.",
       downloadPng: "Download PNG",
       screenshots: [
-        { file: "01-ftp-engine", caption: "FTP Engine: FTP and VO2max estimated from normal rides instead of 20-minute tests" },
-        { file: "02-live-ride", caption: "Live ride: power targets, heart rate and core body temperature with heat zones" },
-        { file: "03-daily-readiness", caption: "Daily readiness: recovery, load balance and today's prescription" },
-        { file: "04-workout-library", caption: "Workout library: goal-based sessions, scaled to the current FTP" },
-        { file: "05-ride-analysis", caption: "Ride analysis: power, heart rate and pacing broken down" },
-        { file: "06-your-engine", caption: "KPI board: form, fitness and VO2max update after every session" },
-        { file: "07-ai-coach", caption: "AI coach that knows the full training history" },
-        { file: "08-calendar", caption: "One calendar: rides, runs and swims sync in from Strava and intervals.icu" }
+        { file: "screens/en/01-platform", caption: "Lead frame with the claim \"Your cycling & endurance platform.\"" },
+        { file: "screens/en/02-coach", caption: "AI coach: a session moved in chat, shown as a calendar change to accept or decline" },
+        { file: "screens/en/03-today", caption: "Today: recovery, load balance and week goal, the morning check-in and the planned session" },
+        { file: "screens/en/04-ftp", caption: "FTP: estimated continuously from normal rides, without a ramp test" },
+        { file: "screens/en/05-ride-review", caption: "Ride review: the coach rates execution and pacing of every ride" },
+        { file: "screens/en/06-smart-trainer", caption: "Ride screen: ERG control for smart trainers from Wahoo, Tacx, Elite and others" },
+        { file: "screens/en/07-calendar", caption: "Calendar: planned sessions next to completed rides, runs and swims" },
+        { file: "screens/en/08-integrations", caption: "Integrations: Strava, Garmin and intervals.icu" }
       ],
       assetsNote: "High-resolution originals and additional material are available on request.",
       contactTitle: "Press contact",
@@ -1064,30 +1065,31 @@ export const translations = {
     },
     press: {
       seoTitle: "Presse | ENDURE Cycling",
-      seoDescription: "Presse-Material zu ENDURE, der österreichischen Indoor-Cycling-Training-App: Fact Sheet, Story-Ideen, Gründer-Bio, Logos und Screenshots.",
+      seoDescription: "Presse-Material zu ENDURE, der österreichischen Trainings-App für Radsport mit KI-Coach: Fact Sheet, Story-Ideen, Gründer-Bio, Logos und Screenshots.",
       headline: "Presse",
-      intro: "ENDURE ist eine Rollentrainer-App aus Österreich, die gegen Zwift und TrainerRoad antritt. Statt einer virtuellen Welt stehen Training und Auswertung im Mittelpunkt: Die App führt den eigenen Smart Trainer durch strukturierte Workouts, wertet jede Fahrt aus, drinnen wie draußen, und zeigt die Formentwicklung aus den Fahrten, die man ohnehin macht. ENDURE gibt es für iOS, Android und Windows und als Web-App im Browser.",
+      intro: "ENDURE ist eine Trainings-App für Radsport aus Österreich mit KI-Coach. Der Coach plant das Training, die App führt den Smart Trainer durch jede Einheit und wertet jede Fahrt aus, drinnen wie draußen. FTP und VO2max schätzt ENDURE aus den Fahrten, die man ohnehin macht. ENDURE gibt es für iOS, Android und Windows und als Web-App im Browser.",
       factsTitle: "Fact Sheet",
       facts: [
-        { label: "Produkt", value: "ENDURE, Rollentrainer- und Trainings-App" },
+        { label: "Produkt", value: "ENDURE, Trainings-App für Radsport mit KI-Coach und Smart-Trainer-Steuerung" },
         { label: "Herkunft", value: "Österreich" },
-        { label: "Mitbewerber", value: "Zwift, TrainerRoad" },
+        { label: "Mitbewerber", value: "TrainerRoad, TrainingPeaks, JOIN" },
         { label: "Plattformen", value: "iOS, Android & Windows, Web-App im Browser" },
+        { label: "Anbindungen", value: "Strava, Garmin, Wahoo, intervals.icu" },
         { label: "Preis", value: "ENDURE Premium, {monthly} im Monat oder {annual} im Jahr. 14 Tage Test ohne Zahlungsdaten" },
         { label: "Gründer", value: "Christoph Martin" },
         { label: "Website", value: "www.endure-cycling.com" },
         { label: "Kontakt", value: "info@endure-cycling.com" }
       ],
       anglesTitle: "Story-Ideen",
-      anglesIntro: "Drei Bereiche, in denen sich ENDURE von den etablierten Plattformen unterscheidet. Jeder trägt eine eigene Geschichte:",
+      anglesIntro: "Drei Themen, von denen jedes eine eigene Geschichte trägt:",
       angles: [
         {
-          title: "Training statt Videospiel",
-          body: "Zwift verkauft eine virtuelle Welt, TrainerRoad verkauft Trainingspläne. Bei ENDURE steht das Training selbst im Mittelpunkt: eine kuratierte Workout-Bibliothek, die sich an die FTP anpasst, und eine ausführliche Analyse jeder Fahrt, drinnen wie draußen. Darüber liegt eine KI, die jeden Tag einen Trainingsvorschlag macht, jede Einheit auswertet und zeigt, wo noch Leistungspotenzial steckt. ENDURE kostet weniger als die Hälfte eines Zwift-Abos."
+          title: "Ein KI-Coach, der das Training plant",
+          body: "Die Sportlerin oder der Sportler legt Wochentyp und Belastungsziel fest, und der Coach entwirft danach die kommenden Wochen, ausgerichtet auf ein Zielrennen, wenn es eines gibt. Zu jeder Einheit steht, warum sie gewählt wurde. Änderungen laufen über den Chat: Wer morgen nicht trainieren kann, schreibt das, und der Coach schlägt vor, wie sich die Einheiten verschieben. Im Kalender ändert sich erst etwas, wenn man zustimmt. Läufe, Schwimmeinheiten und Krafttraining stehen im selben Kalender."
         },
         {
-          title: "Schluss mit FTP-Tests",
-          body: "Bei Zwift und den meisten anderen Plattformen fahren Nutzer weiterhin Rampen- oder 20-Minuten-Tests, um die FTP aktuell zu halten. ENDURE schätzt FTP und VO2max fortlaufend aus normalen Fahrten, drinnen wie draußen. Die Form ändert sich mit jeder Fahrt, und die Werte ziehen ohne Test nach."
+          title: "FTP und VO2max aus jeder Fahrt",
+          body: "Auf vielen Plattformen fahren Sportler weiterhin Rampen- oder 20-Minuten-Tests, um die FTP aktuell zu halten. ENDURE schätzt FTP und VO2max fortlaufend aus normalen Fahrten, drinnen wie draußen. Die Form ändert sich mit jeder Fahrt, und die Werte ziehen ohne Test nach."
         },
         {
           title: "Die Technik zwischen App und Trainer",
@@ -1108,22 +1110,22 @@ export const translations = {
       keyVisualsTitle: "Key Visuals",
       keyVisualsIntro: "Querformat-Motive für Artikel, Social Posts und Store-Features. Vorschau unten, PNG in voller Auflösung zum Download.",
       keyVisuals: [
-        { file: "key-visual-hero-de", caption: "Hero-Motiv (Deutsch, 1920 × 1080): \"Schluss mit FTP-Tests. Deine Fahrten sind der Test.\"" },
-        { file: "key-visual-hero-en", caption: "Hero-Motiv (Englisch, 1920 × 1080): \"Stop doing FTP tests. Your rides are the test.\"" },
+        { file: "key-visual-hero-de", caption: "Hero-Motiv (Deutsch, 1920 × 1080): \"Dein Coach fürs Radtraining.\"" },
+        { file: "key-visual-hero-en", caption: "Hero-Motiv (Englisch, 1920 × 1080): \"Your cycling coach.\"" },
         { file: "key-visual-rider-road", caption: "Fahrer auf freier Straße, ohne Text (2560 × 1440)" }
       ],
       screenshotsTitle: "Screenshots",
-      screenshotsIntro: "Store-Screenshots in voller Auflösung (1290 × 2796). Klick öffnet das Bild, Download-Link unter jedem Bild.",
+      screenshotsIntro: "Store-Screenshots in voller Auflösung (1320 × 2868). Klick öffnet das Bild, Download-Link unter jedem Bild.",
       downloadPng: "PNG herunterladen",
       screenshots: [
-        { file: "01-ftp-engine", caption: "FTP Engine: FTP und VO2max werden aus normalen Fahrten geschätzt statt aus 20-Minuten-Tests" },
-        { file: "02-live-ride", caption: "Live Ride: Leistungsziele, Herzfrequenz und Körperkerntemperatur mit Heat Zones" },
-        { file: "03-daily-readiness", caption: "Daily Readiness: Recovery, Load Balance und Tagesempfehlung" },
-        { file: "04-workout-library", caption: "Workout-Bibliothek: zielgerichtete Einheiten, skaliert auf die aktuelle FTP" },
-        { file: "05-ride-analysis", caption: "Ride-Analyse: Leistung, Herzfrequenz und Pacing im Detail" },
-        { file: "06-your-engine", caption: "KPI-Board: Form, Fitness und VO2max aktualisieren sich nach jeder Einheit" },
-        { file: "07-ai-coach", caption: "AI Coach, der die gesamte Trainingshistorie kennt" },
-        { file: "08-calendar", caption: "Ein Kalender: Rides, Läufe und Schwimmeinheiten synchronisieren sich aus Strava und intervals.icu" }
+        { file: "screens/de/01-platform", caption: "Titelmotiv mit dem Claim \"Deine Plattform für Rad & Ausdauer.\"" },
+        { file: "screens/de/02-coach", caption: "KI-Coach: eine im Chat verschobene Einheit als Kalenderänderung, die man übernimmt oder ablehnt" },
+        { file: "screens/de/03-today", caption: "Heute: Erholung, Belastung und Wochenziel, der Morgen-Check-in und die geplante Einheit" },
+        { file: "screens/de/04-ftp", caption: "FTP: fortlaufend aus normalen Fahrten geschätzt, ohne Rampentest" },
+        { file: "screens/de/05-ride-review", caption: "Auswertung: Der Coach bewertet Ausführung und Pacing jeder Fahrt" },
+        { file: "screens/de/06-smart-trainer", caption: "Ride-Screen: ERG-Steuerung für Smart Trainer von Wahoo, Tacx, Elite und anderen" },
+        { file: "screens/de/07-calendar", caption: "Kalender: geplante Einheiten neben absolvierten Fahrten, Läufen und Schwimmeinheiten" },
+        { file: "screens/de/08-integrations", caption: "Anbindungen: Strava, Garmin und intervals.icu" }
       ],
       assetsNote: "Hochauflösende Originale und weiteres Material stellen wir auf Anfrage gerne bereit.",
       contactTitle: "Pressekontakt",
