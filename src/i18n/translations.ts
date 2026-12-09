@@ -523,6 +523,16 @@ export const translations = {
         { file: "screens/en/07-calendar", caption: "Calendar: planned sessions next to completed rides, runs and swims" },
         { file: "screens/en/08-integrations", caption: "Integrations: Strava, Garmin and intervals.icu" }
       ],
+      rawTitle: "App screenshots without frame",
+      rawIntro: "The app screens on their own, without device frame or headline (1080 × 2400), for your own layouts.",
+      rawScreenshots: [
+        { file: "raw/en/01-today", caption: "Today: recovery, load balance and week goal, check-in, the coach's note and the planned session" },
+        { file: "raw/en/02-calendar", caption: "Calendar with completed and planned sessions" },
+        { file: "raw/en/03-ride", caption: "Ride screen during a workout in ERG mode" },
+        { file: "raw/en/04-ride-review", caption: "The coach's review of a ride" },
+        { file: "raw/en/05-ftp", caption: "FTP trend with the rides that moved the value" },
+        { file: "raw/en/06-library", caption: "Workout library" }
+      ],
       assetsNote: "High-resolution originals and additional material are available on request.",
       contactTitle: "Press contact",
       contactBody: "Email us at info@endure-cycling.com. Journalists and reviewers get a full review account with every feature unlocked, usually the same day.",
@@ -1126,6 +1136,16 @@ export const translations = {
         { file: "screens/de/06-smart-trainer", caption: "Ride-Screen: ERG-Steuerung für Smart Trainer von Wahoo, Tacx, Elite und anderen" },
         { file: "screens/de/07-calendar", caption: "Kalender: geplante Einheiten neben absolvierten Fahrten, Läufen und Schwimmeinheiten" },
         { file: "screens/de/08-integrations", caption: "Anbindungen: Strava, Garmin und intervals.icu" }
+      ],
+      rawTitle: "App-Screenshots ohne Rahmen",
+      rawIntro: "Die App-Ansichten allein, ohne Geräterahmen und Überschrift (1080 × 2400), für eigene Layouts.",
+      rawScreenshots: [
+        { file: "raw/de/01-today", caption: "Heute: Erholung, Belastung und Wochenziel, Check-in, die Notiz des Coaches und die geplante Einheit" },
+        { file: "raw/de/02-calendar", caption: "Kalender mit absolvierten und geplanten Einheiten" },
+        { file: "raw/de/03-ride", caption: "Ride-Screen während eines Workouts im ERG-Modus" },
+        { file: "raw/de/04-ride-review", caption: "Auswertung einer Fahrt durch den Coach" },
+        { file: "raw/de/05-ftp", caption: "FTP-Verlauf mit den Fahrten, die den Wert bewegt haben" },
+        { file: "raw/de/06-library", caption: "Workout-Bibliothek" }
       ],
       assetsNote: "Hochauflösende Originale und weiteres Material stellen wir auf Anfrage gerne bereit.",
       contactTitle: "Pressekontakt",
