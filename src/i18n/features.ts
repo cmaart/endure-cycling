@@ -31,6 +31,8 @@ interface FeatureSection {
   stats?: ArticleStat[];
   /** Comparison table under the body (ArticleSection). */
   compare?: ArticleCompare;
+  /** Link under the body to an answer further down the page (`faq[].id`). */
+  more?: { label: string; href: string };
   /** Screenshot next to the section (rich layout only), key into webAppImages. */
   image?: WebAppImageKey;
   imageAlt?: string;
@@ -62,7 +64,8 @@ export interface FeatureContent {
   subtitle: string;
   directAnswer: string;
   sections: FeatureSection[];
-  faq: { q: string; a: string }[];
+  /** `id` makes an answer a link target, see `FeatureSection.more`. */
+  faq: { q: string; a: string; id?: string }[];
   relatedTitle: string;
   related: RelatedLink[];
   ctaTitle: string;
@@ -369,7 +372,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         {
           title: 'Why does handlebar control matter indoors?',
           body:
-            'Intervals are the worst time to reach for a phone: you are breathing hard, the bike is rocking, and a mistimed tap costs you the rest of the effort. With the controls on the bars, your hands stay where they are. ERG mode also becomes more usable for riders who adjust often, because taking 3 % off in the third rep happens without breaking position.'
+            'Intervals are the worst time to reach for a phone: you are breathing hard, the bike is rocking, and a mistimed tap costs you the rest of the effort. With the controls on the bars, your hands stay where they are. ERG mode also becomes more usable for riders who adjust often, because taking 3 % off in the third rep happens without breaking position. It counts most in short intervals such as 30/30 or 40/20. Those ride better in SIM mode than in ERG mode, at a power you find yourself, and in SIM mode you have to shift.',
+          more: { label: 'Why short intervals belong in SIM mode', href: '#sim-mode-short-intervals' }
         },
         {
           title: 'How do you pair the Click with ENDURE?',
@@ -396,6 +400,11 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         {
           q: 'Can I ride ENDURE with a Zwift Cog?',
           a: 'Yes. With a Cog the chain stays on one sprocket. In ERG mode the trainer holds your target watts whatever the gear, and in SIM mode the resistance steps of the Click do the job the gears would do.'
+        },
+        {
+          id: 'sim-mode-short-intervals',
+          q: 'Why ride short intervals like 30/30 or 40/20 in SIM mode and not in ERG mode?',
+          a: 'For two reasons. First, ERG mode is too slow for them. The trainer needs a few seconds to reach a new target and a few more to let go of it, and in an effort of 30 or 40 seconds that is a large part of the interval. In SIM mode your legs set the power, so the effort starts when you start. Second, a target derived from FTP fits these sessions badly. How far above FTP a rider can go for 30 or 40 seconds differs a lot from rider to rider, so the same percentage is too easy for one and not rideable for the next. Ride them at your own power: as hard as you can hold through every repeat of the set. That is why shifting matters indoors. In SIM mode you go harder for the effort and easier for the recovery, with the gears of your bike or with the plus and minus buttons of the Click, and with a Zwift Cog the Click is the only way to do it.'
         },
         {
           q: 'What should I lower first when a workout is too hard?',
@@ -957,7 +966,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         {
           title: 'Warum ist Lenkersteuerung indoor so wichtig?',
           body:
-            'Im Intervall stört der Griff zum Handy am meisten: Du atmest schwer, das Rad wippt, und ein verrutschter Tap kostet dich den Rest der Belastung. Mit der Bedienung am Lenker bleiben die Hände, wo sie sind. Der ERG-Modus wird außerdem für alle brauchbarer, die häufig nachjustieren: 3 % weniger in der dritten Wiederholung, ohne die Position zu verlassen.'
+            'Im Intervall stört der Griff zum Handy am meisten: Du atmest schwer, das Rad wippt, und ein verrutschter Tap kostet dich den Rest der Belastung. Mit der Bedienung am Lenker bleiben die Hände, wo sie sind. Der ERG-Modus wird außerdem für alle brauchbarer, die häufig nachjustieren: 3 % weniger in der dritten Wiederholung, ohne die Position zu verlassen. Am meisten zählt das in kurzen Intervallen wie 30/30 oder 40/20. Die fährst du besser im SIM-Modus als im ERG-Modus, mit einer Leistung, die du selbst findest, und im SIM-Modus musst du schalten.',
+          more: { label: 'Warum kurze Intervalle in den SIM-Modus gehören', href: '#sim-mode-short-intervals' }
         },
         {
           title: 'Wie koppelst du den Click mit ENDURE?',
@@ -984,6 +994,11 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         {
           q: 'Kann ich ENDURE mit einem Zwift Cog fahren?',
           a: 'Ja. Mit einem Cog bleibt die Kette auf einem Ritzel. Im ERG-Modus hält der Trainer deine Zielwatt, egal in welchem Gang, und im SIM-Modus übernehmen die Widerstandsstufen des Click, was sonst die Gänge tun.'
+        },
+        {
+          id: 'sim-mode-short-intervals',
+          q: 'Warum fährt man kurze Intervalle wie 30/30 oder 40/20 im SIM-Modus und nicht im ERG-Modus?',
+          a: 'Aus zwei Gründen. Erstens ist der ERG-Modus dafür zu träge. Der Trainer braucht ein paar Sekunden, bis er ein neues Ziel erreicht, und noch ein paar, bis er es wieder loslässt. Bei einer Belastung von 30 oder 40 Sekunden ist das ein großer Teil des Intervalls. Im SIM-Modus bestimmen deine Beine die Leistung, die Belastung beginnt also, wenn du antrittst. Zweitens passt ein aus der FTP abgeleitetes Ziel schlecht zu diesen Einheiten. Wie weit jemand für 30 oder 40 Sekunden über die FTP gehen kann, ist von Mensch zu Mensch sehr verschieden. Derselbe Prozentwert ist für die eine zu leicht und für den anderen nicht fahrbar. Fahr sie mit deiner eigenen Leistung: so hart, wie du es über alle Wiederholungen der Serie halten kannst. Darum ist Schalten indoor so wichtig. Im SIM-Modus gehst du für die Belastung schwerer und für die Pause leichter, mit der Schaltung deines Rads oder mit den Plus- und Minus-Tasten des Click. Mit einem Zwift Cog geht das nur über den Click.'
         },
         {
           q: 'Was nehme ich zuerst zurück, wenn ein Workout zu hart ist?',
