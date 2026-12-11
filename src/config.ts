@@ -28,8 +28,8 @@ export const config = {
   // ENDURE Premium store prices shown on the site: US for English, Germany for
   // German. Keep in sync with App Store Connect when prices change.
   pricing: {
-    en: { currency: 'USD', monthly: 14.99, annual: 119 },
-    de: { currency: 'EUR', monthly: 14.99, annual: 119 },
+    en: { currency: 'USD', monthly: 12.99, annual: 99 },
+    de: { currency: 'EUR', monthly: 12.99, annual: 99 },
   },
   // Trial Codes (app repo: docs/features/trial-codes.md): campaign codes that
   // give a longer free trial than the usual 14 days. The codes themselves live
