@@ -1,10 +1,23 @@
 ---
 import { getTranslations } from '../i18n/translations';
 import { getPricing, withPrices } from '../utils/prices';
+import { getCampaign, withCampaign } from '../utils/campaign';
+import { localeHref } from '../utils/paths';
 
 const lang = Astro.currentLocale as 'en' | 'de' || 'en';
 const t = getTranslations(lang).trial;
 const pricing = getPricing(lang);
+
+// While a Trial Code campaign runs (config.homeCampaign), the section shows the
+// code's days in place of the 14 and the first card becomes a ticket whose stub
+// carries the code.
+const campaign = getCampaign();
+const c = (text: string) => (campaign ? withCampaign(text, campaign) : text);
+const days = campaign ? campaign.days : 14;
+const title = campaign ? c(t.campaign.title) : t.title;
+const intro = campaign ? c(t.campaign.intro) : t.intro;
+const steps = campaign ? t.campaign.steps.map((s) => ({ day: c(s.day), title: s.title, text: s.text })) : t.steps;
+const redeemHref = campaign ? `${localeHref(lang, '/invite')}?code=${campaign.code}` : null;
 
 // Saving of the annual plan against twelve monthly payments, from config.pricing
 const savePercent = Math.round((1 - pricing.annual / (pricing.monthly * 12)) * 100);
@@ -18,28 +31,42 @@ const plans = [
   <div class="page-container">
     <div class="text-center mb-14">
       <h2 class="text-4xl md:text-5xl font-bold tracking-[-0.02em] mb-4 text-slate-900 text-balance">
-        {t.title} <span class="text-accent">{t.titleHighlight}</span>
+        {title} <span class="text-accent">{t.titleHighlight}</span>
       </h2>
-      <p class="mx-auto max-w-[600px] text-lg leading-relaxed text-slate-600 text-pretty">{t.intro}</p>
+      <p class="mx-auto max-w-[600px] text-lg leading-relaxed text-slate-600 text-pretty">{intro}</p>
     </div>
 
     <div data-reveal class="grid md:grid-cols-3 gap-5 items-stretch">
-      <!-- The 14 -->
-      <div class="bg-slate-900 text-endure-bg-primary rounded-[20px] p-9 flex flex-col justify-between gap-8 min-h-80">
-        <div>
-          <div class="font-extrabold text-[96px] lg:text-[132px] leading-[0.9] tracking-[-0.05em]" aria-hidden="true">14</div>
-          <div class="font-bold text-[22px] mt-2"><span class="sr-only">14 </span>{t.cardTitle}</div>
+      <!-- The number of days; with a campaign a ticket with the code on its stub -->
+      <div class:list={['trial-ticket bg-slate-900 text-endure-bg-primary rounded-[20px] flex flex-col min-h-80', campaign && 'trial-ticket--code']}>
+        <div class="p-9 pb-7 flex-1">
+          <div class="font-extrabold text-[96px] lg:text-[132px] leading-[0.9] tracking-[-0.05em]" aria-hidden="true">{days}</div>
+          <div class="font-bold text-[22px] mt-2"><span class="sr-only">{days} </span>{t.cardTitle}</div>
+          {campaign && <div class="mt-1 font-mono text-[13px] text-[#E07A52]">{t.campaign.instead}</div>}
           <p class="mt-3 text-[15px] leading-relaxed text-slate-300">{t.cardText}</p>
         </div>
-        <div class="flex items-center gap-2.5 font-mono text-[13px] text-[#E07A52]">
-          <span class="w-2 h-2 rounded-full bg-[#E07A52]"></span>
-          {t.cardFoot}
-        </div>
+        {campaign ? (
+          <div class="trial-stub px-9 pt-6 pb-8">
+            <div class="font-mono text-xs tracking-[0.08em] text-slate-300">{t.campaign.codeLabel}</div>
+            <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+              <span class="trial-code">{campaign.code}</span>
+              <button type="button" class="trial-copy" data-trial-copy={campaign.code} data-label={t.campaign.copy} data-done={t.campaign.copied}>
+                {t.campaign.copy}
+              </button>
+            </div>
+            <a href={redeemHref} class="trial-how mt-2">{t.campaign.how} →</a>
+          </div>
+        ) : (
+          <div class="px-9 pb-9 flex items-center gap-2.5 font-mono text-[13px] text-[#E07A52]">
+            <span class="w-2 h-2 rounded-full bg-[#E07A52]"></span>
+            {t.cardFoot}
+          </div>
+        )}
       </div>
 
       <!-- Day by day -->
       <ol class="card-surface p-9 flex flex-col gap-7">
-        {t.steps.map((step) => (
+        {steps.map((step) => (
           <li class="grid grid-cols-[auto_1fr] gap-4 items-start">
             <div class="font-mono text-[13px] text-accent pt-1 min-w-14">{step.day}</div>
             <div>
@@ -100,9 +127,91 @@ const plans = [
     font-size: 16px;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, box-shadow 0.3s ease;
   }
+  /* Campaign ticket: a perforation between the offer and the stub with the code.
+     The two notches take the page ground, so the card reads as torn paper. */
+  .trial-stub {
+    position: relative;
+    border-top: 2px dashed rgba(252, 252, 251, 0.28);
+  }
+  .trial-stub::before,
+  .trial-stub::after {
+    content: '';
+    position: absolute;
+    top: -13px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--color-endure-bg-primary);
+  }
+  .trial-stub::before { left: -12px; }
+  .trial-stub::after { right: -12px; }
+  .trial-ticket--code { overflow: hidden; }
+  .trial-code {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: clamp(24px, 2.4vw, 30px);
+    line-height: 1.1;
+    letter-spacing: 0.12em;
+    user-select: all;
+  }
+  .trial-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: var(--color-accent);
+    color: var(--color-endure-bg-primary);
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+  }
+  .trial-copy:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+  }
+  .trial-copy:active { transform: translateY(0); }
+  .trial-how {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #E07A52;
+  }
+  .trial-how:hover { text-decoration: underline; }
+  .trial-copy:focus-visible,
+  .trial-how:focus-visible {
+    outline: 2px solid #E07A52;
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .trial-copy, .trial-copy:hover { transition: none; transform: none; }
+  }
   .btn-trial:hover {
     background: var(--color-accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 14px 34px rgba(194, 85, 43, 0.3);
   }
 </style>
+
+<script>
+  // Copy the campaign code. Without clipboard access the code stays selectable.
+  document.querySelectorAll<HTMLButtonElement>('[data-trial-copy]').forEach((button) => {
+    let reset: number | undefined;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.trialCopy ?? '');
+      } catch {
+        return;
+      }
+      button.textContent = button.dataset.done ?? '';
+      window.clearTimeout(reset);
+      reset = window.setTimeout(() => {
+        button.textContent = button.dataset.label ?? '';
+      }, 2000);
+    });
+  });
+</script>

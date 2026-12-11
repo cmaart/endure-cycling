@@ -3,6 +3,10 @@
  * link from the app opens. The code comes from the query string and is filled
  * in by the page script; without one the page explains where a code comes from.
  *
+ * A link can also carry a Trial Code, a campaign code from `config.trialCodes`
+ * (for example from a forum signature or the homepage). The page script then
+ * swaps in the `campaign` strings; `{days}` is the code's number of days.
+ *
  * The UI names quoted in step 2 ("Have an invite code?", "Invite friends") are
  * the app's own strings (`referralHaveCode`, `settingsInviteTitle`); change
  * them here when they change in the app.
@@ -29,6 +33,17 @@ export interface InviteStrings {
   rule: string;
   laterTitle: string;
   laterText: string;
+  /** Replaces the strings of the same name when the link carries a Trial Code. */
+  campaign: {
+    seoTitle: string;
+    eyebrow: string;
+    headline: string;
+    headlineHighlight: string;
+    intro: string;
+    codeLabel: string;
+    stepsHighlight: string;
+    steps: { title: string; text: string }[];
+  };
 }
 
 export const invite: Record<Lang, InviteStrings> = {
@@ -66,6 +81,27 @@ export const invite: Record<Lang, InviteStrings> = {
     rule: 'A code works for new accounts and while your free trial is still running.',
     laterTitle: 'Your own code comes with the app',
     laterText: 'Invite your training partners later. For each friend who subscribes, you get one month free.',
+    campaign: {
+      seoTitle: 'Your code for ENDURE: {days} days of Premium free',
+      eyebrow: 'TRIAL CODE',
+      headline: '{days} days of ENDURE Premium,',
+      headlineHighlight: 'free with your code.',
+      intro:
+        'ENDURE is the AI cycling coach for your training indoors and outdoors. With this code you train {days} days free, in place of the usual 14. No payment details needed.',
+      codeLabel: 'YOUR CODE',
+      stepsHighlight: 'to your {days} days.',
+      steps: [
+        { title: 'Install ENDURE', text: 'On iPhone, Android or Windows. Creating an account takes a minute.' },
+        {
+          title: 'Enter the code',
+          text: 'Tap “Have a code?” on the welcome screen. Later you find the field in Settings under Subscription.',
+        },
+        {
+          title: 'Train for {days} days',
+          text: 'Every Premium feature is unlocked: the AI coach, training planning, ERG and SIM. The trial ends on its own.',
+        },
+      ],
+    },
   },
   de: {
     seoTitle: 'Deine Einladung zu ENDURE: 30 Tage Premium gratis',
@@ -101,5 +137,26 @@ export const invite: Record<Lang, InviteStrings> = {
     rule: 'Ein Code gilt für neue Konten und solange deine Testphase läuft.',
     laterTitle: 'Deinen eigenen Code bekommst du in der App',
     laterText: 'Lade später deine Trainingspartner ein. Für jeden, der abonniert, bekommst du einen Monat gratis.',
+    campaign: {
+      seoTitle: 'Dein Code für ENDURE: {days} Tage Premium gratis',
+      eyebrow: 'AKTIONSCODE',
+      headline: '{days} Tage ENDURE Premium,',
+      headlineHighlight: 'gratis mit deinem Code.',
+      intro:
+        'ENDURE ist der KI-Radcoach für dein Training drinnen und draußen. Mit diesem Code testest du {days} Tage gratis statt der üblichen 14. Ohne Zahlungsdaten.',
+      codeLabel: 'DEIN CODE',
+      stepsHighlight: 'zu deinen {days} Tagen.',
+      steps: [
+        { title: 'ENDURE installieren', text: 'Auf iPhone, Android oder Windows. Das Konto ist in einer Minute angelegt.' },
+        {
+          title: 'Code eingeben',
+          text: 'Tippe im Willkommens-Screen auf „Hast du einen Code?“. Später findest du das Feld in den Einstellungen unter Abo.',
+        },
+        {
+          title: '{days} Tage trainieren',
+          text: 'Alle Premium-Funktionen sind frei: KI-Coach, Trainingsplanung, ERG und SIM. Die Testphase endet von selbst.',
+        },
+      ],
+    },
   },
 };

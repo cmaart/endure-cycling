@@ -9,6 +9,8 @@ export const translations = {
       guides: "Guides",
       faq: "FAQ",
       cta: "Try free for 14 days",
+      // Label while a Trial Code campaign runs (config.homeCampaign).
+      ctaCampaign: "Try free for {days} days",
       webApp: "Launch app",
       webAppAria: "Launch the ENDURE web app"
     },
@@ -144,7 +146,24 @@ export const translations = {
       perMonth: "per month",
       perYear: "per year",
       annualPerMonth: "{annualPerMonth} per month",
-      annualSave: "Save {percent}%"
+      annualSave: "Save {percent}%",
+      // Shown instead of the plain 14-day copy while `config.homeCampaign` is
+      // set. {days} and {code} come from config.
+      campaign: {
+        title: "Try it for {days} days.",
+        intro: "With the code {code} you try ENDURE Premium for {days} days in place of 14. You don't need a credit card or PayPal for it. Afterwards you decide, in your own time, whether to keep going.",
+        instead: "in place of 14, with this code",
+        codeLabel: "YOUR CODE",
+        copy: "Copy code",
+        copied: "Copied",
+        how: "How to redeem the code",
+        heroCheck: "{days} days free with code {code}",
+        steps: [
+          { day: "DAY 1", title: "Download and enter the code", text: "Create an account and tap “Have a code?” on the welcome screen. We won't ask for payment details." },
+          { day: "DAY 1-{days}", title: "Everything is unlocked", text: "You use ENDURE Premium without limits and find out whether it suits your training." },
+          { day: "DAY {days}", title: "Your call", text: "If you like ENDURE, you subscribe. If not, the trial simply ends." }
+        ]
+      }
     },
     // Climbing Efficiency
     climbingEfficiency: {
@@ -642,6 +661,7 @@ export const translations = {
       guides: "Guides",
       faq: "FAQ",
       cta: "14 Tage gratis testen",
+      ctaCampaign: "{days} Tage gratis testen",
       webApp: "App starten",
       webAppAria: "ENDURE-Web-App starten"
     },
@@ -777,7 +797,23 @@ export const translations = {
       perMonth: "im Monat",
       perYear: "im Jahr",
       annualPerMonth: "{annualPerMonth} im Monat",
-      annualSave: "{percent} % sparen"
+      annualSave: "{percent} % sparen",
+      // Ersetzt den 14-Tage-Text, solange `config.homeCampaign` gesetzt ist.
+      campaign: {
+        title: "{days} Tage testen.",
+        intro: "Mit dem Code {code} testest du ENDURE Premium {days} statt 14 Tage. Kreditkarte oder PayPal brauchst du dafür nicht. Danach entscheidest du in Ruhe, ob du weitermachst.",
+        instead: "statt 14, mit diesem Code",
+        codeLabel: "DEIN CODE",
+        copy: "Code kopieren",
+        copied: "Kopiert",
+        how: "So löst du den Code ein",
+        heroCheck: "{days} Tage gratis mit Code {code}",
+        steps: [
+          { day: "TAG 1", title: "App laden und Code eingeben", text: "Leg einen Account an und tippe im Willkommens-Screen auf „Hast du einen Code?“. Nach Zahlungsdaten fragen wir nicht." },
+          { day: "TAG 1-{days}", title: "Alles ist freigeschaltet", text: "Du nutzt ENDURE Premium ohne Einschränkungen und siehst, ob es zu deinem Training passt." },
+          { day: "TAG {days}", title: "Du entscheidest", text: "Gefällt dir ENDURE, schließt du ein Abo ab. Wenn nicht, endet der Test einfach." }
+        ]
+      }
     },
     // Climbing Efficiency
     climbingEfficiency: {

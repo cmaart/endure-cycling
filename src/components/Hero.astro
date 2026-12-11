@@ -14,10 +14,15 @@ import { getTranslations } from '../i18n/translations';
 import { config } from '../config';
 import WebAppLink from './WebAppLink.astro';
 import { appShotDir } from '../utils/appShots';
+import { getCampaign, withCampaign } from '../utils/campaign';
 import ridePhoto from '../assets/hero/ride-field.jpg';
 
 const lang = Astro.currentLocale as 'en' | 'de' || 'en';
 const t = getTranslations(lang).hero;
+// While a Trial Code campaign runs, the first check mark names the code and
+// leads to the trial section, where it can be copied.
+const campaign = getCampaign();
+const campaignCheck = campaign ? withCampaign(getTranslations(lang).trial.campaign.heroCheck, campaign) : null;
 const screens = getTranslations(lang).appScreens;
 const iosUrl = config.platforms.ios.url;
 const androidUrl = config.platforms.android.url;
@@ -78,10 +83,10 @@ const coachShot = `${appShotDir(lang)}/ai_coaching.webp`;
         if (/Android/i.test(navigator.userAgent)) document.querySelector('.hero-badges')?.classList.add('hero-badges--android');
       </script>
       <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-white/85">
-        {t.checks.map((check) => (
+        {t.checks.map((check, i) => (
           <li class="inline-flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0 text-[#F08A5D]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>
-            {check}
+            {i === 0 && campaignCheck ? <a href="#trial" class="font-semibold text-white underline decoration-[#F08A5D] underline-offset-4">{campaignCheck}</a> : check}
           </li>
         ))}
       </ul>

@@ -3,6 +3,7 @@ import { getTranslations } from '../i18n/translations';
 import { localeHref } from '../utils/paths';
 import { config } from '../config';
 import BrowserIcon from './BrowserIcon.astro';
+import { getCampaign, withCampaign } from '../utils/campaign';
 
 interface Props {
   lang?: 'en' | 'de';
@@ -16,6 +17,9 @@ interface Props {
 // `.html` suffixes away. Nav must not re-derive them.
 const { lang = 'en', enPath, dePath, overlay = false } = Astro.props;
 const t = getTranslations(lang).nav;
+// The button names the campaign's days while a Trial Code campaign runs.
+const campaign = getCampaign();
+const ctaLabel = campaign ? withCampaign(t.ctaCampaign, campaign) : t.cta;
 const isGerman = lang === 'de';
 const home = localeHref(lang);
 
@@ -101,7 +105,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
 
       <!-- CTA (hidden on mobile; .btn-primary sets display, so gate via wrapper) -->
       <div class="hidden sm:block">
-        <a href="#download" class="btn-primary !px-6 !py-3 text-[15px] whitespace-nowrap">{t.cta}</a>
+        <a href="#download" class="btn-primary !px-6 !py-3 text-[15px] whitespace-nowrap">{ctaLabel}</a>
       </div>
     </div>
   </div>

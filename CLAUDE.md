@@ -62,6 +62,10 @@ ENDURE Premium prices are set once in `config.pricing` in `src/config.ts`: the U
 
 The 14-day trial is app-managed and needs no payment details, so copy must not describe it as a store introductory offer.
 
+### Trial Codes (campaigns)
+
+A Trial Code gives a longer free trial than the 14 days (app repo: `docs/features/trial-codes.md`; the codes live in the app's database). `config.trialCodes` maps each code that is linked from outside to its days; `/invite/?code=<CODE>` reads it and swaps in the `campaign` strings of `src/i18n/invite.ts` (a code missing from the map shows the page as if the link were empty). `config.homeCampaign` names the one code the homepage advertises: `Trial.astro` then shows its days in place of the 14 and turns the first card into a ticket with the code, and the first hero check mark links to it (`trial.campaign` in `translations.ts`, helpers in `src/utils/campaign.ts`). Set it to `null` to get the plain 14-day section back. Copy calls it a code for a longer free trial, never a discount.
+
 ### Every URL ends in a slash
 
 `trailingSlash: 'always'` plus `build.format: 'directory'` means each route builds as `<route>/index.html`. GitHub Pages serves that at `/guides/` and answers `/guides` with a 301 onto it, so both spellings resolve and only one of them is canonical.

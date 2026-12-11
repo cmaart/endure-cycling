@@ -31,6 +31,20 @@ export const config = {
     en: { currency: 'USD', monthly: 14.99, annual: 119 },
     de: { currency: 'EUR', monthly: 14.99, annual: 119 },
   },
+  // Trial Codes (app repo: docs/features/trial-codes.md): campaign codes that
+  // give a longer free trial than the usual 14 days. The codes themselves live
+  // in the app's database; this map only tells the site how many days a code
+  // gives, so `/invite/?code=<CODE>` can show it. Add every code that is linked
+  // from outside here, otherwise the invite page treats the link as empty.
+  trialCodes: {
+    SAISON27: 30,
+    RENNRADNEWS30: 30,
+    TRIATHLONSZENE30: 30,
+  } as Record<string, number>,
+  // The code the homepage advertises (trial section, first hero check mark).
+  // Must be a key of `trialCodes`. Set to null to switch the campaign off; the
+  // site then shows the plain 14-day trial again.
+  homeCampaign: 'SAISON27' as string | null,
   // App Store rating shown in the SoftwareApplication schema (Layout.astro).
   // Source: App Store Austria storefront. The proof section copy in
   // translations.ts quotes the same numbers, so update both together.

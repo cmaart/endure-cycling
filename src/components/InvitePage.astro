@@ -4,12 +4,17 @@
  * the app opens. Static like the rest of the site, so the code is read from the
  * query string in the browser and never sent anywhere.
  *
+ * Two kinds of code arrive here: a Referral Code (8 characters, the default
+ * copy) and a Trial Code from `config.trialCodes`. For a Trial Code the script
+ * swaps every `data-campaign` text for its campaign wording.
+ *
  * Not indexed and not in the sitemap: it is only reached through a personal link.
  */
 import Layout from '../layouts/Layout.astro';
 import Footer from './Footer.astro';
 import StoreBadges from './StoreBadges.astro';
 import { invite } from '../i18n/invite';
+import { config } from '../config';
 
 interface Props {
   lang: 'en' | 'de';
@@ -17,22 +22,23 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = invite[lang];
+const c = t.campaign;
 ---
 
 <Layout lang={lang} title={t.seoTitle} description={t.seoDescription} noindex>
-  <main>
+  <main data-trial-codes={JSON.stringify(config.trialCodes)} data-campaign-title={c.seoTitle}>
     <!-- First screen: the offer, the code, the stores -->
     <section class="page-container pt-8 pb-16 md:pt-12 md:pb-24">
       <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p class="mono-label mb-4 text-accent">{t.eyebrow}</p>
+          <p class="mono-label mb-4 text-accent" data-campaign={c.eyebrow}>{t.eyebrow}</p>
           <h1 class="mb-4 text-4xl font-extrabold leading-[1.08] tracking-[-0.025em] text-slate-900 text-balance md:text-5xl">
-            {t.headline} <span class="text-accent">{t.headlineHighlight}</span>
+            <span data-campaign={c.headline}>{t.headline}</span> <span class="text-accent" data-campaign={c.headlineHighlight}>{t.headlineHighlight}</span>
           </h1>
-          <p class="mb-7 max-w-[560px] text-lg font-medium text-slate-600 text-pretty">{t.intro}</p>
+          <p class="mb-7 max-w-[560px] text-lg font-medium text-slate-600 text-pretty" data-campaign={c.intro}>{t.intro}</p>
 
           <div class="invite-code mb-7" data-invite-box>
-            <div class="font-mono text-xs tracking-[0.08em] text-slate-300">{t.codeLabel}</div>
+            <div class="font-mono text-xs tracking-[0.08em] text-slate-300" data-campaign={c.codeLabel}>{t.codeLabel}</div>
             <div class="mt-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-4" data-invite-filled hidden>
               <output class="invite-code-value" data-invite-code aria-live="polite"></output>
               <button type="button" class="invite-copy" data-invite-copy data-label={t.copy} data-done={t.copied}>
@@ -69,15 +75,15 @@ const t = invite[lang];
     <section class="py-20 md:py-28">
       <div class="page-container">
         <h2 class="mb-12 text-4xl font-bold tracking-[-0.02em] text-slate-900 text-balance md:text-5xl">
-          {t.stepsTitle} <span class="text-accent">{t.stepsHighlight}</span>
+          {t.stepsTitle} <span class="text-accent" data-campaign={c.stepsHighlight}>{t.stepsHighlight}</span>
         </h2>
 
         <ol class="grid gap-5 md:grid-cols-3">
-          {t.steps.map((step) => (
+          {t.steps.map((step, i) => (
             <li class="card-surface flex flex-col gap-3 p-9">
               <div class="font-mono text-[13px] text-accent">{step.n}</div>
-              <h3 class="text-xl font-bold text-slate-900">{step.title}</h3>
-              <p class="text-[15px] leading-relaxed text-slate-600">{step.text}</p>
+              <h3 class="text-xl font-bold text-slate-900" data-campaign={c.steps[i]?.title}>{step.title}</h3>
+              <p class="text-[15px] leading-relaxed text-slate-600" data-campaign={c.steps[i]?.text}>{step.text}</p>
             </li>
           ))}
         </ol>
@@ -163,13 +169,26 @@ const t = invite[lang];
 </style>
 
 <script>
-  // The code alphabet of the app: 8 characters, upper case, without 0 O 1 I L.
-  const CODE = /^[A-HJKMNP-Z2-9]{8}$/;
+  // A Referral Code: 8 characters, upper case, without 0 O 1 I L.
+  const REFERRAL = /^[A-HJKMNP-Z2-9]{8}$/;
 
   const raw = new URLSearchParams(location.search).get('code') ?? '';
   const code = raw.toUpperCase().replace(/[\s\-_]/g, '');
 
-  if (CODE.test(code)) {
+  // Trial Codes and their days, from config.trialCodes.
+  const main = document.querySelector<HTMLElement>('main[data-trial-codes]');
+  const trialCodes: Record<string, number> = JSON.parse(main?.dataset.trialCodes ?? '{}');
+  const days = Object.hasOwn(trialCodes, code) ? trialCodes[code] : undefined;
+
+  if (days) {
+    const fill = (text: string) => text.replaceAll('{days}', String(days));
+    document.querySelectorAll<HTMLElement>('[data-campaign]').forEach((el) => {
+      el.textContent = fill(el.dataset.campaign ?? '');
+    });
+    if (main?.dataset.campaignTitle) document.title = fill(main.dataset.campaignTitle);
+  }
+
+  if (days || REFERRAL.test(code)) {
     const value = document.querySelector<HTMLElement>('[data-invite-code]');
     const filled = document.querySelector<HTMLElement>('[data-invite-filled]');
     const empty = document.querySelector<HTMLElement>('[data-invite-empty]');
