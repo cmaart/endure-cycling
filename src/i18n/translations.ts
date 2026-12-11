@@ -377,7 +377,7 @@ export const translations = {
         },
         {
           q: "Does ENDURE support Virtual Shifting?",
-          a: "Yes, with a Zwift Click, but it is worth knowing what it does. The buttons change your ERG target inside a structured workout and trainer resistance in SIM mode; ENDURE does not simulate a cassette the way Zwift does with its Cog, so there is no gear number. The feel is the same, the mechanism is resistance. Verified with Click v1."
+          a: "Yes, with a Zwift Click, but it is worth knowing what it does. The buttons change your ERG target inside a structured workout and trainer resistance in SIM mode; ENDURE does not simulate a cassette the way Zwift does with its Cog, so the screen shows the new target after every press, not a gear number. The feel is the same, the mechanism is resistance. Verified with Click v1."
         },
         {
           q: "Does my Zwift Click work with ENDURE?",
@@ -1008,7 +1008,7 @@ export const translations = {
         },
         {
           q: "Unterstützt ENDURE Virtual Shifting?",
-          a: "Ja, mit einem Zwift Click. Es lohnt sich aber zu wissen, was dabei passiert. Die Tasten ändern dein ERG-Ziel im strukturierten Workout und den Trainer-Widerstand im SIM-Modus. ENDURE simuliert keine Kassette wie Zwift mit dem Cog, es gibt also keine Gangnummer. Das Gefühl ist dasselbe, der Mechanismus ist Widerstand. Mit Click v1 verifiziert."
+          a: "Ja, mit einem Zwift Click. Es lohnt sich aber zu wissen, was dabei passiert. Die Tasten ändern dein ERG-Ziel im strukturierten Workout und den Trainer-Widerstand im SIM-Modus. ENDURE simuliert keine Kassette wie Zwift mit dem Cog, am Screen steht nach jedem Tastendruck also der neue Zielwert und keine Gangnummer. Das Gefühl ist dasselbe, der Mechanismus ist Widerstand. Mit Click v1 verifiziert."
         },
         {
           q: "Funktioniert mein Zwift Click mit ENDURE?",

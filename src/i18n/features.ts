@@ -302,7 +302,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'zwift-click': {
       datePublished: '2026-07-28',
-      dateModified: '2026-12-10',
+      dateModified: '2026-12-11',
       seoTitle: 'Virtual Shifting Without Zwift | Zwift Click in ENDURE',
       seoDescription:
         'Virtual Shifting with your Zwift Click, no Zwift subscription: one press changes your ERG target or trainer resistance from the handlebar. Verified on Click v1.',
@@ -335,19 +335,19 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           ],
           bullets: [
             '<strong>The change stays:</strong> in a workout it applies to every interval that follows, and it survives a pause.',
-            '<strong>What the buttons do not do:</strong> ENDURE does not model a cassette, so no gear number is shown and no gear ratio is calculated. Your legs feel the same change, but it comes from trainer resistance.'
+            '<strong>What the buttons do not do:</strong> ENDURE does not model a cassette, so no gear ratio is calculated. Every press still shows on screen: the new target or level, in large type. Your legs feel the same change, but it comes from trainer resistance.'
           ]
         },
         {
           title: 'How is it different from Virtual Shifting in Zwift?',
           body:
-            'Zwift simulates a drivetrain: a press moves you to another calculated gear, and the game shows the gear number. ENDURE leaves the gears out and changes the load itself. In the pedals both feel like harder or easier, from the bars.',
+            'Zwift simulates a drivetrain: a press moves you to another calculated gear, and the game shows the number of that gear. ENDURE leaves the gears out, changes the load itself and shows the new value after every press. In the pedals both feel like harder or easier, from the bars.',
           compare: {
             caption: 'Virtual Shifting in ENDURE and in Zwift',
             cols: ['', 'ENDURE', 'Zwift'],
             rows: [
               ['One press changes', 'Your ERG target or the trainer resistance', 'A simulated gear'],
-              ['Gear number on screen', 'No', 'Yes'],
+              ['Shown on screen', 'The new target or level, after every press', 'The number of the simulated gear'],
               ['Trainer', 'Any smart trainer ENDURE controls over Bluetooth', 'A trainer that supports Zwift virtual shifting'],
               ['Account', 'ENDURE, free for the first 14 days', 'Zwift membership']
             ]
@@ -890,7 +890,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'zwift-click': {
       datePublished: '2026-07-28',
-      dateModified: '2026-12-10',
+      dateModified: '2026-12-11',
       seoTitle: 'Virtual Shifting ohne Zwift | Zwift Click in ENDURE',
       seoDescription:
         'Virtual Shifting mit deinem Zwift Click, ohne Zwift-Abo: Ein Tastendruck ändert ERG-Ziel oder Trainer-Widerstand direkt vom Lenker. Mit Click v1 verifiziert.',
@@ -923,19 +923,19 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           ],
           bullets: [
             '<strong>Die Änderung bleibt:</strong> Im Workout gilt sie für alle folgenden Intervalle, und eine Pause übersteht sie auch.',
-            '<strong>Was die Tasten nicht tun:</strong> ENDURE modelliert keine Kassette. Es wird also keine Gangnummer angezeigt und keine Übersetzung berechnet. Deine Beine spüren dieselbe Änderung, sie kommt aber vom Trainer-Widerstand.'
+            '<strong>Was die Tasten nicht tun:</strong> ENDURE modelliert keine Kassette und berechnet keine Übersetzung. Am Screen siehst du trotzdem jeden Tastendruck: den neuen Zielwert oder die neue Stufe, groß eingeblendet. Deine Beine spüren dieselbe Änderung, sie kommt aber vom Trainer-Widerstand.'
           ]
         },
         {
           title: 'Was ist der Unterschied zum Virtual Shifting in Zwift?',
           body:
-            'Zwift simuliert einen Antrieb: Ein Tastendruck bringt dich in einen anderen berechneten Gang, und das Spiel zeigt die Gangnummer. ENDURE lässt die Gänge weg und ändert die Belastung selbst. In den Pedalen fühlt sich beides nach schwerer oder leichter an, vom Lenker aus.',
+            'Zwift simuliert einen Antrieb: Ein Tastendruck bringt dich in einen anderen berechneten Gang, und das Spiel zeigt die Nummer dieses Gangs. ENDURE lässt die Gänge weg, ändert die Belastung selbst und zeigt nach jedem Tastendruck den neuen Wert. In den Pedalen fühlt sich beides nach schwerer oder leichter an, vom Lenker aus.',
           compare: {
             caption: 'Virtual Shifting in ENDURE und in Zwift',
             cols: ['', 'ENDURE', 'Zwift'],
             rows: [
               ['Ein Tastendruck ändert', 'Dein ERG-Ziel oder den Trainer-Widerstand', 'Einen simulierten Gang'],
-              ['Gangnummer am Screen', 'Nein', 'Ja'],
+              ['Anzeige am Screen', 'Der neue Zielwert oder die neue Stufe, nach jedem Tastendruck', 'Die Nummer des simulierten Gangs'],
               ['Trainer', 'Jeder Smart Trainer, den ENDURE per Bluetooth steuert', 'Ein Trainer, der Zwift Virtual Shifting unterstützt'],
               ['Konto', 'ENDURE, die ersten 14 Tage gratis', 'Zwift-Mitgliedschaft']
             ]
