@@ -283,7 +283,7 @@ export const translations = {
         "<strong>ERG target from the bars:</strong> Nudge your target watts up or down without touching the phone.",
         "<strong>Resistance in SIM mode:</strong> Click resistance up and down while you ride, no stopping.",
         "<strong>Not a simulated cassette:</strong> The buttons act on resistance directly. It feels the same as shifting, but no gear ratios are modelled.",
-        "<strong>Click v1 verified:</strong> That is the hardware we have tested. A v2 is untested, so we do not claim it."
+        "<strong>Click v1 verified:</strong> That is the hardware we have tested. A v2 pairs since December 2026, but we have not confirmed it on our own hardware, so we do not promise it."
       ],
       moreLink: "Virtual Shifting without Zwift, in detail",
       imageAlt: "Zwift handlebar remotes next to a phone running an ENDURE ERG workout"
@@ -381,7 +381,7 @@ export const translations = {
         },
         {
           q: "Does my Zwift Click work with ENDURE?",
-          a: "A Click v1 does. That is the generation we have verified, on iOS and Android. It pairs over Bluetooth and changes your ERG target in workouts or trainer resistance in SIM mode. We have not tested a v2 yet, so we cannot promise it."
+          a: "A Click v1 does. That is the generation we have verified, on iOS and Android. It pairs over Bluetooth and changes your ERG target in workouts or trainer resistance in SIM mode. A v2 pairs since December 2026, with shifting on the right-hand unit, but we have not confirmed it on our own hardware yet, so we cannot promise it."
         },
         {
           q: "Which platforms is ENDURE available on?",
@@ -914,7 +914,7 @@ export const translations = {
         "<strong>ERG-Ziel vom Lenker:</strong> Watt-Ziel rauf oder runter, ohne das Handy anzufassen.",
         "<strong>Widerstand im SIM-Modus:</strong> Klick den Widerstand während der Fahrt rauf und runter, ohne anzuhalten.",
         "<strong>Keine simulierte Kassette:</strong> Die Tasten wirken direkt auf den Widerstand. Das fühlt sich an wie Schalten, aber ohne modellierte Übersetzungen.",
-        "<strong>Click v1 verifiziert:</strong> Das ist die Hardware, die wir getestet haben. Ein v2 ist ungetestet, also behaupten wir ihn nicht."
+        "<strong>Click v1 verifiziert:</strong> Das ist die Hardware, die wir getestet haben. Ein v2 lässt sich seit Dezember 2026 koppeln, auf eigener Hardware haben wir ihn aber noch nicht bestätigt, also versprechen wir ihn nicht."
       ],
       moreLink: "Virtual Shifting ohne Zwift, im Detail",
       imageAlt: "Zwift Lenker-Fernbedienungen neben einem Smartphone mit laufendem ENDURE-ERG-Workout"
@@ -1012,7 +1012,7 @@ export const translations = {
         },
         {
           q: "Funktioniert mein Zwift Click mit ENDURE?",
-          a: "Ein Click v1 ja. Das ist die Generation, die wir verifiziert haben, auf iOS und Android. Er verbindet sich per Bluetooth und ändert dein ERG-Ziel im Workout oder den Trainer-Widerstand im SIM-Modus. Einen v2 haben wir nicht getestet, wir können ihn also nicht versprechen."
+          a: "Ein Click v1 ja. Das ist die Generation, die wir verifiziert haben, auf iOS und Android. Er verbindet sich per Bluetooth und ändert dein ERG-Ziel im Workout oder den Trainer-Widerstand im SIM-Modus. Ein v2 lässt sich seit Dezember 2026 koppeln, geschaltet wird an der rechten Einheit. Auf eigener Hardware haben wir ihn aber noch nicht bestätigt, wir können ihn also nicht versprechen."
         },
         {
           q: "Auf welchen Plattformen ist ENDURE verfügbar?",

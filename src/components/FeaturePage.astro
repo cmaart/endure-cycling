@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from './Footer.astro';
 import { getTranslations } from '../i18n/translations';
-import { getFeatureContent, type FeatureKey } from '../i18n/features';
+import { featuresIndexMeta, getFeatureContent, type FeatureKey } from '../i18n/features';
 import { config } from '../config';
 import StoreBadges from './StoreBadges.astro';
 import BetaTag from './BetaTag.astro';
@@ -26,6 +26,8 @@ const canonicalUrl = localeUrl(lang, `/features/${feature}`);
 
 const pageSchema = featureWebPageSchema(t, canonicalUrl, lang);
 const faqSchema = featureFaqSchema(t.faq);
+const faqTitle = t.faqTitle ?? featuresIndexMeta[lang].faqTitle;
+const faqId = sectionId(t.sections.length);
 ---
 
 <Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.breadcrumb}>
@@ -63,18 +65,23 @@ const faqSchema = featureFaqSchema(t.faq);
             body={section.body}
             bullets={section.bullets}
             ordered={section.ordered}
+            stats={section.stats}
+            compare={section.compare}
           />
         ))}
       </div>
 
       <!-- FAQ -->
-      <section class="mt-14 space-y-6">
-        {t.faq.map((item) => (
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <h2 class="text-lg font-bold text-slate-900 mb-2">{item.q}</h2>
-            <p class="leading-relaxed font-medium text-slate-600">{item.a}</p>
-          </div>
-        ))}
+      <section id={faqId} class="mt-14 scroll-mt-8">
+        <h2 class="mb-5 text-2xl font-bold text-slate-900">{faqTitle}</h2>
+        <div class="space-y-4">
+          {t.faq.map((item) => (
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+              <h3 class="text-lg font-bold text-slate-900 mb-2">{item.q}</h3>
+              <p class="leading-relaxed font-medium text-slate-600">{item.a}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
       <!-- CTA -->
@@ -106,7 +113,7 @@ const faqSchema = featureFaqSchema(t.faq);
     </a>
     </div>
     {t.hero && (
-      <ArticleAside lang={lang} sections={t.sections.map((section) => section.title)} title={t.ctaTitle} placement="feature_rail" />
+      <ArticleAside lang={lang} sections={[...t.sections.map((section) => section.title), faqTitle]} title={t.ctaTitle} placement="feature_rail" />
     )}
     </div>
   </main>

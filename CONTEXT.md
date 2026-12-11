@@ -5,8 +5,8 @@ Marketing site for the ENDURE indoor cycling app. This context covers the langua
 ## Language
 
 **Zwift Click**:
-A handlebar remote ENDURE pairs over Bluetooth. Click v1 is the verified generation and the only one copy claims; v2 is described as untested rather than as working or unsupported.
-_Avoid_: Controller; claiming v2 support; claiming v1 and v2 behave identically
+A handlebar remote ENDURE pairs over Bluetooth. Click v1 is the verified generation and the only one copy claims as working. Click v2 (two units) is in the app since December 2026 but not confirmed on our own hardware: copy says "in the app, not confirmed yet", names the mapping (right-hand unit: + up, B down) and points to the button check under the Controller slot. One press is ±1 % of the workout intensity in a structured workout, ±3 W in a Free Ride in ERG mode, ±1 resistance level (0 to 100) in SIM mode.
+_Avoid_: Controller as a name for the Click ("Controller slot" quotes the app's label and is fine); claiming v2 works; claiming v1 and v2 behave identically; naming Zwift Play or Zwift Ride as supported until the team confirms them
 
 **Virtual Shifting**:
 ENDURE's name for changing effort from the handlebar with a Zwift Click — the ERG target inside a structured workout, trainer resistance in SIM mode. It is *not* gear simulation: ENDURE does not model a cassette or gear ratios, and no gear number is shown. Because Zwift's feature of the same name does simulate gears (Cog + Click), every page using the term states plainly what ENDURE's buttons actually change. Stays English in German copy.

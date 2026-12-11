@@ -10,7 +10,7 @@
 // Section titles are question-phrased (AEO: People-Also-Ask / snippets).
 
 import type { WebAppImageKey } from '../webAppImages';
-import type { ArticleImage } from './article';
+import type { ArticleCompare, ArticleImage, ArticleStat } from './article';
 
 export type FeatureKey =
   | 'ai-coach'
@@ -27,6 +27,10 @@ interface FeatureSection {
   bullets?: string[];
   /** Numbers the bullets (a pairing flow, a protocol). */
   ordered?: boolean;
+  /** Figure cards under the body (ArticleSection). */
+  stats?: ArticleStat[];
+  /** Comparison table under the body (ArticleSection). */
+  compare?: ArticleCompare;
   /** Screenshot next to the section (rich layout only), key into webAppImages. */
   image?: WebAppImageKey;
   imageAlt?: string;
@@ -76,12 +80,13 @@ export interface FeatureContent {
   stepsTitle?: string;
   steps?: { title: string; body: string }[];
   platforms?: FeaturePlatforms;
+  /** Heading over the FAQ; defaults to `featuresIndexMeta`. */
   faqTitle?: string;
 }
 
 export const featuresIndexMeta = {
-  en: { backHome: 'Back to Homepage', relatedTitle: 'Keep reading' },
-  de: { backHome: 'Zurück zur Startseite', relatedTitle: 'Weiterlesen' }
+  en: { backHome: 'Back to Homepage', relatedTitle: 'Keep reading', faqTitle: 'Questions and answers' },
+  de: { backHome: 'Zurück zur Startseite', relatedTitle: 'Weiterlesen', faqTitle: 'Fragen und Antworten' }
 } as const;
 
 export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent>> = {
@@ -297,80 +302,100 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'zwift-click': {
       datePublished: '2026-07-28',
-      dateModified: '2026-11-13',
+      dateModified: '2026-12-10',
       seoTitle: 'Virtual Shifting Without Zwift | Zwift Click in ENDURE',
       seoDescription:
-        'Virtual Shifting with your Zwift Click, no Zwift subscription: change your ERG target and trainer resistance straight from the handlebar. Verified on Click v1.',
+        'Virtual Shifting with your Zwift Click, no Zwift subscription: one press changes your ERG target or trainer resistance from the handlebar. Verified on Click v1.',
       breadcrumb: 'Virtual Shifting',
       h1: 'Virtual Shifting with the Zwift Click, without Zwift',
-      subtitle: 'Change resistance and ERG target from the bars. Verified on Click v1.',
+      subtitle:
+        'One press moves your ERG target by 1 % or the trainer resistance by one level. No Zwift subscription needed. Verified on Click v1.',
       hero: {
         src: '/assets/zwift_click/zwift_click_landscape.min.webp',
         width: 1536,
         height: 1024,
-        alt: 'Two Zwift Click remotes next to a phone running an ENDURE workout in ERG mode'
+        alt: 'The two units of a Zwift Click v2 next to a phone running an ENDURE workout, the ride screen showing the new intensity of 114 %'
       },
       directAnswer:
-        'Yes, your Zwift Click works outside Zwift. Pair it with ENDURE over standard Bluetooth and the buttons change your ERG target in structured workouts and trainer resistance in SIM mode, so you adjust intensity from the handlebar and leave the phone alone. Verified with Click v1. ENDURE does not simulate a cassette: the buttons act on resistance directly.',
+        'Yes, your Zwift Click works outside Zwift. Pair it with ENDURE over Bluetooth and the buttons change your ERG target in a structured workout and the trainer resistance in SIM mode, so you adjust intensity from the handlebar and leave the phone alone. You need no Zwift account and no Zwift subscription. Verified with Click v1. ENDURE does not simulate a cassette: the buttons act on resistance directly.',
       sections: [
         {
           title: 'What does Virtual Shifting do in ENDURE?',
           body:
-            'It puts control of your effort on the handlebar. Press up and the trainer gets harder, press down and it gets easier. The gesture is the same as shifting, but it acts on resistance or on your workout target directly, because ENDURE does not simulate gear ratios. Nothing moves on the bike, so the chain does not rub and the drivetrain does not wear, and you do not have to sit up mid-interval to reach the screen.'
+            'It puts control of your effort on the handlebar. Press plus and the trainer gets harder, press minus and it gets easier. The gesture is the same as shifting, but it acts on resistance or on your workout target directly, because ENDURE does not simulate gear ratios. Nothing moves on the bike, so the chain does not rub and the drivetrain does not wear. Each press shows the new value in large digits on the ride screen, so you can read it from the saddle.'
         },
         {
           title: 'What exactly do the buttons change?',
           body:
-            'The mapping follows what you are riding at that moment, and you do not configure anything:',
+            'The mapping follows what you are riding at that moment, and you do not configure anything. One press is one small step, the same as one tap on plus or minus on the screen:',
+          stats: [
+            { label: 'Structured workout', value: '±1 %', note: 'of the workout intensity, from 50 to 200\u00a0%.' },
+            { label: 'Free Ride in ERG mode', value: '±3 W', note: 'on your target watts.' },
+            { label: 'SIM mode', value: '±1 level', note: 'of trainer resistance, on a scale from 0 to 100.' }
+          ],
           bullets: [
-            '<strong>In a structured workout:</strong> the buttons move your ERG target up or down in steps. That helps when a block is slightly too hard on the day, or too easy.',
-            '<strong>In SIM mode and Free Ride:</strong> the buttons step trainer resistance up and down, so you can simulate a rise or back off without stopping.',
-            '<strong>What they do not do:</strong> ENDURE does not model a cassette, so no gear number is shown and no gear ratio is calculated. Your legs feel the same change, but it comes from trainer resistance.'
+            '<strong>The change stays:</strong> in a workout it applies to every interval that follows, and it survives a pause.',
+            '<strong>What the buttons do not do:</strong> ENDURE does not model a cassette, so no gear number is shown and no gear ratio is calculated. Your legs feel the same change, but it comes from trainer resistance.'
           ]
+        },
+        {
+          title: 'How is it different from Virtual Shifting in Zwift?',
+          body:
+            'Zwift simulates a drivetrain: a press moves you to another calculated gear, and the game shows the gear number. ENDURE leaves the gears out and changes the load itself. In the pedals both feel like harder or easier, from the bars.',
+          compare: {
+            caption: 'Virtual Shifting in ENDURE and in Zwift',
+            cols: ['', 'ENDURE', 'Zwift'],
+            rows: [
+              ['One press changes', 'Your ERG target or the trainer resistance', 'A simulated gear'],
+              ['Gear number on screen', 'No', 'Yes'],
+              ['Trainer', 'Any smart trainer ENDURE controls over Bluetooth', 'A trainer that supports Zwift virtual shifting'],
+              ['Account', 'ENDURE, free for the first 14 days', 'Zwift membership']
+            ]
+          }
         },
         {
           title: 'Can you use it without Zwift?',
           body:
-            'Yes. The Click is a Bluetooth device, and any app that reads it can use it. In ENDURE it appears in the normal sensor list next to your trainer, power meter and heart-rate strap, and once paired it stays paired. You do not need a Zwift account or a subscription, and the Zwift app does not have to run in the background.'
+            'Yes. The Click is a Bluetooth device, and any app that reads it can use it. In ENDURE it has its own slot in the device list, next to your trainer, power meter and heart-rate strap, and once paired it reconnects by itself. You do not need a Zwift account or a subscription, and the Zwift app does not have to run in the background.'
         },
         {
           title: 'Which Zwift Click generations are supported?',
-          body:
-            'We have tested one generation so far, and that is the only one we claim:',
+          body: 'There are two generations, and they are at different stages:',
           bullets: [
-            '<strong>Click v1: verified.</strong> Pairing and handlebar control are confirmed end to end with v1 hardware.',
-            '<strong>Click v2: not verified yet.</strong> We have not tested it. The trial is free, so pairing one is the fastest way to find out, and we would like to hear the result.'
+            '<strong>Click v1: verified.</strong> Pairing and handlebar control are confirmed end to end with v1 hardware. Plus is up, minus is down.',
+            '<strong>Click v2: in the app, not confirmed yet.</strong> Since December 2026 ENDURE pairs the two units of a v2. Shifting runs on the right-hand unit: + is up, B is down. A button check under the Controller slot shows "Shifting works" once your presses arrive. We have not confirmed a v2 on our own hardware, so we would like to hear what the check shows on yours.'
           ]
         },
         {
           title: 'Why does handlebar control matter indoors?',
           body:
-            'Intervals are the worst time to reach for a phone: you are breathing hard, the bike is rocking, and a mistimed tap costs you the rest of the effort. With the controls on the bars, your hands stay where they are. ERG mode also becomes more usable for riders who adjust often, because a 10-watt correction in the third rep happens without breaking position.'
+            'Intervals are the worst time to reach for a phone: you are breathing hard, the bike is rocking, and a mistimed tap costs you the rest of the effort. With the controls on the bars, your hands stay where they are. ERG mode also becomes more usable for riders who adjust often, because taking 3 % off in the third rep happens without breaking position.'
         },
         {
           title: 'How do you pair the Click with ENDURE?',
           body:
-            'Pairing is the same flow as for any other Bluetooth device in the app, and it works the same way on iOS and Android. You do not need a second app or a bridge, and you do not have to touch the firmware.',
+            'Pairing is the same flow as for any other Bluetooth device in the app, and it works the same way on iOS and Android. You do not need a second app or a bridge.',
           ordered: true,
           bullets: [
             'Wake the Click by pressing a button.',
-            'Open the sensor screen in ENDURE.',
-            'Select the Click when it appears in the list.'
+            'Open the device list in ENDURE and tap the Controller slot.',
+            'Select the Click when it appears.',
+            'Start your ride and press plus: the new target appears on the ride screen.'
           ]
         }
       ],
       faq: [
-        {
-          q: 'Is this the same Virtual Shifting as in Zwift?',
-          a: 'Not mechanically. Zwift pairs a Click with the Zwift Cog and simulates a cassette, so you shift between calculated gear ratios. In ENDURE the Click acts directly on trainer resistance in SIM mode, or on your ERG target inside a workout. The pedals feel the same (harder or easier, from the bars), but ENDURE does not model gears and shows no gear number.'
-        },
         {
           q: 'Does it work without a Zwift subscription?',
           a: 'Yes. The Click pairs directly with ENDURE over Bluetooth. A Zwift subscription is only needed to use Zwift itself.'
         },
         {
           q: 'Does it work with Zwift Click v2?',
-          a: 'Not verified yet. Our confirmed hardware is Click v1, and we have not tested a v2. If you have one, pairing it costs nothing and we would like to know.'
+          a: 'Support for the v2 is in the app since December 2026, but we have not confirmed it on our own hardware. Pair the right-hand unit: + shifts up and B shifts down, and the button check under the Controller slot tells you whether your presses arrive. Our confirmed hardware is Click v1.'
+        },
+        {
+          q: 'Can I ride ENDURE with a Zwift Cog?',
+          a: 'Yes. With a Cog the chain stays on one sprocket. In ERG mode the trainer holds your target watts whatever the gear, and in SIM mode the resistance steps of the Click do the job the gears would do.'
         },
         {
           q: 'What should I lower first when a workout is too hard?',
@@ -381,10 +406,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           a: 'You need a smart trainer ENDURE can control, which means one that speaks the Bluetooth FTMS standard. That is the same requirement as ERG mode, since the buttons act on trainer resistance.'
         }
       ],
+      faqTitle: 'Questions about the Zwift Click',
       relatedTitle: 'Keep reading',
       related: [
         { href: '/supported-trainers', label: 'Which smart trainers work with ENDURE' },
-        { href: '/vs/zwift', label: 'ENDURE as a Zwift alternative' }
+        { href: '/vs/zwift', label: 'ENDURE as a Zwift alternative' },
+        { href: '/guides/zwo-mrc-erg-files', label: 'ZWO, MRC and ERG workout files explained' }
       ],
       ctaTitle: 'Put your Click to work',
       ctaBody:
@@ -863,80 +890,100 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
     },
     'zwift-click': {
       datePublished: '2026-07-28',
-      dateModified: '2026-11-13',
+      dateModified: '2026-12-10',
       seoTitle: 'Virtual Shifting ohne Zwift | Zwift Click in ENDURE',
       seoDescription:
-        'Virtual Shifting mit deinem Zwift Click, ohne Zwift-Abo: ERG-Ziel und Trainer-Widerstand direkt vom Lenker ändern. Mit Click v1 verifiziert.',
+        'Virtual Shifting mit deinem Zwift Click, ohne Zwift-Abo: Ein Tastendruck ändert ERG-Ziel oder Trainer-Widerstand direkt vom Lenker. Mit Click v1 verifiziert.',
       breadcrumb: 'Virtual Shifting',
       h1: 'Virtual Shifting mit dem Zwift Click, ohne Zwift',
-      subtitle: 'Widerstand und ERG-Ziel vom Lenker ändern. Mit Click v1 verifiziert.',
+      subtitle:
+        'Ein Tastendruck ändert dein ERG-Ziel um 1 % oder den Trainer-Widerstand um eine Stufe. Ohne Zwift-Abo. Mit Click v1 verifiziert.',
       hero: {
         src: '/assets/zwift_click/zwift_click_landscape.min.webp',
         width: 1536,
         height: 1024,
-        alt: 'Zwei Zwift-Click-Fernbedienungen neben einem Handy, auf dem ein ENDURE-Workout im ERG-Modus läuft'
+        alt: 'Die zwei Einheiten eines Zwift Click v2 neben einem Handy mit einem ENDURE-Workout, der Ride-Screen zeigt die neue Intensität von 114 %'
       },
       directAnswer:
-        'Ja, dein Zwift Click funktioniert auch außerhalb von Zwift. Du verbindest ihn per Standard-Bluetooth mit ENDURE, und die Tasten ändern dein ERG-Ziel im strukturierten Workout sowie den Trainer-Widerstand im SIM-Modus. Du regelst die Intensität also am Lenker und lässt das Handy liegen. Mit Click v1 verifiziert. ENDURE simuliert keine Kassette: Die Tasten wirken direkt auf den Widerstand.',
+        'Ja, dein Zwift Click funktioniert auch außerhalb von Zwift. Du verbindest ihn per Bluetooth mit ENDURE, und die Tasten ändern dein ERG-Ziel im strukturierten Workout sowie den Trainer-Widerstand im SIM-Modus. Du regelst die Intensität also am Lenker und lässt das Handy liegen. Du brauchst weder ein Zwift-Konto noch ein Zwift-Abo. Mit Click v1 verifiziert. ENDURE simuliert keine Kassette: Die Tasten wirken direkt auf den Widerstand.',
       sections: [
         {
           title: 'Was macht Virtual Shifting in ENDURE?',
           body:
-            'Es legt die Kontrolle über deine Belastung an den Lenker. Hochdrücken macht den Trainer schwerer, runterdrücken leichter. Die Handbewegung ist dieselbe wie beim Schalten, sie wirkt aber direkt auf den Widerstand oder auf dein Workout-Ziel, weil ENDURE keine Übersetzungen simuliert. Am Rad bewegt sich nichts, die Kette schleift also nicht und der Antrieb verschleißt nicht, und du musst dich mitten im Intervall nicht aufrichten, um an den Screen zu kommen.'
+            'Es legt die Kontrolle über deine Belastung an den Lenker. Plus macht den Trainer schwerer, Minus leichter. Die Handbewegung ist dieselbe wie beim Schalten, sie wirkt aber direkt auf den Widerstand oder auf dein Workout-Ziel, weil ENDURE keine Übersetzungen simuliert. Am Rad bewegt sich nichts, die Kette schleift also nicht und der Antrieb verschleißt nicht. Jeder Tastendruck zeigt den neuen Wert in großen Ziffern auf dem Ride-Screen, du liest ihn also vom Sattel aus.'
         },
         {
           title: 'Was genau ändern die Tasten?',
           body:
-            'Die Belegung richtet sich danach, was du gerade fährst. Einstellen musst du nichts:',
+            'Die Belegung richtet sich danach, was du gerade fährst. Einstellen musst du nichts. Ein Tastendruck ist ein kleiner Schritt, genau wie ein Tipp auf Plus oder Minus am Screen:',
+          stats: [
+            { label: 'Strukturiertes Workout', value: '±1 %', note: 'der Workout-Intensität, von 50 bis 200\u00a0%.' },
+            { label: 'Free Ride im ERG-Modus', value: '±3 W', note: 'auf deine Zielwatt.' },
+            { label: 'SIM-Modus', value: '±1 Stufe', note: 'Trainer-Widerstand, auf einer Skala von 0 bis 100.' }
+          ],
           bullets: [
-            '<strong>Im strukturierten Workout:</strong> Die Tasten heben oder senken dein ERG-Ziel in Schritten. Das hilft, wenn ein Block an diesem Tag etwas zu hart ist oder zu leicht.',
-            '<strong>Im SIM-Modus und Free Ride:</strong> Die Tasten regeln den Trainer-Widerstand rauf und runter. So simulierst du einen Anstieg oder nimmst zurück, ohne anzuhalten.',
-            '<strong>Was sie nicht tun:</strong> ENDURE modelliert keine Kassette. Es wird also keine Gangnummer angezeigt und keine Übersetzung berechnet. Deine Beine spüren dieselbe Änderung, sie kommt aber vom Trainer-Widerstand.'
+            '<strong>Die Änderung bleibt:</strong> Im Workout gilt sie für alle folgenden Intervalle, und eine Pause übersteht sie auch.',
+            '<strong>Was die Tasten nicht tun:</strong> ENDURE modelliert keine Kassette. Es wird also keine Gangnummer angezeigt und keine Übersetzung berechnet. Deine Beine spüren dieselbe Änderung, sie kommt aber vom Trainer-Widerstand.'
           ]
+        },
+        {
+          title: 'Was ist der Unterschied zum Virtual Shifting in Zwift?',
+          body:
+            'Zwift simuliert einen Antrieb: Ein Tastendruck bringt dich in einen anderen berechneten Gang, und das Spiel zeigt die Gangnummer. ENDURE lässt die Gänge weg und ändert die Belastung selbst. In den Pedalen fühlt sich beides nach schwerer oder leichter an, vom Lenker aus.',
+          compare: {
+            caption: 'Virtual Shifting in ENDURE und in Zwift',
+            cols: ['', 'ENDURE', 'Zwift'],
+            rows: [
+              ['Ein Tastendruck ändert', 'Dein ERG-Ziel oder den Trainer-Widerstand', 'Einen simulierten Gang'],
+              ['Gangnummer am Screen', 'Nein', 'Ja'],
+              ['Trainer', 'Jeder Smart Trainer, den ENDURE per Bluetooth steuert', 'Ein Trainer, der Zwift Virtual Shifting unterstützt'],
+              ['Konto', 'ENDURE, die ersten 14 Tage gratis', 'Zwift-Mitgliedschaft']
+            ]
+          }
         },
         {
           title: 'Funktioniert es ohne Zwift?',
           body:
-            'Ja. Der Click ist ein Bluetooth-Gerät, und jede App, die ihn ausliest, kann ihn nutzen. In ENDURE erscheint er in der normalen Sensorliste neben Trainer, Powermeter und Herzfrequenzgurt, und einmal gekoppelt bleibt er gekoppelt. Du brauchst weder ein Zwift-Konto noch ein Abo, und die Zwift-App muss nicht im Hintergrund laufen.'
+            'Ja. Der Click ist ein Bluetooth-Gerät, und jede App, die ihn ausliest, kann ihn nutzen. In ENDURE hat er einen eigenen Platz in der Geräteliste, neben Trainer, Powermeter und Herzfrequenzgurt, und einmal gekoppelt verbindet er sich von selbst wieder. Du brauchst weder ein Zwift-Konto noch ein Abo, und die Zwift-App muss nicht im Hintergrund laufen.'
         },
         {
           title: 'Welche Zwift-Click-Generationen sind unterstützt?',
-          body:
-            'Bisher haben wir eine Generation getestet, und nur für die sagen wir zu, dass sie funktioniert:',
+          body: 'Es gibt zwei Generationen, und sie sind unterschiedlich weit:',
           bullets: [
-            '<strong>Click v1: verifiziert.</strong> Pairing und Lenkersteuerung sind mit v1-Hardware durchgehend bestätigt.',
-            '<strong>Click v2: noch nicht verifiziert.</strong> Wir haben ihn nicht getestet. Der Test ist gratis, Koppeln ist also der schnellste Weg zur Antwort, und wir hören das Ergebnis gern.'
+            '<strong>Click v1: verifiziert.</strong> Pairing und Lenkersteuerung sind mit v1-Hardware durchgehend bestätigt. Plus schaltet hoch, Minus runter.',
+            '<strong>Click v2: in der App, noch nicht bestätigt.</strong> Seit Dezember 2026 koppelt ENDURE die zwei Einheiten eines v2. Geschaltet wird an der rechten Einheit: + schaltet hoch, B runter. Ein Tastentest unter dem Controller-Platz zeigt „Schalten funktioniert“, sobald deine Tastendrücke ankommen. Auf eigener Hardware haben wir einen v2 noch nicht bestätigt, deshalb hören wir gern, was der Test bei dir zeigt.'
           ]
         },
         {
           title: 'Warum ist Lenkersteuerung indoor so wichtig?',
           body:
-            'Im Intervall stört der Griff zum Handy am meisten: Du atmest schwer, das Rad wippt, und ein verrutschter Tap kostet dich den Rest der Belastung. Mit der Bedienung am Lenker bleiben die Hände, wo sie sind. Der ERG-Modus wird außerdem für alle brauchbarer, die häufig nachjustieren: 10 Watt weniger in der dritten Wiederholung, ohne die Position zu verlassen.'
+            'Im Intervall stört der Griff zum Handy am meisten: Du atmest schwer, das Rad wippt, und ein verrutschter Tap kostet dich den Rest der Belastung. Mit der Bedienung am Lenker bleiben die Hände, wo sie sind. Der ERG-Modus wird außerdem für alle brauchbarer, die häufig nachjustieren: 3 % weniger in der dritten Wiederholung, ohne die Position zu verlassen.'
         },
         {
           title: 'Wie koppelst du den Click mit ENDURE?',
           body:
-            'Das Pairing läuft wie bei jedem anderen Bluetooth-Gerät in der App, auf iOS und Android identisch. Du brauchst keine zweite App und keine Bridge, und an der Firmware musst du nichts ändern.',
+            'Das Pairing läuft wie bei jedem anderen Bluetooth-Gerät in der App, auf iOS und Android identisch. Du brauchst keine zweite App und keine Bridge.',
           ordered: true,
           bullets: [
             'Click per Tastendruck aufwecken.',
-            'In ENDURE den Sensor-Screen öffnen.',
-            'Den Click auswählen, sobald er in der Liste auftaucht.'
+            'In ENDURE die Geräteliste öffnen und auf den Controller-Platz tippen.',
+            'Den Click auswählen, sobald er auftaucht.',
+            'Fahrt starten und Plus drücken: Das neue Ziel erscheint am Ride-Screen.'
           ]
         }
       ],
       faq: [
-        {
-          q: 'Ist das dasselbe Virtual Shifting wie in Zwift?',
-          a: 'Mechanisch nicht. Zwift kombiniert den Click mit dem Zwift Cog und simuliert eine Kassette, du schaltest also zwischen berechneten Übersetzungen. In ENDURE wirkt der Click direkt auf den Trainer-Widerstand im SIM-Modus oder auf dein ERG-Ziel im Workout. In den Pedalen fühlt es sich gleich an (schwerer oder leichter, vom Lenker), ENDURE modelliert aber keine Gänge und zeigt keine Gangnummer.'
-        },
         {
           q: 'Funktioniert es ohne Zwift-Abo?',
           a: 'Ja. Der Click verbindet sich direkt per Bluetooth mit ENDURE. Ein Zwift-Abo brauchst du nur für Zwift selbst.'
         },
         {
           q: 'Funktioniert es mit dem Zwift Click v2?',
-          a: 'Noch nicht verifiziert. Unsere bestätigte Hardware ist Click v1, einen v2 haben wir nicht getestet. Wenn du einen hast: Koppeln kostet nichts, und wir würden das Ergebnis gern wissen.'
+          a: 'Die Unterstützung für den v2 ist seit Dezember 2026 in der App, auf eigener Hardware haben wir sie aber noch nicht bestätigt. Kopple die rechte Einheit: + schaltet hoch, B runter, und der Tastentest unter dem Controller-Platz zeigt dir, ob deine Tastendrücke ankommen. Unsere bestätigte Hardware ist Click v1.'
+        },
+        {
+          q: 'Kann ich ENDURE mit einem Zwift Cog fahren?',
+          a: 'Ja. Mit einem Cog bleibt die Kette auf einem Ritzel. Im ERG-Modus hält der Trainer deine Zielwatt, egal in welchem Gang, und im SIM-Modus übernehmen die Widerstandsstufen des Click, was sonst die Gänge tun.'
         },
         {
           q: 'Was nehme ich zuerst zurück, wenn ein Workout zu hart ist?',
@@ -947,10 +994,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           a: 'Du brauchst einen Smart Trainer, den ENDURE steuern kann, also einen, der den Bluetooth-Standard FTMS spricht. Dieselbe Voraussetzung wie beim ERG-Modus, denn die Tasten wirken auf den Trainer-Widerstand.'
         }
       ],
+      faqTitle: 'Fragen zum Zwift Click',
       relatedTitle: 'Weiterlesen',
       related: [
         { href: '/supported-trainers', label: 'Welche Smart Trainer mit ENDURE funktionieren' },
-        { href: '/vs/zwift', label: 'ENDURE als Zwift Alternative' }
+        { href: '/vs/zwift', label: 'ENDURE als Zwift Alternative' },
+        { href: '/guides/zwo-mrc-erg-files', label: 'ZWO-, MRC- und ERG-Workout-Dateien erklärt' }
       ],
       ctaTitle: 'Setz deinen Click ein',
       ctaBody:

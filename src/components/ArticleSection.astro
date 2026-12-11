@@ -4,7 +4,7 @@
  * bullet list (numbered when the order matters) and an optional picture or
  * screen recording of the app.
  */
-import type { ArticleImage, ArticleVideo } from '../i18n/article';
+import type { ArticleCompare, ArticleImage, ArticleStat, ArticleVideo } from '../i18n/article';
 
 interface Props {
   id?: string;
@@ -13,16 +13,63 @@ interface Props {
   bullets?: string[];
   /** Numbers the bullets: a protocol or a pairing flow. */
   ordered?: boolean;
+  /** Figure cards under the body: one number each (a step size, a range). */
+  stats?: ArticleStat[];
+  /** Two things side by side, row by row; stacks per row below `sm`. */
+  compare?: ArticleCompare;
   image?: ArticleImage;
   video?: ArticleVideo;
 }
 
-const { id, title, body, bullets, ordered, image, video } = Astro.props;
+const { id, title, body, bullets, ordered, stats, compare, image, video } = Astro.props;
 ---
 
 <section id={id} class="scroll-mt-8">
   <h2 class="mb-3 text-2xl font-bold text-slate-900">{title}</h2>
   <p class="text-lg leading-relaxed">{body}</p>
+
+  {stats && (
+    <dl class="mt-6 grid gap-3 sm:grid-cols-3">
+      {stats.map((stat) => (
+        <div class="card-surface flex flex-col rounded-[14px] px-5 py-4">
+          {/* The number leads, so the three line up whatever the label's length. */}
+          <dt class="mt-2 font-semibold leading-snug text-slate-900">{stat.label}</dt>
+          <dd class="order-first whitespace-nowrap font-mono text-2xl font-medium tracking-tight text-accent md:text-3xl lg:text-2xl xl:text-3xl">{stat.value}</dd>
+          <dd class="mt-1 leading-snug text-slate-600">{stat.note}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  {compare && (
+    <div class="mt-6 overflow-hidden rounded-2xl border border-slate-200">
+      <table class="vs-table w-full border-collapse text-left">
+        <caption class="sr-only">{compare.caption}</caption>
+        <thead>
+          <tr class="bg-slate-100 max-sm:sr-only">
+            <th class="px-5 py-4 text-sm font-bold text-slate-900">{compare.cols[0]}</th>
+            <th class="px-5 py-4 text-sm font-bold text-accent">{compare.cols[1]}</th>
+            <th class="px-5 py-4 text-sm font-bold text-slate-900">{compare.cols[2]}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {compare.rows.map((row, idx) => (
+            <tr class={idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'}>
+              <th scope="row" class="border-t border-slate-200 px-5 py-4 align-top font-semibold text-slate-900 max-sm:pb-1 max-sm:text-lg">
+                {row[0]}
+              </th>
+              <td data-label={compare.cols[1]} class="vs-endure border-t border-slate-200 px-5 py-4 align-top font-medium text-slate-700 max-sm:border-t-0 max-sm:py-2">
+                {row[1]}
+              </td>
+              <td data-label={compare.cols[2]} class="border-t border-slate-200 px-5 py-4 align-top font-medium text-slate-600 max-sm:border-t-0 max-sm:pt-2">
+                {row[2]}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
 
   {bullets && ordered && (
     <ol class="mt-5 space-y-3">

@@ -60,7 +60,13 @@ export const GET: APIRoute = () => {
       out.push('', page.steps.map((s, i) => `${i + 1}. **${plain(s.title)}**: ${plain(s.body)}`).join('\n'));
     }
     for (const s of page.sections) {
-      out.push('', `#### ${plain(s.title)}`, '', plain(s.body) + bullets(s.bullets));
+      out.push('', `#### ${plain(s.title)}`, '', plain(s.body));
+      if (s.stats) out.push('', s.stats.map((x) => `- ${plain(x.label)}: ${x.value} ${plain(x.note)}`).join('\n'));
+      if (s.bullets?.length) out.push(bullets(s.bullets).replace(/^\n/, ''));
+      if (s.compare) {
+        const [, a, b] = s.compare.cols;
+        out.push('', s.compare.rows.map((r) => `- ${plain(r[0])}: ${a}: ${plain(r[1])}. ${b}: ${plain(r[2])}.`).join('\n'));
+      }
     }
     if (page.platforms) {
       const p = page.platforms;

@@ -250,3 +250,21 @@ a {
   height: 1px;
   background: var(--color-accent);
 }
+
+/* Comparison tables (VsPage, ArticleSection): below `sm` each row stacks,
+   the two cells labelled with their column names. */
+@media (max-width: 639px) {
+  .vs-table, .vs-table tbody, .vs-table tr, .vs-table th, .vs-table td { display: block; }
+  .vs-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-slate-500);
+  }
+  .vs-table td.vs-endure::before { color: var(--color-accent); }
+}

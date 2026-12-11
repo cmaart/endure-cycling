@@ -19,6 +19,21 @@ export interface ArticleVideo {
   label: string;
 }
 
+/** One figure in a card: what it applies to, the number, what the number means. */
+export interface ArticleStat {
+  label: string;
+  value: string;
+  note: string;
+}
+
+/** A three-column comparison: the row name, then the two things compared. */
+export interface ArticleCompare {
+  /** Read by screen readers only. */
+  caption: string;
+  cols: [string, string, string];
+  rows: [string, string, string][];
+}
+
 const strings = {
   en: {
     tocTitle: 'On this page',
