@@ -11,7 +11,7 @@ const pricing = getPricing(lang);
 // While a Trial Code campaign runs (config.homeCampaign), the section shows the
 // code's days in place of the 14 and the first card becomes a ticket whose stub
 // carries the code.
-const campaign = getCampaign();
+const campaign = getCampaign(lang);
 const c = (text: string) => (campaign ? withCampaign(text, campaign) : text);
 const days = campaign ? campaign.days : 14;
 const title = campaign ? c(t.campaign.title) : t.title;

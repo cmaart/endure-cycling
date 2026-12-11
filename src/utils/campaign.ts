@@ -1,4 +1,5 @@
 import { config } from '../config';
+import type { Lang } from './paths';
 
 export interface Campaign {
   code: string;
@@ -6,12 +7,12 @@ export interface Campaign {
 }
 
 /**
- * The Trial Code the homepage advertises, or null while no campaign runs
+ * The Trial Code the homepage advertises in `lang`, or null while no campaign runs
  * (`config.homeCampaign`). A code missing from `config.trialCodes` counts as
  * no campaign, so the site never shows a code without its number of days.
  */
-export function getCampaign(): Campaign | null {
-  const code = config.homeCampaign;
+export function getCampaign(lang: Lang): Campaign | null {
+  const code = config.homeCampaign?.[lang];
   if (!code) return null;
   const days = config.trialCodes[code];
   return days ? { code, days } : null;

@@ -21,7 +21,7 @@ const lang = Astro.currentLocale as 'en' | 'de' || 'en';
 const t = getTranslations(lang).hero;
 // While a Trial Code campaign runs, the first check mark names the code and
 // leads to the trial section, where it can be copied.
-const campaign = getCampaign();
+const campaign = getCampaign(lang);
 const campaignCheck = campaign ? withCampaign(getTranslations(lang).trial.campaign.heroCheck, campaign) : null;
 const screens = getTranslations(lang).appScreens;
 const iosUrl = config.platforms.ios.url;

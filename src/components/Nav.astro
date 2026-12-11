@@ -18,7 +18,7 @@ interface Props {
 const { lang = 'en', enPath, dePath, overlay = false } = Astro.props;
 const t = getTranslations(lang).nav;
 // The button names the campaign's days while a Trial Code campaign runs.
-const campaign = getCampaign();
+const campaign = getCampaign(lang);
 const ctaLabel = campaign ? withCampaign(t.ctaCampaign, campaign) : t.cta;
 const isGerman = lang === 'de';
 const home = localeHref(lang);

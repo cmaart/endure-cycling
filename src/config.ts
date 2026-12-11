@@ -38,13 +38,14 @@ export const config = {
   // from outside here, otherwise the invite page treats the link as empty.
   trialCodes: {
     SAISON27: 30,
+    SEASON27: 30,
     RENNRADNEWS30: 30,
     TRIATHLONSZENE30: 30,
   } as Record<string, number>,
-  // The code the homepage advertises (trial section, first hero check mark).
-  // Must be a key of `trialCodes`. Set to null to switch the campaign off; the
-  // site then shows the plain 14-day trial again.
-  homeCampaign: 'SAISON27' as string | null,
+  // The code the homepage advertises per language (trial section, first hero
+  // check mark, nav button). Each must be a key of `trialCodes`. Set to null to
+  // switch the campaign off; the site then shows the plain 14-day trial again.
+  homeCampaign: { en: 'SEASON27', de: 'SAISON27' } as { en: string; de: string } | null,
   // App Store rating shown in the SoftwareApplication schema (Layout.astro).
   // Source: App Store Austria storefront. The proof section copy in
   // translations.ts quotes the same numbers, so update both together.
