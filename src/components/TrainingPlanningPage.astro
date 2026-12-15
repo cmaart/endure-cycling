@@ -15,6 +15,7 @@ import BrowserIcon from './BrowserIcon.astro';
 import BetaTag from './BetaTag.astro';
 import { getFeatureContent } from '../i18n/features';
 import { getTranslations } from '../i18n/translations';
+import { getBlogStrings } from '../i18n/blog';
 import { localeHref, localeUrl } from '../utils/paths';
 import { featureFaqSchema, featureWebPageSchema } from '../utils/featureSchema';
 import { webAppImage } from '../webAppImages';
@@ -28,6 +29,8 @@ const { lang } = Astro.props;
 const t = getFeatureContent(lang, 'training-planning');
 const nav = getTranslations(lang).nav;
 const homeHref = localeHref(lang);
+const blogHref = localeHref(lang, '/blog');
+const blog = getBlogStrings(lang);
 const canonicalUrl = localeUrl(lang, '/features/training-planning');
 const pageSchema = featureWebPageSchema(t, canonicalUrl, lang);
 const faqSchema = featureFaqSchema(t.faq);
@@ -35,7 +38,7 @@ const hero = webAppImage(lang, 'calendar');
 const webAppHost = new URL(config.webApp.url).host;
 ---
 
-<Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.breadcrumb}>
+<Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.breadcrumb} breadcrumbParent={{ name: blog.breadcrumb, path: '/blog' }}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} slot="head" />
 
@@ -60,11 +63,13 @@ const webAppHost = new URL(config.webApp.url).host;
             <p class="text-[17px] leading-relaxed text-slate-800">{t.directAnswer}</p>
           </div>
 
-          <div data-placement="feature-hero" class="flex flex-wrap justify-center items-center gap-3 [&_img]:!h-10">
-            <StoreBadges lang={lang} />
-          </div>
-          <div class="mt-3">
-            <WebAppLink lang={lang} placement="feature-hero" />
+          <div data-download>
+            <div data-placement="feature-hero" class="flex flex-wrap justify-center items-center gap-3 [&_img]:!h-10">
+              <StoreBadges lang={lang} />
+            </div>
+            <div class="mt-3">
+              <WebAppLink lang={lang} placement="feature-hero" />
+            </div>
           </div>
         </div>
       </div>
@@ -209,7 +214,7 @@ const webAppHost = new URL(config.webApp.url).host;
 
       <!-- CTA -->
       <section class="container mx-auto px-6">
-        <div class="max-w-3xl mx-auto text-center card-surface p-8 md:p-10">
+        <div data-download class="max-w-3xl mx-auto text-center card-surface p-8 md:p-10">
           <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">{t.ctaTitle}</h2>
           <p class="text-lg leading-relaxed mb-6">{t.ctaBody}</p>
           <div data-placement="feature-cta" class="flex flex-wrap justify-center items-center gap-4">
@@ -235,8 +240,8 @@ const webAppHost = new URL(config.webApp.url).host;
             </li>
           ))}
         </ul>
-        <a href={homeHref} class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
-          ← {t.backHome}
+        <a href={blogHref} class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
+          ← {blog.allArticles}
         </a>
       </div>
     </section>

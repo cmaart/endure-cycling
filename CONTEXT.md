@@ -82,6 +82,10 @@ _Avoid_: presenting daily guidance as the coach's main feature; "AI coach light"
 Optional date the planning aims at. Planning works without one (from load, free days and the week type).
 _Avoid_: implying planning requires an event
 
+**Blog**:
+The one list of articles at `/blog/`: blog articles, training guides and feature pages. Two categories: "Training" (knowledge for riders, useful without the app) and "New in ENDURE" / "Neu in ENDURE" (what a feature does and how to use it).
+_Avoid_: News, Magazin, Ratgeber as a section name; a separate news section
+
 **Web app** / **Web-App**:
 ENDURE in the browser at app.endure-cycling.com: coach, training planning, analysis, workout library and builder. Records no rides and sells nothing; the header button reads "Launch app" / "App starten".
 _Avoid_: listing it as a store platform; "web version" for a reduced app

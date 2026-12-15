@@ -36,11 +36,13 @@ const portrait = image.height > image.width;
         {title}{beta && <BetaTag />}
       </h1>
       {subtitle && <p class="mb-7 text-lg font-medium text-slate-600 text-pretty md:text-xl">{subtitle}</p>}
-      <div data-placement={placement} class="flex flex-wrap items-center gap-3">
-        <StoreBadges lang={lang} />
+      <div data-download>
+        <div data-placement={placement} class="flex flex-wrap items-center gap-3">
+          <StoreBadges lang={lang} />
+        </div>
+        <p class="mt-4 text-sm font-medium text-slate-600">{note ?? s.trialNote}</p>
+        <WebAppLink lang={lang} placement={`${placement}_web`} class="mt-1" />
       </div>
-      <p class="mt-4 text-sm font-medium text-slate-600">{note ?? s.trialNote}</p>
-      <WebAppLink lang={lang} placement={`${placement}_web`} class="mt-1" />
     </div>
 
     {portrait ? (

@@ -1,0 +1,53 @@
+---
+/**
+ * The "how to do this in ENDURE" box of a blog post: numbered steps and the
+ * app screen they lead to, then the download. The picture sits beside the steps
+ * from `sm` up and below them on a phone, so the steps stay first on the screen.
+ */
+import StoreBadges from './StoreBadges.astro';
+import WebAppLink from './WebAppLink.astro';
+import type { BlogInApp } from '../i18n/blog/types';
+
+interface Props {
+  lang: 'en' | 'de';
+  inApp: BlogInApp;
+  id?: string;
+}
+
+const { lang, inApp, id } = Astro.props;
+const { image } = inApp;
+---
+
+<section id={id} class="card-surface p-6 sm:p-8">
+  <h2 class="mb-5 text-2xl font-bold text-slate-900">{inApp.title}</h2>
+  <div class="flex flex-col gap-8 sm:flex-row sm:items-start">
+    <div class="min-w-0 flex-1">
+      <ol class="space-y-4">
+        {inApp.steps.map((step, i) => (
+          <li class="flex items-start gap-4">
+            <span class="pt-0.5 font-mono text-accent" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="text-lg leading-relaxed" set:html={step} />
+          </li>
+        ))}
+      </ol>
+      {inApp.note && <p class="mt-5 leading-relaxed text-slate-600">{inApp.note}</p>}
+      <div data-download>
+        <div data-placement="blog_inapp" class="mt-6 flex flex-wrap items-center gap-3">
+          <StoreBadges lang={lang} lazy />
+        </div>
+        <WebAppLink lang={lang} placement="blog_inapp_web" class="mt-1" />
+      </div>
+    </div>
+    <div class="phone-frame mx-auto w-[200px] shrink-0 sm:mx-0 sm:w-[190px] md:w-[220px]">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        class="h-auto w-full"
+      />
+    </div>
+  </div>
+</section>

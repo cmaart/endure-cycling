@@ -12,6 +12,7 @@ import ArticleHero from './ArticleHero.astro';
 import ArticleAside from './ArticleAside.astro';
 import ArticleSection from './ArticleSection.astro';
 import { sectionId } from '../i18n/article';
+import { getBlogStrings } from '../i18n/blog';
 
 interface Props {
   lang: 'en' | 'de';
@@ -21,7 +22,8 @@ interface Props {
 const { lang, feature } = Astro.props;
 const t = getFeatureContent(lang, feature);
 const tr = getTranslations(lang);
-const homeHref = localeHref(lang);
+const blogHref = localeHref(lang, '/blog');
+const blog = getBlogStrings(lang);
 const canonicalUrl = localeUrl(lang, `/features/${feature}`);
 
 const pageSchema = featureWebPageSchema(t, canonicalUrl, lang);
@@ -30,7 +32,7 @@ const faqTitle = t.faqTitle ?? featuresIndexMeta[lang].faqTitle;
 const faqId = sectionId(t.sections.length);
 ---
 
-<Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.breadcrumb}>
+<Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.breadcrumb} breadcrumbParent={{ name: blog.breadcrumb, path: '/blog' }}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} slot="head" />
 
@@ -86,7 +88,7 @@ const faqId = sectionId(t.sections.length);
       </section>
 
       <!-- CTA -->
-      <section class="text-center card-surface p-8 mt-14 mb-10">
+      <section data-download class="text-center card-surface p-8 mt-14 mb-10">
         <h2 class="text-2xl font-bold text-slate-900 mb-3">{t.ctaTitle}</h2>
         <p class="text-lg leading-relaxed mb-6">{t.ctaBody}</p>
         <div data-placement="feature_cta" class="flex flex-wrap justify-center items-center gap-4">
@@ -109,8 +111,8 @@ const faqId = sectionId(t.sections.length);
       </ul>
     </section>
 
-    <a href={homeHref} class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
-      ← {t.backHome}
+    <a href={blogHref} class="inline-flex items-center gap-2 text-accent font-semibold hover:underline">
+      ← {blog.allArticles}
     </a>
     </div>
     {t.hero && (

@@ -1,0 +1,156 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from './Footer.astro';
+import StoreBadges from './StoreBadges.astro';
+import ArticleHero from './ArticleHero.astro';
+import ArticleAside from './ArticleAside.astro';
+import ArticleSection from './ArticleSection.astro';
+import BlogInApp from './BlogInApp.astro';
+import { blogPosts, formatBlogDate, getBlogStrings } from '../i18n/blog';
+import { sectionId } from '../i18n/article';
+import { localeHref, localeUrl, siteUrl } from '../utils/paths';
+import { featureFaqSchema } from '../utils/featureSchema';
+
+interface Props {
+  lang: 'en' | 'de';
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const t = blogPosts[lang][slug];
+const s = getBlogStrings(lang);
+const canonicalUrl = localeUrl(lang, `/blog/${slug}`);
+
+// The box sits after `inAppAfter` (an index into the sections), by default after the last one.
+const inAppAfter = Math.min(t.inAppAfter ?? t.sections.length - 1, t.sections.length - 1);
+const faqId = sectionId(t.sections.length);
+// Explicit booleans: `0 && <tag>` would print a "0" in JSX.
+const hasFaq = !!t.faq && t.faq.length > 0;
+const hasSources = !!t.sources && t.sources.length > 0;
+const railTitles = [...t.sections.map((section) => section.title), ...(hasFaq ? [s.faqTitle] : [])];
+
+// Company voice: author and publisher are the Organization, never a person.
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: t.h1,
+  description: t.seoDescription,
+  datePublished: t.datePublished,
+  dateModified: t.dateModified,
+  inLanguage: lang,
+  image: `${siteUrl}${t.hero.src}`,
+  mainEntityOfPage: canonicalUrl,
+  author: { '@type': 'Organization', name: 'ENDURE', url: siteUrl },
+  publisher: {
+    '@type': 'Organization',
+    name: 'ENDURE',
+    url: siteUrl,
+    logo: { '@type': 'ImageObject', url: `${siteUrl}/assets/ENDURE_lockup_exact_icon_4k.png` },
+  },
+};
+---
+
+<Layout title={t.seoTitle} description={t.seoDescription} lang={lang} breadcrumb={t.h1} breadcrumbParent={{ name: s.breadcrumb, path: '/blog' }}>
+  <link rel="alternate" type="application/rss+xml" title={s.feedLinkTitle} href={`${localeHref(lang, '/blog')}rss.xml`} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
+  {hasFaq && <script type="application/ld+json" set:html={JSON.stringify(featureFaqSchema(t.faq!))} slot="head" />}
+
+  <main class="pb-24 text-slate-800">
+    <ArticleHero lang={lang} title={t.h1} subtitle={t.teaser} image={t.hero} placement="blog_hero" />
+    <div class="page-container mt-12 grid gap-x-16 lg:mt-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div class="min-w-0 max-w-3xl">
+        <article>
+          <!-- Category, date and, only when it differs, the last update -->
+          <p class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-slate-600">
+            <a href={localeHref(lang, `/blog#${t.category}`)} class="font-semibold text-accent hover:underline">{s.categories[t.category]}</a>
+            <span aria-hidden="true">·</span>
+            <time datetime={t.datePublished}>{formatBlogDate(t.datePublished, lang)}</time>
+            {t.dateModified !== t.datePublished && (
+              <Fragment>
+                <span aria-hidden="true">·</span>
+                <span>{s.updated} <time datetime={t.dateModified}>{formatBlogDate(t.dateModified, lang)}</time></span>
+              </Fragment>
+            )}
+          </p>
+
+          <!-- Direct answer (featured-snippet target) -->
+          <p class="mb-12 rounded-2xl bg-accent/[0.06] px-6 py-5 text-lg font-medium leading-relaxed">
+            {t.directAnswer}
+          </p>
+
+          <div class="space-y-12">
+            {t.sections.map((section, i) => (
+              <Fragment>
+                <ArticleSection
+                  id={sectionId(i)}
+                  title={section.title}
+                  body={section.body}
+                  bullets={section.bullets}
+                  ordered={section.ordered}
+                  stats={section.stats}
+                  compare={section.compare}
+                  image={section.image}
+                  video={section.video}
+                />
+                {i === inAppAfter && <BlogInApp lang={lang} inApp={t.inApp} />}
+              </Fragment>
+            ))}
+          </div>
+
+          {hasFaq && (
+            <section id={faqId} class="mt-14 scroll-mt-8">
+              <h2 class="mb-5 text-2xl font-bold text-slate-900">{s.faqTitle}</h2>
+              <div class="space-y-4">
+                {t.faq!.map((item) => (
+                  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <h3 class="mb-2 text-lg font-bold text-slate-900">{item.q}</h3>
+                    <p class="font-medium leading-relaxed text-slate-600">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {hasSources && (
+            <section class="mt-14">
+              <h2 class="mb-3 text-lg font-bold text-slate-900">{s.sources}</h2>
+              <ul class="space-y-2 text-sm leading-relaxed text-slate-600">
+                {t.sources!.map((source) => (
+                  <li>
+                    <a href={source.url} target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-slate-900">{source.label}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <!-- CTA -->
+          <section data-download class="card-surface mb-10 mt-14 p-8 text-center">
+            <h2 class="mb-3 text-2xl font-bold text-slate-900">{t.ctaTitle}</h2>
+            <p class="mb-6 text-lg leading-relaxed">{t.ctaBody}</p>
+            <div data-placement="blog_cta" class="flex flex-wrap items-center justify-center gap-4">
+              <StoreBadges lang={lang} lazy />
+            </div>
+          </section>
+        </article>
+
+        <section class="mb-10">
+          <h2 class="mb-4 text-xl font-bold text-slate-900">{s.keepReading}</h2>
+          <ul class="space-y-2">
+            {t.related.map((link) => (
+              <li>
+                <a href={localeHref(lang, link.href)} class="font-semibold text-accent hover:underline">{link.label} →</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <a href={localeHref(lang, '/blog')} class="inline-flex items-center gap-2 font-semibold text-accent hover:underline">
+          ← {s.allArticles}
+        </a>
+      </div>
+      <ArticleAside lang={lang} sections={railTitles} title={t.ctaTitle} placement="blog_rail" />
+    </div>
+  </main>
+  <Footer />
+</Layout>

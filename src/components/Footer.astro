@@ -14,7 +14,7 @@ const t = tr.footer;
 const currentYear = new Date().getFullYear();
 const feedbackHref = localeHref(lang, '/feedback');
 const aboutHref = localeHref(lang, '/about');
-const guidesHref = localeHref(lang, '/guides');
+const blogHref = localeHref(lang, '/blog');
 // One footer link per comparison page; the labels live in translations.ts.
 const vsLabels: Record<(typeof vsKeys)[number], string> = {
   zwift: t.vsZwift,
@@ -57,7 +57,7 @@ const calculatorsHref = localeHref(lang, '/calculators');
 
 <footer class="relative overflow-hidden">
   <!-- Closing CTA -->
-  <section id="download" class="relative px-6 pt-24 pb-20 md:px-16 md:pt-32 md:pb-24 text-center">
+  <section id="download" data-download class="relative px-6 pt-24 pb-20 md:px-16 md:pt-32 md:pb-24 text-center">
     <div class="absolute -bottom-64 left-1/2 -translate-x-1/2 w-[900px] h-[500px] pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(194,85,43,0.06),transparent_70%)]" aria-hidden="true"></div>
 
     <h2 data-reveal class="relative mb-5 font-extrabold text-4xl md:text-6xl leading-[1.05] tracking-[-0.03em] text-slate-900">
@@ -137,8 +137,8 @@ const calculatorsHref = localeHref(lang, '/calculators');
             </a>
           </li>
           <li>
-            <a href={guidesHref} class="text-slate-600 hover:text-accent transition-colors text-sm">
-              {t.guides}
+            <a href={blogHref} class="text-slate-600 hover:text-accent transition-colors text-sm">
+              {t.blog}
             </a>
           </li>
           <li>

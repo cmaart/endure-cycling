@@ -1,0 +1,57 @@
+---
+/**
+ * One article card, shared by the blog overview and the homepage teaser. The
+ * whole card is the link. Images vary (phone screenshots 720x1600, landscape
+ * crops), so the picture sits in a fixed 16:10 area: portrait shots show the part
+ * named by `focus` (the top by default), and cards without a picture get the
+ * mark on the same tinted ground.
+ */
+import { localeHref } from '../utils/paths';
+import { formatBlogDate, getBlogStrings } from '../i18n/blog';
+import type { BlogListItem } from '../utils/blogList';
+
+interface Props {
+  lang: 'en' | 'de';
+  item: BlogListItem;
+  /** Heading level of the card title: h2 on the overview, h3 under a section heading. */
+  headingTag?: 'h2' | 'h3';
+}
+
+const { lang, item, headingTag: Heading = 'h2' } = Astro.props;
+const s = getBlogStrings(lang);
+const portrait = !!item.image && item.image.height > item.image.width;
+---
+
+<a href={localeHref(lang, item.href)} class="group flex h-full flex-col overflow-hidden card-surface hover-lift">
+  <div class="aspect-[16/10] w-full overflow-hidden bg-accent/[0.06]">
+    {item.image ? (
+      <img
+        src={item.image.src}
+        alt=""
+        width={item.image.width}
+        height={item.image.height}
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+        style={portrait ? `object-position: 50% ${item.focus ?? 0}%` : undefined}
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center">
+        <img src="/assets/endure-mark-black.webp" alt="" width="34" height="34" loading="lazy" decoding="async" class="h-14 w-14 object-contain opacity-20" />
+      </div>
+    )}
+  </div>
+  <div class="flex flex-1 flex-col p-6">
+    <p class="mb-2 flex flex-wrap items-center gap-x-2 font-mono text-xs uppercase tracking-[0.06em] text-accent-hover">
+      <span>{s.categories[item.category]}</span>
+      {item.isPost && (
+        <Fragment>
+          <span aria-hidden="true">·</span>
+          <time datetime={item.datePublished} class="normal-case tracking-normal text-slate-600">{formatBlogDate(item.datePublished, lang)}</time>
+        </Fragment>
+      )}
+    </p>
+    <Heading class="mb-2 text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-accent">{item.title}</Heading>
+    <p class="font-medium leading-relaxed text-slate-600">{item.description}</p>
+  </div>
+</a>

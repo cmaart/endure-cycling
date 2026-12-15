@@ -268,3 +268,10 @@ a {
   }
   .vs-table td.vs-endure::before { color: var(--color-accent); }
 }
+
+/* From-app mode (Layout.astro sets the class from ?from=app): readers who come from the app already have it, so the blocks that ask them to get or try it stay hidden. */
+/* In the base layer on purpose: among !important rules the earlier layer wins, so this also beats utilities like xl:!inline-flex. */
+@layer base {
+  .from-app [data-download] { display: none !important; }
+}
+.from-app footer { padding-top: 3rem; }

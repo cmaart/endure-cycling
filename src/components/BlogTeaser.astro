@@ -1,0 +1,33 @@
+---
+/**
+ * Homepage teaser: the three newest articles from the blog list, with a link
+ * to all of them. Sits before the FAQ.
+ */
+import BlogCard from './BlogCard.astro';
+import { getBlogStrings } from '../i18n/blog';
+import { getBlogList } from '../utils/blogList';
+import { localeHref } from '../utils/paths';
+
+const lang = (Astro.currentLocale as 'en' | 'de') || 'en';
+const s = getBlogStrings(lang);
+const items = getBlogList(lang).slice(0, 3);
+---
+
+<section id="blog" class="py-20 md:py-28 relative">
+  <div class="page-container">
+    <div class="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-reveal>
+      <div class="max-w-2xl">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-[-0.02em] mb-4 text-slate-900">{s.teaserTitle}</h2>
+        <p class="text-slate-600 text-lg">{s.teaserIntro}</p>
+      </div>
+      <a href={localeHref(lang, '/blog')} class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline">{s.teaserLink} →</a>
+    </div>
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+      {items.map((item) => (
+        <li>
+          <BlogCard lang={lang} item={item} headingTag="h3" />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

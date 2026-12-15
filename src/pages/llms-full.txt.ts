@@ -3,12 +3,13 @@ import { getTranslations } from '../i18n/translations';
 import { featurePages, type FeatureKey } from '../i18n/features';
 import { vsContent, vsKeys } from '../i18n/vs';
 import { guides, type GuideKey } from '../i18n/guides';
+import { blogKeys, blogPosts } from '../i18n/blog';
 import { calculatorKeys, calculatorPages } from '../i18n/calculators';
 import { withPrices } from '../utils/prices';
 import { localeUrl } from '../utils/paths';
 
 // Full-text companion to the hand-maintained public/llms.txt: the English copy of
-// the home FAQ, every feature page, comparison and guide as one Markdown file, so
+// the home FAQ, every feature page, comparison, guide and blog post as one Markdown file, so
 // an AI crawler can read what ENDURE does without rendering the site. Generated
 // from the same i18n objects as the pages, so it never drifts from them.
 
@@ -121,6 +122,31 @@ export const GET: APIRoute = () => {
     for (const s of g.sections) {
       out.push('', `#### ${plain(s.title)}`, '', plain(s.body) + bullets(s.bullets));
     }
+  }
+
+  out.push('', '## Blog');
+  for (const key of blogKeys) {
+    const post = blogPosts[lang][key];
+    out.push(
+      '',
+      `### ${plain(post.h1)}`,
+      '',
+      `Source: ${localeUrl(lang, `/blog/${key}`)} (published ${post.datePublished}, updated ${post.dateModified})`,
+      '',
+      plain(post.directAnswer),
+    );
+    for (const s of post.sections) {
+      out.push('', `#### ${plain(s.title)}`, '', s.body.map(plain).join('\n\n') + bullets(s.bullets));
+      if (s.stats) out.push('', s.stats.map((x) => `- ${plain(x.label)}: ${x.value} ${plain(x.note)}`).join('\n'));
+      if (s.compare) {
+        const [, a, b] = s.compare.cols;
+        out.push('', s.compare.rows.map((r) => `- ${plain(r[0])}: ${a}: ${plain(r[1])}. ${b}: ${plain(r[2])}.`).join('\n'));
+      }
+    }
+    out.push('', `#### ${plain(post.inApp.title)}`, '', post.inApp.steps.map((step, i) => `${i + 1}. ${plain(step)}`).join('\n'));
+    if (post.inApp.note) out.push('', plain(post.inApp.note));
+    out.push(faq(post.faq).replace(/^\n\n### FAQ/, '\n\n#### FAQ'));
+    if (post.sources?.length) out.push('', '#### Sources', '', post.sources.map((src) => `- ${plain(src.label)}: ${src.url}`).join('\n'));
   }
 
   out.push('', '## Free calculators');

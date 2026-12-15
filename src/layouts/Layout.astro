@@ -172,6 +172,23 @@ const storeUrls = Object.values(config.platforms)
     <!-- Scroll-reveal hides elements only when JS runs, so no-JS visitors and crawlers see everything -->
     <script is:inline>document.documentElement.classList.add('js');</script>
 
+    <!--
+      From-app mode: the ENDURE app opens blog links with ?from=app. Those readers
+      already have the app, so [data-download] blocks stay hidden. The flag sticks
+      for the session, so following an internal link keeps the mode. Runs before
+      first paint; blocked storage falls back to the URL parameter alone.
+    -->
+    <script is:inline>
+      (function () {
+        var fromApp = /[?&]from=app(&|$)/.test(location.search);
+        try {
+          if (fromApp) sessionStorage.setItem('endure.fromApp', '1');
+          else fromApp = sessionStorage.getItem('endure.fromApp') === '1';
+        } catch (e) {}
+        if (fromApp) document.documentElement.classList.add('from-app');
+      })();
+    </script>
+
     <!-- Styles -->
     <style is:global>
       @import "../styles/global.css";

@@ -1,0 +1,98 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from './Footer.astro';
+import BlogCard from './BlogCard.astro';
+import { getBlogStrings } from '../i18n/blog';
+import { getBlogList } from '../utils/blogList';
+import { localeHref, localeUrl } from '../utils/paths';
+
+interface Props {
+  lang: 'en' | 'de';
+}
+
+const { lang } = Astro.props;
+const s = getBlogStrings(lang);
+const items = getBlogList(lang);
+const filters = [
+  { key: 'all', label: s.all },
+  { key: 'training', label: s.categories.training },
+  { key: 'product', label: s.categories.product },
+];
+
+// ItemList marks the overview as a collection and names the articles in it.
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: s.h1,
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: item.title,
+    url: localeUrl(lang, item.href),
+  })),
+};
+---
+
+<Layout title={s.seoTitle} description={s.seoDescription} lang={lang} breadcrumb={s.breadcrumb}>
+  <link rel="alternate" type="application/rss+xml" title={s.feedLinkTitle} href={`${localeHref(lang, '/blog')}rss.xml`} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} slot="head" />
+
+  <main class="page-container pt-10 pb-24 text-slate-800">
+    <h1 class="text-[clamp(34px,4.6vw,52px)] font-bold leading-[1.05] tracking-[-0.025em] text-slate-900">{s.h1}</h1>
+    <p class="mt-4 max-w-[62ch] text-lg leading-relaxed text-slate-600">{s.intro}</p>
+
+    <!-- Without JavaScript the buttons stay hidden and every card shows. -->
+    <div role="group" aria-label={s.filterLabel} class="blog-filter mt-8 flex-wrap gap-2">
+      {filters.map((f) => (
+        <button
+          type="button"
+          data-filter={f.key}
+          aria-pressed={f.key === 'all' ? 'true' : 'false'}
+          class="inline-flex min-h-11 items-center rounded-full border border-slate-200 bg-white px-5 font-semibold text-slate-900 transition-colors hover:border-accent/50 aria-pressed:border-slate-900 aria-pressed:bg-slate-900 aria-pressed:text-white"
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => (
+        <li data-category={item.category}>
+          <BlogCard lang={lang} item={item} />
+        </li>
+      ))}
+    </ul>
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  .blog-filter { display: none; }
+  html.js .blog-filter { display: flex; }
+</style>
+
+<script>
+  // Filter state lives in the hash (#training, #product), so the category link
+  // on an article opens the overview already filtered.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.blog-filter [data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+  const keys = Array.from(buttons, (b) => b.dataset.filter);
+
+  function apply() {
+    const hash = location.hash.slice(1);
+    const active = keys.includes(hash) ? hash : 'all';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === active)));
+    cards.forEach((c) => { c.hidden = active !== 'all' && c.dataset.category !== active; });
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      const key = b.dataset.filter;
+      // Replace instead of push: a filter click is not a page the back button should visit.
+      history.replaceState(null, '', key === 'all' ? location.pathname + location.search : `#${key}`);
+      apply();
+    })
+  );
+  window.addEventListener('hashchange', apply);
+  apply();
+</script>

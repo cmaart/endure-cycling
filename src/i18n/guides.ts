@@ -68,7 +68,6 @@ export interface Guide {
   sections: GuideSection[];
   ctaTitle: string;
   ctaBody: string;
-  backToGuides: string;
   /** Picture for the hero; setting it switches GuidePage to the hero + download rail layout. */
   hero?: ArticleImage;
   /** Line under the hero badges; defaults to the trial note. */
@@ -77,22 +76,10 @@ export interface Guide {
 
 export const guidesIndex = {
   en: {
-    seoTitle: "Cycling Training Guides: FTP, Zones, Lactate & Heat",
-    seoDescription: "Science-based guides for cyclists: FTP tests and power zones, zone 2, sweet spot vs polarized, lactate LT1/LT2, heat training with CORE and workout files.",
-    h1: "Training Guides",
-    intro: "Practical, science-based knowledge for data-driven cyclists, written by the team behind ENDURE. FTP and power zones, zone 2 and training distribution, lactate thresholds, heat adaptation and the file formats in between. No fluff, just the physiology and how to apply it.",
-    readGuide: "Read guide",
-    moreGuides: "More guides",
-    backHome: "Back to Homepage"
+    moreGuides: "More guides"
   },
   de: {
-    seoTitle: "Trainings-Guides: FTP, Wattzonen, Laktat & Hitzetraining",
-    seoDescription: "Fundierte Guides für Radsportler: FTP-Test und Wattzonen, Zone 2, Sweet Spot vs. polarisiert, Laktat LT1/LT2, Hitzetraining mit CORE und Workout-Dateiformate.",
-    h1: "Trainings-Guides",
-    intro: "Praktisches, wissenschaftlich fundiertes Wissen für datengetriebene Radsportler, vom Team hinter ENDURE. FTP und Wattzonen, Zone 2 und Trainingsverteilung, Laktatschwellen, Hitzeadaption und die Dateiformate dazwischen. Kein Ballast, nur Physiologie und ihre Anwendung.",
-    readGuide: "Guide lesen",
-    moreGuides: "Weitere Guides",
-    backHome: "Zurück zur Startseite"
+    moreGuides: "Weitere Guides"
   }
 } as const;
 
@@ -164,8 +151,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Log your first lactate test in ENDURE",
-      ctaBody: "In-ride lactate logging and automatic LT1/LT2 estimation, on iOS, Android and Windows. Free for the first 14 days, no payment details needed.",
-      backToGuides: "All guides"
+      ctaBody: "In-ride lactate logging and automatic LT1/LT2 estimation, on iOS, Android and Windows. Free for the first 14 days, no payment details needed."
     },
     'heat-training-core-sensor': {
       seoTitle: "Heat Training with the CORE Sensor: Heat Zones Explained",
@@ -214,8 +200,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Train heat like power with ENDURE and CORE",
-      ctaBody: "Now on iOS, Android and Windows: native CORE integration, live heat zones on the ride screen, full post-ride analysis.",
-      backToGuides: "All guides"
+      ctaBody: "Now on iOS, Android and Windows: native CORE integration, live heat zones on the ride screen, full post-ride analysis."
     },
     'ftp-test-power-zones': {
       seoTitle: "FTP Test & Power Zones: How to Test and Calculate Yours",
@@ -272,8 +257,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Stop scheduling FTP tests",
-      ctaBody: "On iOS, Android and Windows, free for the first 14 days: FTP and VO2max modelled from the rides you already do, plus precise ERG control when you do want to test.",
-      backToGuides: "All guides"
+      ctaBody: "On iOS, Android and Windows, free for the first 14 days: FTP and VO2max modelled from the rides you already do, plus precise ERG control when you do want to test."
     },
     'zone-2-endurance-training': {
       seoTitle: "Zone 2 Training for Cyclists: How Much, How Hard, Why",
@@ -353,8 +337,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Keep your easy rides easy",
-      ctaBody: "On iOS, Android and Windows, free for the first 14 days. Steady ERG targets, time-in-zones after every ride, and LT1 estimated from your own lactate readings.",
-      backToGuides: "All guides"
+      ctaBody: "On iOS, Android and Windows, free for the first 14 days. Steady ERG targets, time-in-zones after every ride, and LT1 estimated from your own lactate readings."
     },
     'sweet-spot-vs-polarized': {
       seoTitle: "Sweet Spot vs Polarized Training: Which Fits Your Week?",
@@ -403,8 +386,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Build the week you decided on",
-      ctaBody: "On iOS, Android and Windows, free for the first 14 days: a curated library of physiologically meaningful sessions, plus the analysis to check what you actually rode.",
-      backToGuides: "All guides"
+      ctaBody: "On iOS, Android and Windows, free for the first 14 days: a curated library of physiologically meaningful sessions, plus the analysis to check what you actually rode."
     },
     'zwo-mrc-erg-files': {
       seoTitle: ".ZWO, .MRC and .ERG Workout Files: Formats and Import",
@@ -451,8 +433,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Bring your workouts with you",
-      ctaBody: "On iOS, Android and Windows, free for the first 14 days: import .ZWO, .MRC and .ERG files and ride them in ERG mode on any FTMS smart trainer.",
-      backToGuides: "All guides"
+      ctaBody: "On iOS, Android and Windows, free for the first 14 days: import .ZWO, .MRC and .ERG files and ride them in ERG mode on any FTMS smart trainer."
     },
     'cycling-marathon-training': {
       seoTitle: "Cycling Marathon Training: Ötztaler, Dreiländergiro & Co.",
@@ -543,8 +524,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Plan your training toward your event",
-      ctaBody: "Download ENDURE on iOS, Android or Windows, enter your event and let the coach draft your coming weeks. The first 14 days are free, without payment details.",
-      backToGuides: "All guides"
+      ctaBody: "Download ENDURE on iOS, Android or Windows, enter your event and let the coach draft your coming weeks. The first 14 days are free, without payment details."
     }
   },
   de: {
@@ -614,8 +594,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Logge deinen ersten Laktattest in ENDURE",
-      ctaBody: "Laktat-Eintrag während der Fahrt und automatische LT1/LT2-Schätzung, auf iOS, Android und Windows. Die ersten 14 Tage gratis, ohne Zahlungsdaten.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Laktat-Eintrag während der Fahrt und automatische LT1/LT2-Schätzung, auf iOS, Android und Windows. Die ersten 14 Tage gratis, ohne Zahlungsdaten."
     },
     'heat-training-core-sensor': {
       seoTitle: "Hitzetraining mit dem CORE-Sensor: Heat Zones erklärt",
@@ -664,8 +643,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Trainiere Hitze wie Watt mit ENDURE und CORE",
-      ctaBody: "Jetzt auf iOS, Android und Windows: native CORE-Integration, Live Heat Zones am Ride-Screen, volle Analyse nach der Fahrt.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Jetzt auf iOS, Android und Windows: native CORE-Integration, Live Heat Zones am Ride-Screen, volle Analyse nach der Fahrt."
     },
     'ftp-test-power-zones': {
       seoTitle: "FTP-Test & Wattzonen: testen und richtig berechnen",
@@ -722,8 +700,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Hör auf, FTP-Tests zu planen",
-      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: FTP und VO2max aus den Fahrten modelliert, die du ohnehin machst, plus präzise ERG-Steuerung, wenn du testen willst.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: FTP und VO2max aus den Fahrten modelliert, die du ohnehin machst, plus präzise ERG-Steuerung, wenn du testen willst."
     },
     'zone-2-endurance-training': {
       seoTitle: "Zone-2-Training für Radsportler: wie viel, wie hart, warum",
@@ -803,8 +780,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Halte deine lockeren Fahrten locker",
-      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis. Stabile ERG-Ziele, Zeit in Zonen nach jeder Fahrt und LT1 aus deinen eigenen Laktatwerten.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis. Stabile ERG-Ziele, Zeit in Zonen nach jeder Fahrt und LT1 aus deinen eigenen Laktatwerten."
     },
     'sweet-spot-vs-polarized': {
       seoTitle: "Sweet Spot vs. polarisiertes Training: was passt zu dir?",
@@ -853,8 +829,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Bau die Woche, für die du dich entschieden hast",
-      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: kuratierte Bibliothek physiologisch sinnvoller Einheiten plus die Analyse, um zu prüfen, was du wirklich gefahren bist.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: kuratierte Bibliothek physiologisch sinnvoller Einheiten plus die Analyse, um zu prüfen, was du wirklich gefahren bist."
     },
     'zwo-mrc-erg-files': {
       seoTitle: ".ZWO, .MRC und .ERG: Workout-Dateien erklärt und importieren",
@@ -901,8 +876,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Nimm deine Workouts mit",
-      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: .ZWO-, .MRC- und .ERG-Dateien importieren und im ERG-Modus auf jedem FTMS-Smart-Trainer fahren.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Für iOS, Android und Windows, die ersten 14 Tage gratis: .ZWO-, .MRC- und .ERG-Dateien importieren und im ERG-Modus auf jedem FTMS-Smart-Trainer fahren."
     },
     'cycling-marathon-training': {
       seoTitle: "Radmarathon-Training: Ötztaler, Dreiländergiro & Co.",
@@ -993,8 +967,7 @@ export const guides: Record<'en' | 'de', Record<GuideKey, Guide>> = {
         }
       ],
       ctaTitle: "Plane dein Training bis zu deinem Event",
-      ctaBody: "Lade ENDURE für iOS, Android oder Windows, trag dein Event ein und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage sind gratis, ohne Zahlungsdaten.",
-      backToGuides: "Alle Guides"
+      ctaBody: "Lade ENDURE für iOS, Android oder Windows, trag dein Event ein und lass den Coach die kommenden Wochen entwerfen. Die ersten 14 Tage sind gratis, ohne Zahlungsdaten."
     }
   }
 };

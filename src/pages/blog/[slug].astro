@@ -1,0 +1,13 @@
+---
+import BlogPage from '../../components/BlogPage.astro';
+import { blogKeys } from '../../i18n/blog';
+
+// One route for every article: a new post needs only its registry entry.
+export function getStaticPaths() {
+  return blogKeys.map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<BlogPage lang="en" slug={slug!} />

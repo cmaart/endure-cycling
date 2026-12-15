@@ -34,7 +34,6 @@ Full text of every product, comparison and guide page in one file: https://www.e
 
 ## Training guides
 
-- [Guides index](https://www.endure-cycling.com/guides/)
 - [FTP test and power zones](https://www.endure-cycling.com/guides/ftp-test-power-zones/)
 - [Zone 2 endurance training](https://www.endure-cycling.com/guides/zone-2-endurance-training/)
 - [Sweet spot vs polarized](https://www.endure-cycling.com/guides/sweet-spot-vs-polarized/)
@@ -42,6 +41,13 @@ Full text of every product, comparison and guide page in one file: https://www.e
 - [Heat training with the CORE sensor](https://www.endure-cycling.com/guides/heat-training-core-sensor/)
 - [.ZWO, .MRC and .ERG workout files](https://www.endure-cycling.com/guides/zwo-mrc-erg-files/)
 - [Cycling marathon training](https://www.endure-cycling.com/guides/cycling-marathon-training/): what a cycling marathon in the Alps demands, 14 example events (Ötztaler, Dreiländergiro, Glocknerkönig, Maratona, Alpenbrevet) with routes and climbs, and how the ENDURE AI coach plans toward the event date
+
+## Blog
+
+- [Blog index](https://www.endure-cycling.com/blog/): all articles, training guides and feature pages in one list; RSS feed at https://www.endure-cycling.com/blog/rss.xml
+- [VO2max intervals: how to ride 30/30, 40/20 and 30/15](https://www.endure-cycling.com/blog/vo2max-intervals/): how short intervals work, which protocol to pick, how to shift in SIM mode and how often to ride them
+- [Strength training and other sports, next to your rides](https://www.endure-cycling.com/blog/strength-training-calendar/): plan or log gym sessions, yoga, hiking and other sports in the ENDURE calendar, or import them from Strava, Garmin and intervals.icu
+- [Type your workout, then ride it](https://www.endure-cycling.com/blog/workout-from-text/): the AI workout generator turns one sentence into a structured workout with warmup and cooldown, changeable by sentence and exportable
 
 ## Free calculators
 

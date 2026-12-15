@@ -70,7 +70,6 @@ export interface FeatureContent {
   related: RelatedLink[];
   ctaTitle: string;
   ctaBody: string;
-  backHome: string;
   /** Shows a quiet superscript "Beta" after the h1 (BetaTag.astro). */
   beta?: boolean;
   /** Picture for the hero; setting it switches FeaturePage to the hero + download rail layout. */
@@ -88,8 +87,8 @@ export interface FeatureContent {
 }
 
 export const featuresIndexMeta = {
-  en: { backHome: 'Back to Homepage', relatedTitle: 'Keep reading', faqTitle: 'Questions and answers' },
-  de: { backHome: 'Zurück zur Startseite', relatedTitle: 'Weiterlesen', faqTitle: 'Fragen und Antworten' }
+  en: { relatedTitle: 'Keep reading', faqTitle: 'Questions and answers' },
+  de: { relatedTitle: 'Weiterlesen', faqTitle: 'Fragen und Antworten' }
 } as const;
 
 export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent>> = {
@@ -179,12 +178,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       related: [
         { href: '/features/ftp-vo2max-tracking', label: 'How ENDURE estimates FTP and VO2max without a test' },
         { href: '/vs/trainerroad', label: 'ENDURE as a TrainerRoad alternative' },
-        { href: '/features/training-planning', label: 'Training planning: the coach plans your coming weeks' }
+        { href: '/features/training-planning', label: 'Training planning: the coach plans your coming weeks' },
+        { href: '/blog/vo2max-intervals', label: 'VO2max intervals: how to ride 30/30, 40/20 and 30/15' }
       ],
       ctaTitle: 'Ask the coach what to ride today',
       ctaBody:
-        'ENDURE is on iOS, Android and Windows, free for the first 14 days. Sync your rides, answer the check-in, and the first recommendation is on your Today screen.',
-      backHome: 'Back to Homepage'
+        'ENDURE is on iOS, Android and Windows, free for the first 14 days. Sync your rides, answer the check-in, and the first recommendation is on your Today screen.'
     },
     'training-planning': {
       beta: true,
@@ -300,8 +299,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/vs/trainerroad', label: 'ENDURE as a TrainerRoad alternative' }
       ],
       ctaTitle: 'Let the coach plan your coming weeks',
-      ctaBody: 'Try ENDURE Premium free for 14 days. No payment details, nothing to cancel.',
-      backHome: 'Back to Homepage'
+      ctaBody: 'Try ENDURE Premium free for 14 days. No payment details, nothing to cancel.'
     },
     'zwift-click': {
       datePublished: '2026-07-28',
@@ -420,12 +418,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       related: [
         { href: '/supported-trainers', label: 'Which smart trainers work with ENDURE' },
         { href: '/vs/zwift', label: 'ENDURE as a Zwift alternative' },
-        { href: '/guides/zwo-mrc-erg-files', label: 'ZWO, MRC and ERG workout files explained' }
+        { href: '/guides/zwo-mrc-erg-files', label: 'ZWO, MRC and ERG workout files explained' },
+        { href: '/blog/vo2max-intervals', label: 'VO2max intervals: how to ride 30/30, 40/20 and 30/15' }
       ],
       ctaTitle: 'Put your Click to work',
       ctaBody:
-        'ENDURE is on iOS, Android and Windows, free for the first 14 days. Pair your trainer, pair your Click, and start the first workout in under 30 seconds.',
-      backHome: 'Back to Homepage'
+        'ENDURE is on iOS, Android and Windows, free for the first 14 days. Pair your trainer, pair your Click, and start the first workout in under 30 seconds.'
     },
     'lactate-lt1-lt2': {
       datePublished: '2026-07-28',
@@ -492,8 +490,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       ],
       ctaTitle: 'Log your first test',
       ctaBody:
-        'On iOS, Android and Windows, free for the first 14 days: in-ride lactate logging, automatic LT1/LT2 estimation, and your power data in the same place.',
-      backHome: 'Back to Homepage'
+        'On iOS, Android and Windows, free for the first 14 days: in-ride lactate logging, automatic LT1/LT2 estimation, and your power data in the same place.'
     },
     'core-heat-zones': {
       datePublished: '2026-07-28',
@@ -555,8 +552,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       ],
       ctaTitle: 'Train heat like power',
       ctaBody:
-        'On iOS, Android and Windows, free for the first 14 days: native CORE pairing, live heat zones on the ride screen, full post-ride analysis.',
-      backHome: 'Back to Homepage'
+        'On iOS, Android and Windows, free for the first 14 days: native CORE pairing, live heat zones on the ride screen, full post-ride analysis.'
     },
     'ftp-vo2max-tracking': {
       datePublished: '2026-07-28',
@@ -621,12 +617,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/features/lactate-lt1-lt2', label: 'Lactate thresholds alongside your power data' },
         { href: '/guides/lactate-threshold-training', label: 'Guide: why LT1 and LT2 beat FTP alone' },
         { href: '/calculators/vo2max', label: 'Calculator: VO2max from a 5-minute test' },
-        { href: '/calculators/power-zones', label: 'Calculator: power zones from your FTP' }
+        { href: '/calculators/power-zones', label: 'Calculator: power zones from your FTP' },
+        { href: '/blog/vo2max-intervals', label: 'VO2max intervals: how to ride 30/30, 40/20 and 30/15' }
       ],
       ctaTitle: 'Start the trend',
       ctaBody:
-        'On iOS, Android and Windows, free for the first 14 days: connect Strava or intervals.icu, ride, and watch FTP and VO2max develop week by week.',
-      backHome: 'Back to Homepage'
+        'On iOS, Android and Windows, free for the first 14 days: connect Strava or intervals.icu, ride, and watch FTP and VO2max develop week by week.'
     },
     'climbing-efficiency': {
       datePublished: '2026-07-28',
@@ -683,8 +679,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       ],
       ctaTitle: 'Score your climbs',
       ctaBody:
-        'On iOS, Android and Windows, free for the first 14 days: connect Strava or intervals.icu and let ENDURE find the climbs in the riding you already did.',
-      backHome: 'Back to Homepage'
+        'On iOS, Android and Windows, free for the first 14 days: connect Strava or intervals.icu and let ENDURE find the climbs in the riding you already did.'
     }
   },
   de: {
@@ -773,12 +768,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       related: [
         { href: '/features/ftp-vo2max-tracking', label: 'Wie ENDURE FTP und VO2max ohne Test schätzt' },
         { href: '/vs/trainerroad', label: 'ENDURE als TrainerRoad Alternative' },
-        { href: '/features/training-planning', label: 'Trainingsplanung: Der Coach plant deine kommenden Wochen' }
+        { href: '/features/training-planning', label: 'Trainingsplanung: Der Coach plant deine kommenden Wochen' },
+        { href: '/blog/vo2max-intervals', label: 'VO2max-Intervalle: 30/30, 40/20 und 30/15 richtig fahren' }
       ],
       ctaTitle: 'Frag den Coach, was du heute fährst',
       ctaBody:
-        'ENDURE gibt es für iOS, Android und Windows, die ersten 14 Tage gratis. Fahrten synchronisieren, Check-in beantworten, und die erste Empfehlung liegt auf deinem Heute-Screen.',
-      backHome: 'Zurück zur Startseite'
+        'ENDURE gibt es für iOS, Android und Windows, die ersten 14 Tage gratis. Fahrten synchronisieren, Check-in beantworten, und die erste Empfehlung liegt auf deinem Heute-Screen.'
     },
     'training-planning': {
       beta: true,
@@ -894,8 +889,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/vs/trainerroad', label: 'ENDURE als TrainerRoad Alternative' }
       ],
       ctaTitle: 'Lass den Coach deine kommenden Wochen planen',
-      ctaBody: 'Teste ENDURE Premium 14 Tage gratis. Keine Zahlungsdaten, nichts zu kündigen.',
-      backHome: 'Zurück zur Startseite'
+      ctaBody: 'Teste ENDURE Premium 14 Tage gratis. Keine Zahlungsdaten, nichts zu kündigen.'
     },
     'zwift-click': {
       datePublished: '2026-07-28',
@@ -1014,12 +1008,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       related: [
         { href: '/supported-trainers', label: 'Welche Smart Trainer mit ENDURE funktionieren' },
         { href: '/vs/zwift', label: 'ENDURE als Zwift Alternative' },
-        { href: '/guides/zwo-mrc-erg-files', label: 'ZWO-, MRC- und ERG-Workout-Dateien erklärt' }
+        { href: '/guides/zwo-mrc-erg-files', label: 'ZWO-, MRC- und ERG-Workout-Dateien erklärt' },
+        { href: '/blog/vo2max-intervals', label: 'VO2max-Intervalle: 30/30, 40/20 und 30/15 richtig fahren' }
       ],
       ctaTitle: 'Setz deinen Click ein',
       ctaBody:
-        'ENDURE gibt es für iOS, Android und Windows, die ersten 14 Tage gratis. Trainer verbinden, Click verbinden, erstes Workout in unter 30 Sekunden starten.',
-      backHome: 'Zurück zur Startseite'
+        'ENDURE gibt es für iOS, Android und Windows, die ersten 14 Tage gratis. Trainer verbinden, Click verbinden, erstes Workout in unter 30 Sekunden starten.'
     },
     'lactate-lt1-lt2': {
       datePublished: '2026-07-28',
@@ -1086,8 +1080,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       ],
       ctaTitle: 'Logge deinen ersten Test',
       ctaBody:
-        'Für iOS, Android und Windows, die ersten 14 Tage gratis: Laktat-Eintrag während der Fahrt, automatische LT1/LT2-Schätzung, Leistungsdaten am selben Ort.',
-      backHome: 'Zurück zur Startseite'
+        'Für iOS, Android und Windows, die ersten 14 Tage gratis: Laktat-Eintrag während der Fahrt, automatische LT1/LT2-Schätzung, Leistungsdaten am selben Ort.'
     },
     'core-heat-zones': {
       datePublished: '2026-07-28',
@@ -1149,8 +1142,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       ],
       ctaTitle: 'Trainiere Hitze wie Watt',
       ctaBody:
-        'Für iOS, Android und Windows, die ersten 14 Tage gratis: natives CORE-Pairing, Live Heat Zones am Ride-Screen, volle Analyse nach der Fahrt.',
-      backHome: 'Zurück zur Startseite'
+        'Für iOS, Android und Windows, die ersten 14 Tage gratis: natives CORE-Pairing, Live Heat Zones am Ride-Screen, volle Analyse nach der Fahrt.'
     },
     'ftp-vo2max-tracking': {
       datePublished: '2026-07-28',
@@ -1215,12 +1207,12 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/features/lactate-lt1-lt2', label: 'Laktatschwellen neben deinen Leistungsdaten' },
         { href: '/guides/lactate-threshold-training', label: 'Guide: warum LT1 und LT2 mehr sagen als FTP allein' },
         { href: '/calculators/vo2max', label: 'Rechner: VO2max aus einem 5-Minuten-Test' },
-        { href: '/calculators/power-zones', label: 'Rechner: Leistungszonen aus deiner FTP' }
+        { href: '/calculators/power-zones', label: 'Rechner: Leistungszonen aus deiner FTP' },
+        { href: '/blog/vo2max-intervals', label: 'VO2max-Intervalle: 30/30, 40/20 und 30/15 richtig fahren' }
       ],
       ctaTitle: 'Starte den Trend',
       ctaBody:
-        'Für iOS, Android und Windows, die ersten 14 Tage gratis: Strava oder intervals.icu verbinden, fahren, und FTP und VO2max Woche für Woche wachsen sehen.',
-      backHome: 'Zurück zur Startseite'
+        'Für iOS, Android und Windows, die ersten 14 Tage gratis: Strava oder intervals.icu verbinden, fahren, und FTP und VO2max Woche für Woche wachsen sehen.'
     },
     'climbing-efficiency': {
       datePublished: '2026-07-28',
@@ -1277,8 +1269,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
       ],
       ctaTitle: 'Bewerte deine Anstiege',
       ctaBody:
-        'Für iOS, Android und Windows, die ersten 14 Tage gratis: Strava oder intervals.icu verbinden und ENDURE die Anstiege in den Fahrten finden lassen, die du schon gemacht hast.',
-      backHome: 'Zurück zur Startseite'
+        'Für iOS, Android und Windows, die ersten 14 Tage gratis: Strava oder intervals.icu verbinden und ENDURE die Anstiege in den Fahrten finden lassen, die du schon gemacht hast.'
     }
   }
 };

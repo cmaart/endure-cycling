@@ -29,8 +29,8 @@ const home = localeHref(lang);
 const links = [
   { href: localeHref(lang, '/#features'), label: t.features },
   { href: localeHref(lang, '/features/zwift-click'), label: t.virtualShifting },
-  { href: localeHref(lang, '/#trial'), label: t.trial },
-  { href: localeHref(lang, '/guides'), label: t.guides },
+  { href: localeHref(lang, '/#trial'), label: t.trial, download: true },
+  { href: localeHref(lang, '/blog'), label: t.blog },
   { href: localeHref(lang, '/#faq'), label: t.faq },
 ];
 // Overlay variant: colour classes swap, layout stays the same.
@@ -49,7 +49,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
     <!-- Links (desktop) -->
     <div class="hidden lg:flex gap-4 xl:gap-9 text-[15px] whitespace-nowrap">
       {links.map((link) => (
-        <a href={link.href} class:list={[linkTone, 'transition-colors']}>{link.label}</a>
+        <a href={link.href} data-download={link.download ? '' : undefined} class:list={[linkTone, 'transition-colors']}>{link.label}</a>
       ))}
     </div>
 
@@ -84,6 +84,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
         href={config.webApp.url}
         target="_blank"
         rel="noopener"
+        data-download
         data-placement="header"
         aria-label={t.webAppAria}
         class:list={['btn-secondary !hidden md:!inline-flex lg:!hidden xl:!inline-flex !px-4 xl:!px-5 !py-[11px] text-[15px] whitespace-nowrap', onPhoto]}
@@ -95,6 +96,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
         href={config.webApp.url}
         target="_blank"
         rel="noopener"
+        data-download
         data-placement="header"
         aria-label={t.webAppAria}
         title={t.webApp}
@@ -104,7 +106,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
       </a>
 
       <!-- CTA (hidden on mobile; .btn-primary sets display, so gate via wrapper) -->
-      <div class="hidden sm:block">
+      <div data-download class="hidden sm:block">
         <a href="#download" class="btn-primary !px-6 !py-3 text-[15px] whitespace-nowrap">{ctaLabel}</a>
       </div>
     </div>
@@ -120,6 +122,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
       href={config.webApp.url}
       target="_blank"
       rel="noopener"
+      data-download
       data-placement="header-mobile"
       aria-label={t.webAppAria}
       class:list={['sm:hidden shrink-0 ml-6 inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold whitespace-nowrap', overlay ? 'bg-white text-slate-900' : 'bg-slate-900 text-white']}
@@ -129,7 +132,7 @@ const onPhoto = overlay ? '!text-white !border-white/35 !bg-white/10 hover:!bord
     </a>
     <div class:list={['flex min-w-0 gap-6 overflow-x-auto px-6 py-2 pr-12 text-[14px]', overlay ? 'text-white/85' : 'text-slate-600', 'md:px-16']}>
       {links.map((link) => (
-        <a href={link.href} class:list={['whitespace-nowrap transition-colors', overlay ? 'hover:text-white' : 'hover:text-slate-900']}>{link.label}</a>
+        <a href={link.href} data-download={link.download ? '' : undefined} class:list={['whitespace-nowrap transition-colors', overlay ? 'hover:text-white' : 'hover:text-slate-900']}>{link.label}</a>
       ))}
     </div>
   </div>
