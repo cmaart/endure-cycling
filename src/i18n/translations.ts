@@ -165,24 +165,6 @@ export const translations = {
         ]
       }
     },
-    // CORE body temperature (Industry First)
-    coreTemp: {
-      badge: "Industry first · Native CORE integration",
-      headline1: "Heat is a metric.",
-      headline2: "CORE body temperature & heat zones, live in your ride.",
-      description: "ENDURE is the first indoor cycling app to natively integrate the CORE body temperature sensor, with a live heat-zone display right on the ride screen. Pair it over Bluetooth like any other sensor. Your core temperature is recorded next to power and heart rate, ready for heat-training analysis after the ride.",
-      imageAlt: "ENDURE ride screen with live core body temperature of 37.4 °C and heat zone 3 next to power, heart rate and cadence",
-      stat1Title: "Live core temp",
-      stat1Sub: "On the ride screen",
-      stat2Title: "Heat zones",
-      stat2Sub: "Train heat like power",
-      bullets: [
-        "<strong>Native sensor pairing:</strong> Connect your CORE sensor over Bluetooth like a power meter, without running a second app.",
-        "<strong>Live heat zones:</strong> See your current heat zone during the ride and pace your heat sessions accordingly.",
-        "<strong>Logged with your ride:</strong> Core temperature is stored alongside power and heart rate for post-ride analysis."
-      ],
-      moreLink: "More on CORE heat zones and heat training"
-    },
     // Homepage AI coach section, first section after the hero (2026-10-29,
     // four pinned steps since 2026-11-10). Training planning leads; daily
     // guidance is step 3, the ride and the coach's review step 4.
@@ -765,24 +747,6 @@ export const translations = {
           { day: "TAG {days}", title: "Du entscheidest", text: "Gefällt dir ENDURE, schließt du ein Abo ab. Wenn nicht, endet der Test einfach." }
         ]
       }
-    },
-    // CORE body temperature (Industry First)
-    coreTemp: {
-      badge: "Erstmals in einer Cycling-App · Native CORE-Integration",
-      headline1: "Hitze ist eine Metrik.",
-      headline2: "CORE Körpertemperatur & Heat Zones, live in deiner Fahrt.",
-      description: "ENDURE ist die erste Indoor-Cycling-App, die den CORE Körpertemperatur-Sensor nativ integriert, inklusive Live-Anzeige deiner Heat Zone direkt am Ride-Screen. Du verbindest ihn per Bluetooth wie jeden anderen Sensor. Deine Kerntemperatur wird neben Watt und Herzfrequenz aufgezeichnet und steht nach der Fahrt für die Hitzetraining-Analyse bereit.",
-      imageAlt: "ENDURE Ride Screen mit Live-Kerntemperatur von 37,4 °C und Heat Zone 3 neben Leistung, Herzfrequenz und Trittfrequenz",
-      stat1Title: "Live Kerntemperatur",
-      stat1Sub: "Direkt am Ride-Screen",
-      stat2Title: "Heat Zones",
-      stat2Sub: "Trainiere Hitze wie Watt",
-      bullets: [
-        "<strong>Natives Sensor-Pairing:</strong> Du verbindest deinen CORE-Sensor per Bluetooth wie einen Powermeter, ohne zweite App.",
-        "<strong>Live Heat Zones:</strong> Du siehst deine aktuelle Heat Zone während der Fahrt und kannst dein Hitzetraining gezielt steuern.",
-        "<strong>Mit der Fahrt gespeichert:</strong> Die Kerntemperatur wird neben Watt und Herzfrequenz aufgezeichnet und ist nach der Fahrt bereit für die Analyse."
-      ],
-      moreLink: "Mehr zu CORE Heat Zones und Hitzetraining"
     },
     // Startseiten-Sektion KI-Coach, erste Sektion nach dem Hero (2026-10-29,
     // seit 2026-11-10 vier gepinnte Schritte). Die Trainingsplanung führt; die
