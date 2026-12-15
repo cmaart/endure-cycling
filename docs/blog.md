@@ -50,7 +50,7 @@ The blog at `/blog/` is the one place for training knowledge and for what is new
 2. Add one line to `registry` in `src/i18n/blog/index.ts`. Newest first when two share a date.
 3. Add one line to the Blog section of `public/llms.txt`.
 
-Routes, overview, homepage teaser (the three newest articles), RSS, sitemap, structured data and `llms-full.txt` follow from the registry.
+Routes, overview, homepage teaser (the whole list, newest first), RSS, sitemap, structured data and `llms-full.txt` follow from the registry.
 
 `/blog/feed.json` and `/de/blog/feed.json` (`src/utils/blogAppFeed.ts`) feed the dashboard of the ENDURE app with all articles, so a new article reaches riders in the app right after the deploy. Do not rename or remove fields in that file, old app versions read it.
 

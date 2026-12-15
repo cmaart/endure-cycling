@@ -1,7 +1,9 @@
 ---
 /**
- * Homepage teaser: the three newest articles from the blog list, with a link
- * to all of them. Sits before the FAQ.
+ * Homepage teaser: the whole blog list (articles, guides, feature pages, newest
+ * first) as one row to swipe through, with a link to the overview. Sits before
+ * the FAQ. The row scrolls natively with scroll snap, so it works without
+ * JavaScript; from 768px on two arrows page by the cards in view.
  */
 import BlogCard from './BlogCard.astro';
 import { getBlogStrings } from '../i18n/blog';
@@ -10,24 +12,123 @@ import { localeHref } from '../utils/paths';
 
 const lang = (Astro.currentLocale as 'en' | 'de') || 'en';
 const s = getBlogStrings(lang);
-const items = getBlogList(lang).slice(0, 3);
+const items = getBlogList(lang);
 ---
 
-<section id="blog" class="py-20 md:py-28 relative">
+<section id="blog" class="py-20 md:py-28 relative overflow-hidden">
   <div class="page-container">
-    <div class="mb-12 flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-reveal>
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-4" data-reveal>
       <div class="max-w-2xl">
         <h2 class="text-4xl md:text-5xl font-bold tracking-[-0.02em] mb-4 text-slate-900">{s.teaserTitle}</h2>
         <p class="text-slate-600 text-lg">{s.teaserIntro}</p>
       </div>
-      <a href={localeHref(lang, '/blog')} class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline">{s.teaserLink} →</a>
+      <div class="flex items-center gap-6">
+        <a href={localeHref(lang, '/blog')} class="inline-flex min-h-11 items-center gap-2 font-semibold text-accent hover:underline">{s.teaserLink} →</a>
+        <div class="blog-arrows" data-blog-arrows hidden>
+          <button type="button" data-step="-1" aria-label={s.previousArticles} disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" data-step="1" aria-label={s.moreArticles}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
     </div>
-    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
-      {items.map((item) => (
-        <li>
-          <BlogCard lang={lang} item={item} headingTag="h3" />
-        </li>
-      ))}
-    </ul>
+    <div data-reveal>
+      <ul class="blog-row" data-blog-row>
+        {items.map((item) => (
+          <li>
+            <BlogCard lang={lang} item={item} headingTag="h3" />
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
 </section>
+
+<style>
+  /* The padding leaves room for the hover lift, its shadow and the focus ring
+     inside the scroll area; the negative margin takes it back out of the layout. */
+  .blog-row {
+    --edge: 1.5rem;
+    --gap: 0.875rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    gap: var(--gap);
+    margin: -0.75rem calc(-1 * var(--edge)) -3rem;
+    padding: 0.75rem var(--edge) 3rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--edge);
+    scrollbar-width: none;
+  }
+  .blog-row::-webkit-scrollbar { display: none; }
+  .blog-row > li { min-width: 0; scroll-snap-align: start; }
+
+  .blog-arrows { display: none; }
+
+  @media (min-width: 640px) {
+    .blog-row { grid-auto-columns: 46%; }
+  }
+  @media (min-width: 768px) {
+    .blog-row {
+      --edge: 0.75rem;
+      --gap: 1.25rem;
+      grid-auto-columns: calc((100% - var(--gap)) / 2);
+    }
+    .blog-arrows:not([hidden]) { display: flex; gap: 0.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .blog-row { grid-auto-columns: calc((100% - 2 * var(--gap)) / 3); }
+  }
+
+  .blog-arrows button {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(22, 24, 29, 0.16);
+    border-radius: 999px;
+    color: #16181D;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, opacity 0.2s;
+  }
+  .blog-arrows button:hover:not(:disabled) { border-color: #16181D; }
+  .blog-arrows button:active:not(:disabled) { background: rgba(22, 24, 29, 0.06); }
+  .blog-arrows button:disabled { opacity: 0.35; cursor: default; }
+</style>
+
+<script>
+  const row = document.querySelector<HTMLElement>('[data-blog-row]');
+  const arrows = document.querySelector<HTMLElement>('[data-blog-arrows]');
+  if (row && arrows) {
+    const [previous, next] = arrows.querySelectorAll('button');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const update = () => {
+      const end = row.scrollWidth - row.clientWidth;
+      arrows.hidden = end <= 1;
+      previous.disabled = row.scrollLeft <= 1;
+      next.disabled = row.scrollLeft >= end - 1;
+    };
+
+    arrows.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest('button');
+      const cards = row.children;
+      if (!button || cards.length < 2) return;
+      // One page is as many whole cards as fit, so no card is skipped.
+      const card = (cards[1] as HTMLElement).offsetLeft - (cards[0] as HTMLElement).offsetLeft;
+      const perPage = Math.max(1, Math.floor((row.clientWidth + 1) / card));
+      row.scrollBy({
+        left: Number(button.dataset.step) * perPage * card,
+        behavior: reduceMotion.matches ? 'auto' : 'smooth',
+      });
+    });
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+    update();
+  }
+</script>
