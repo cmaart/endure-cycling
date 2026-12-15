@@ -165,40 +165,6 @@ export const translations = {
         ]
       }
     },
-    // Climbing Efficiency
-    climbingEfficiency: {
-      badge: "New Feature",
-      headline1: "How well do you actually climb?",
-      headline2: "Climbing Efficiency puts a number on it.",
-      description: "Climbing Efficiency scores how effectively you turn watts into vertical meters. ENDURE detects the climbs in your outdoor rides automatically and calculates a personal climbing score from them. It is one of the first apps worldwide to do this.",
-      stat1: "Vertical speed measured",
-      stat2: "Unique metric worldwide",
-      bullets: [
-        "<strong>Automatic climb detection:</strong> ENDURE identifies every climb in your outdoor rides.",
-        "<strong>VAM-based scoring:</strong> The score is built on your vertical ascent speed in meters per hour."
-      ],
-      moreLink: "How Climbing Efficiency is calculated"
-    },
-    // Lactate (Industry First)
-    lactate: {
-      badge: "Industry first for cycling apps",
-      headline1: "Lactate, logged from your bike.",
-      headline2: "LT1 & LT2 estimated automatically.",
-      description: "ENDURE is the first cycling app that lets you log lactate readings during a ride, or add them afterwards. From those values it estimates your LT1 and LT2 thresholds automatically, with a confidence tunnel around the fitted curve. Your lactate data sits right next to your power data, so you don't need spreadsheets or a separate tool.",
-      stat1Title: "LT1 + LT2",
-      stat1Sub: "Auto-estimated",
-      stat2Title: "In-ride · Post-ride",
-      stat2Sub: "Log when you want",
-      bullets: [
-        "<strong>In-ride logging:</strong> Capture lactate values mid-workout without leaving the ride screen.",
-        "<strong>Post-ride entry:</strong> Or add them later from your activity history.",
-        "<strong>Automatic LT1/LT2 estimation:</strong> A fitted curve with a confidence tunnel turns your readings into thresholds you can train with."
-      ],
-      moreLink: "How lactate logging and LT1/LT2 estimation work",
-      videoCaption: "Logging a lactate reading for a workout.",
-      resultLabel: "What you get:",
-      resultCaption: "Lactate profile + LT1/LT2 with confidence tunnel."
-    },
     // CORE body temperature (Industry First)
     coreTemp: {
       badge: "Industry first · Native CORE integration",
@@ -291,21 +257,6 @@ export const translations = {
       // {name} is one of the labels above
       zoom: "Show the {name} screenshot",
       webLink: "Open ENDURE in your browser"
-    },
-    // Zwift Click
-    zwiftClick: {
-      badge: "New · Virtual Shifting",
-      headline1: "Control from the bars.",
-      headline2: "Hands stay where they are.",
-      description: "Virtual Shifting puts your effort on the handlebar: with a Zwift Click you change your ERG target in structured workouts and trainer resistance in SIM mode, without reaching for the phone mid-interval. It pairs over Bluetooth like any other sensor. Verified with Click v1.",
-      bullets: [
-        "<strong>ERG target from the bars:</strong> Nudge your target watts up or down without touching the phone.",
-        "<strong>Resistance in SIM mode:</strong> Click resistance up and down while you ride, no stopping.",
-        "<strong>Not a simulated cassette:</strong> The buttons act on resistance directly. It feels the same as shifting, but no gear ratios are modelled.",
-        "<strong>Click v1 verified:</strong> That is the hardware we have tested. A v2 pairs since December 2026, but we have not confirmed it on our own hardware, so we do not promise it."
-      ],
-      moreLink: "Virtual Shifting without Zwift, in detail",
-      imageAlt: "Zwift handlebar remotes next to a phone running an ENDURE ERG workout"
     },
     // Features
     features: {
@@ -815,40 +766,6 @@ export const translations = {
         ]
       }
     },
-    // Climbing Efficiency
-    climbingEfficiency: {
-      badge: "Neues Feature",
-      headline1: "Wie stark kletterst du wirklich?",
-      headline2: "Climbing Efficiency macht es messbar.",
-      description: "Climbing Efficiency bewertet, wie effektiv du Watt in Höhenmeter umsetzt. ENDURE erkennt Anstiege in deinen Outdoor-Fahrten automatisch und berechnet daraus deinen persönlichen Kletter-Score. Kaum eine andere App weltweit kann das.",
-      stat1: "Vertikalgeschwindigkeit gemessen",
-      stat2: "Weltweit einzigartige Metrik",
-      bullets: [
-        "<strong>Automatische Anstiegserkennung:</strong> ENDURE identifiziert jeden Anstieg in deinen Outdoor-Fahrten.",
-        "<strong>VAM-basiertes Scoring:</strong> Der Score basiert auf deiner vertikalen Aufstiegsgeschwindigkeit in Metern pro Stunde."
-      ],
-      moreLink: "Wie Climbing Efficiency berechnet wird"
-    },
-    // Lactate (Industry First)
-    lactate: {
-      badge: "Erstmals in einer Cycling-App",
-      headline1: "Laktat. Direkt vom Rad.",
-      headline2: "LT1 & LT2 automatisch geschätzt.",
-      description: "ENDURE ist die erste Cycling-App, mit der du Laktatwerte direkt während der Fahrt eintragen kannst oder später ergänzt. Aus deinen Werten schätzt die App LT1 und LT2 automatisch, inklusive Konfidenztunnel um die gefittete Kurve. Deine Laktatwerte stehen direkt neben deinen Leistungsdaten, ohne Tabellen und Zusatz-Tools.",
-      stat1Title: "LT1 + LT2",
-      stat1Sub: "Automatisch geschätzt",
-      stat2Title: "Während · Nach der Fahrt",
-      stat2Sub: "Eintrag, wann du willst",
-      bullets: [
-        "<strong>Eintrag während der Fahrt:</strong> Laktatwerte mitten im Workout erfassen, ohne den Ride-Screen zu verlassen.",
-        "<strong>Eintrag im Nachhinein:</strong> Oder du ergänzt die Werte später aus deiner Aktivitätshistorie.",
-        "<strong>Automatische LT1/LT2-Schätzung:</strong> Eine gefittete Kurve mit Konfidenztunnel macht aus deinen Werten Schwellen, mit denen du trainieren kannst."
-      ],
-      moreLink: "Wie Laktat-Eintrag und LT1/LT2-Schätzung funktionieren",
-      videoCaption: "Laktatwert für ein Workout eintragen.",
-      resultLabel: "Das Ergebnis:",
-      resultCaption: "Laktatprofil + LT1/LT2 mit Konfidenztunnel."
-    },
     // CORE body temperature (Industry First)
     coreTemp: {
       badge: "Erstmals in einer Cycling-App · Native CORE-Integration",
@@ -939,21 +856,6 @@ export const translations = {
       // {name} ist eines der Labels oben
       zoom: "Screenshot {name} anzeigen",
       webLink: "ENDURE im Browser öffnen"
-    },
-    // Zwift Click
-    zwiftClick: {
-      badge: "Neu · Virtual Shifting",
-      headline1: "Steuern vom Lenker.",
-      headline2: "Hände bleiben, wo sie sind.",
-      description: "Virtual Shifting legt deine Belastung an den Lenker: mit einem Zwift Click änderst du dein ERG-Ziel im strukturierten Workout und den Trainer-Widerstand im SIM-Modus, ohne mitten im Intervall zum Handy zu greifen. Verbunden wird per Bluetooth wie jeder andere Sensor. Mit Click v1 verifiziert.",
-      bullets: [
-        "<strong>ERG-Ziel vom Lenker:</strong> Watt-Ziel rauf oder runter, ohne das Handy anzufassen.",
-        "<strong>Widerstand im SIM-Modus:</strong> Klick den Widerstand während der Fahrt rauf und runter, ohne anzuhalten.",
-        "<strong>Keine simulierte Kassette:</strong> Die Tasten wirken direkt auf den Widerstand. Das fühlt sich an wie Schalten, aber ohne modellierte Übersetzungen.",
-        "<strong>Click v1 verifiziert:</strong> Das ist die Hardware, die wir getestet haben. Ein v2 lässt sich seit Dezember 2026 koppeln, auf eigener Hardware haben wir ihn aber noch nicht bestätigt, also versprechen wir ihn nicht."
-      ],
-      moreLink: "Virtual Shifting ohne Zwift, im Detail",
-      imageAlt: "Zwift Lenker-Fernbedienungen neben einem Smartphone mit laufendem ENDURE-ERG-Workout"
     },
     // Features
     features: {
