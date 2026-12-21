@@ -390,7 +390,8 @@ export const translations = {
       sections: [
         {
           title: "Who's behind ENDURE",
-          body: "ENDURE was founded by Christoph Martin, a cyclist and software engineer, and is developed in Austria. It started from a simple frustration: indoor cycling apps were full of gimmicks and games, but thin on the honest analysis that helps you improve. ENDURE is the app we wanted to train with ourselves."
+          body: "ENDURE was founded by Christoph Martin, a cyclist and software engineer, and is developed in Austria. It started from a simple frustration: indoor cycling apps were full of gimmicks and games, but thin on the honest analysis that helps you improve. ENDURE is the app we wanted to train with ourselves.",
+          link: { label: "christoph-martin.me", href: "https://christoph-martin.me/" }
         },
         {
           title: "Precision over gimmicks",
@@ -971,7 +972,8 @@ export const translations = {
       sections: [
         {
           title: "Wer hinter ENDURE steht",
-          body: "ENDURE wurde von Christoph Martin gegründet, Radfahrer und Softwareentwickler, und wird in Österreich entwickelt. Der Auslöser war simpler Frust: Indoor-Cycling-Apps waren voller Spielereien und Games, aber dünn bei der ehrlichen Analyse, die beim Besserwerden hilft. ENDURE ist die App, mit der wir selbst trainieren wollten."
+          body: "ENDURE wurde von Christoph Martin gegründet, Radfahrer und Softwareentwickler, und wird in Österreich entwickelt. Der Auslöser war simpler Frust: Indoor-Cycling-Apps waren voller Spielereien und Games, aber dünn bei der ehrlichen Analyse, die beim Besserwerden hilft. ENDURE ist die App, mit der wir selbst trainieren wollten.",
+          link: { label: "christoph-martin.me", href: "https://christoph-martin.me/" }
         },
         {
           title: "Präzision statt Spielerei",

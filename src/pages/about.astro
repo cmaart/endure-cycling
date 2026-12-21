@@ -17,6 +17,7 @@ const personSchema = {
   "jobTitle": "Founder & Developer",
   "worksFor": { "@type": "Organization", "name": "ENDURE", "url": "https://www.endure-cycling.com" },
   "knowsAbout": ["Indoor cycling", "Cycling training", "Lactate threshold analysis", "Software development"],
+  "sameAs": ["https://christoph-martin.me/", "https://www.linkedin.com/in/christoph-martin/"],
   "url": localeUrl('en', '/about')
 };
 ---
@@ -28,10 +29,13 @@ const personSchema = {
     <p class="text-lg md:text-xl text-slate-600 font-medium leading-relaxed mb-12">{t.intro}</p>
 
     <div class="space-y-10">
-      {t.sections.map((section: { title: string; body: string }) => (
+      {t.sections.map((section: { title: string; body: string; link?: { label: string; href: string } }) => (
         <section>
           <h2 class="text-2xl font-bold text-slate-900 mb-3">{section.title}</h2>
           <p class="text-lg leading-relaxed">{section.body}</p>
+          {section.link && (
+            <a href={section.link.href} rel="me noopener" class="inline-block mt-3 text-accent font-semibold hover:underline">{section.link.label}</a>
+          )}
         </section>
       ))}
     </div>
