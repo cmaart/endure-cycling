@@ -1,0 +1,105 @@
+---
+import BlueCueLayout from '../../layouts/BlueCueLayout.astro';
+---
+
+<BlueCueLayout
+  title="Privacy Policy | BlueCue"
+  description="How the BlueCue app handles data: your Bluetooth devices stay on your phone, no account, no server, no tracking."
+>
+  <main class="container mx-auto px-6 pt-10 pb-24 max-w-4xl text-slate-800">
+    <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-8">PRIVACY POLICY</h1>
+    <p class="mb-8 text-slate-500 font-medium">Last updated: 2026-12-21</p>
+
+    <div class="space-y-6 text-lg">
+      <p>
+        This Privacy Policy explains how the Android app BlueCue (package <code>com.cmart.connect</code>, “BlueCue”,
+        “we”, “us”) handles data. BlueCue shows a card on your screen when one of your paired Bluetooth devices connects
+        or disconnects. In short: everything BlueCue knows about your devices stays on your phone. BlueCue has no
+        account, no own server and sends no data to us.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">1. Controller / Contact</h2>
+      <p>
+        Controller: Christoph Martin<br />
+        Address: Fischerweg 8, 7503 Großpetersdorf, Austria<br />
+        Email: <a href="mailto:info@endure-cycling.com" class="text-accent hover:underline">info@endure-cycling.com</a>
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">2. Data stored on your phone</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>Per device: the Bluetooth address as a key, and the name, picture and card settings you chose</li>
+        <li>Whether a device has reported a battery level before, so the card waits for it</li>
+        <li>Your look and feel settings, whether setup is done, and whether you own BlueCue Pro</li>
+      </ul>
+      <p>
+        These data are kept in the app's private storage. They are not sent to us or to anyone else. Android's app
+        backup is switched off for BlueCue, so they are not part of your Google device backup either. Battery levels
+        are only kept in memory while the app runs.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">3. Bluetooth and nearby devices</h2>
+      <p>
+        BlueCue uses the “Nearby devices” permission to see which of your paired devices connect and disconnect, to
+        read their name, type and battery level, and to ask supported earbuds (for example OnePlus Buds) for the battery
+        of each bud and the case over the existing connection. It also listens for the Bluetooth advertisement AirPods
+        send while their case is open, to show their battery. BlueCue declares to Android that it never uses Bluetooth
+        scanning to derive your location. Signals of other people's devices are ignored and not stored.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">4. Display over other apps and notifications</h2>
+      <p>
+        The card is a small window above the app you are using. BlueCue does not read the content of other apps or of
+        your screen; it only checks whether the status bar is hidden, to stay out of the way of full screen games and
+        videos. A silent ongoing notification keeps BlueCue running in the background and can show the battery of your
+        AirPods. All notifications are created on the phone; no push service or server is involved.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">5. Purchases (Google Play)</h2>
+      <p>
+        BlueCue Pro is sold through Google Play Billing. Google processes the payment as an independent controller under
+        its own privacy policy. BlueCue only receives from Google Play whether you own the product and the purchase
+        confirmation needed to unlock it. We do not receive your name, email address or payment details.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">6. Crash reports</h2>
+      <p>
+        The current version of BlueCue sends no crash reports and no usage statistics. If a later version adds crash
+        reports, this policy will be updated first, the reports will contain no device names, Bluetooth addresses or
+        personal data, and you will be able to switch them off in the app.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">7. What we do not do</h2>
+      <ul class="list-disc pl-6 space-y-2">
+        <li>No account, no login, no own server, no cloud sync</li>
+        <li>No analytics, no advertising, no tracking SDKs</li>
+        <li>No location access</li>
+        <li>No sale or sharing of data with third parties</li>
+        <li>No collection of contacts, photos, messages or other personal content</li>
+      </ul>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">8. Your rights (EEA/UK/Switzerland)</h2>
+      <p>
+        You have the right to access, rectification, erasure, restriction, objection and data portability, and the right
+        to lodge a complaint with a supervisory authority (in Austria: Datenschutzbehörde, dsb.gv.at). Since we receive
+        no data from the app, we hold nothing about you; questions go to
+        <a href="mailto:info@endure-cycling.com" class="text-accent hover:underline">info@endure-cycling.com</a>.
+      </p>
+      <p>
+        Deleting data: uninstalling BlueCue or clearing its storage in the Android settings removes everything it stored
+        on the phone.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">9. This website</h2>
+      <p>
+        The BlueCue pages on endure-cycling.com set no cookies and load no analytics. The site is hosted on GitHub Pages
+        (GitHub, Inc., USA), which processes your IP address to deliver the pages.
+      </p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">10. Children</h2>
+      <p>BlueCue is not directed at children under 13.</p>
+
+      <h2 class="text-2xl font-bold text-slate-900 pt-6">11. Changes</h2>
+      <p>We may update this Privacy Policy. The “Last updated” date above shows the current version.</p>
+    </div>
+  </main>
+</BlueCueLayout>
