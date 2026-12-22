@@ -12,7 +12,7 @@ export interface TierPricing {
   /** "$7.99" / "7,99 €" */
   monthlyLabel: string;
   annualLabel: string;
-  /** Annual price spread over twelve months, rounded down to the cent. */
+  /** Annual price spread over twelve months, rounded to the nearest cent. */
   annualPerMonthLabel: string;
   /** Saving of the annual price against twelve monthly payments, in percent. */
   savePercent: number;
@@ -32,7 +32,7 @@ export function getPricing(lang: Lang): Pricing {
     annual: t.annual,
     monthlyLabel: fmt.format(t.monthly),
     annualLabel: fmt.format(t.annual),
-    annualPerMonthLabel: fmt.format(Math.floor((t.annual / 12) * 100) / 100),
+    annualPerMonthLabel: fmt.format(t.annual / 12),
     savePercent: Math.round((1 - t.annual / (t.monthly * 12)) * 100),
   });
   return { currency: p.currency, core: tier(p.core), premium: tier(p.premium) };

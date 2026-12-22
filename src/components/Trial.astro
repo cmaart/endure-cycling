@@ -121,10 +121,10 @@ const tiers = [
                   <span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-white">{p.annualSave.replace('{percent}', String(tier.price.savePercent))}</span>
                 </div>
                 <div class="flex items-baseline gap-1.5">
-                  <span class="font-bold text-[40px] leading-[1.1] tracking-[-0.03em] tabular-nums text-slate-900">{tier.price.annualLabel}</span>
-                  <span class="text-sm text-slate-600">{p.perYear}</span>
+                  <span class="font-bold text-[40px] leading-[1.1] tracking-[-0.03em] tabular-nums text-slate-900">{tier.price.annualPerMonthLabel}</span>
+                  <span class="text-sm text-slate-600">{p.perMonth}</span>
                 </div>
-                <div class="text-sm font-semibold text-accent">{p.annualPerMonth.replace('{perMonth}', tier.price.annualPerMonthLabel)}</div>
+                <div class="text-base font-medium text-slate-600">{p.billedAnnually.replace('{annual}', tier.price.annualLabel)}</div>
               </div>
               <div data-period="monthly" class="flex flex-col gap-1">
                 <span class="font-mono text-xs tracking-[0.04em] text-slate-600 uppercase">{p.monthly}</span>
