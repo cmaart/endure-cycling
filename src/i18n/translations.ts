@@ -505,7 +505,7 @@ export const translations = {
       ],
       assetsNote: "High-resolution originals and additional material are available on request.",
       contactTitle: "Press contact",
-      contactBody: "Email us at info@endure-cycling.com. Journalists and reviewers get a full review account with every feature unlocked, usually the same day.",
+      contactBody: "Email us at info@endure-cycling.com or contact@christoph-martin.me. Journalists and reviewers get a full review account with every feature unlocked, usually the same day.",
       backHome: "Back to Homepage"
     },
     // Footer
@@ -1088,7 +1088,7 @@ export const translations = {
       ],
       assetsNote: "Hochauflösende Originale und weiteres Material stellen wir auf Anfrage gerne bereit.",
       contactTitle: "Pressekontakt",
-      contactBody: "Schreiben Sie uns an info@endure-cycling.com. Journalistinnen, Journalisten und Testerinnen bekommen einen Zugang mit allen Funktionen, meist noch am selben Tag.",
+      contactBody: "Schreiben Sie uns an info@endure-cycling.com oder contact@christoph-martin.me. Journalistinnen, Journalisten und Testerinnen bekommen einen Zugang mit allen Funktionen, meist noch am selben Tag.",
       backHome: "Zurück zur Startseite"
     },
     // Footer

@@ -67,7 +67,10 @@ const homeHref = localeHref('de');
             <span class="block text-xs text-slate-500 mt-1">{t.founderPhotoCredit} © <a href="https://evolit.com/" target="_blank" rel="noopener" class="underline hover:text-slate-700">Evolit GmbH</a></span>
           </figcaption>
         </figure>
-        <p class="text-lg leading-relaxed">{t.founderBody}</p>
+        <div>
+          <p class="text-lg leading-relaxed">{t.founderBody}</p>
+          <a href="https://christoph-martin.me/" rel="me noopener" class="inline-block mt-3 text-accent font-semibold hover:underline">christoph-martin.me</a>
+        </div>
       </div>
     </section>
 
@@ -216,7 +219,7 @@ const homeHref = localeHref('de');
     <section class="mb-14">
       <h2 class="text-2xl font-bold text-slate-900 mb-3">{t.contactTitle}</h2>
       <p class="text-lg leading-relaxed">
-        {t.contactBody.split('info@endure-cycling.com')[0]}<a href="mailto:info@endure-cycling.com" class="text-accent font-semibold hover:underline">info@endure-cycling.com</a>{t.contactBody.split('info@endure-cycling.com')[1]}
+        {t.contactBody.split(/([\w.-]+@[\w-]+(?:\.[a-z]+)+)/).map((part: string) => part.includes('@') ? <a href={`mailto:${part}`} class="text-accent font-semibold hover:underline">{part}</a> : part)}
       </p>
     </section>
 
