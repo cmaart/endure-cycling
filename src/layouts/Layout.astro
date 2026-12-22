@@ -201,32 +201,34 @@ const storeUrls = Object.values(config.platforms)
       "name": "ENDURE",
       "applicationCategory": "HealthApplication",
       "operatingSystem": availableOs,
-      // The download is free and every account starts with the 14-day trial;
-      // the recurring offer is ENDURE Premium at the store price for this locale.
+      // The download is free and every account starts with the 14-day trial
+      // (everything, Premium level); the recurring offers are the two tiers
+      // ENDURE Core and ENDURE Premium at the store prices for this locale.
       "isAccessibleForFree": false,
-      "offers": {
+      "offers": (['core', 'premium'] as const).map((tier) => ({
         "@type": "Offer",
+        "name": tier === 'core' ? 'ENDURE Core' : 'ENDURE Premium',
         "category": "subscription",
         "availability": "https://schema.org/InStock",
-        "price": pricing.monthly.toFixed(2),
+        "price": pricing[tier].monthly.toFixed(2),
         "priceCurrency": pricing.currency,
         "priceSpecification": [
           {
             "@type": "UnitPriceSpecification",
-            "price": pricing.monthly.toFixed(2),
+            "price": pricing[tier].monthly.toFixed(2),
             "priceCurrency": pricing.currency,
             "billingDuration": "P1M",
             "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "MON" }
           },
           {
             "@type": "UnitPriceSpecification",
-            "price": pricing.annual.toFixed(2),
+            "price": pricing[tier].annual.toFixed(2),
             "priceCurrency": pricing.currency,
             "billingDuration": "P1Y",
             "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitCode": "ANN" }
           }
         ]
-      },
+      })),
       "description": description,
       // Store rating, maintained by hand in config.rating together with the
       // proof section copy in translations.ts.

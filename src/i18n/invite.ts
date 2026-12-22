@@ -75,7 +75,7 @@ export const invite: Record<Lang, InviteStrings> = {
       {
         n: '03',
         title: 'Train for 30 days',
-        text: 'Every Premium feature is unlocked: the AI coach, training planning, ERG and SIM. The trial ends on its own.',
+        text: 'Everything is unlocked: the AI coach, training planning, ERG and SIM. The trial ends on its own, and you then choose ENDURE Core, ENDURE Premium or no subscription.',
       },
     ],
     rule: 'A code works for new accounts and while your free trial is still running.',
@@ -98,7 +98,7 @@ export const invite: Record<Lang, InviteStrings> = {
         },
         {
           title: 'Train for {days} days',
-          text: 'Every Premium feature is unlocked: the AI coach, training planning, ERG and SIM. The trial ends on its own.',
+          text: 'Everything is unlocked: the AI coach, training planning, ERG and SIM. The trial ends on its own, and you then choose ENDURE Core, ENDURE Premium or no subscription.',
         },
       ],
     },
@@ -131,7 +131,7 @@ export const invite: Record<Lang, InviteStrings> = {
       {
         n: '03',
         title: '30 Tage trainieren',
-        text: 'Alle Premium-Funktionen sind frei: KI-Coach, Trainingsplanung, ERG und SIM. Die Testphase endet von selbst.',
+        text: 'Alles ist freigeschaltet: KI-Coach, Trainingsplanung, ERG und SIM. Die Testphase endet von selbst, danach wählst du ENDURE Core, ENDURE Premium oder kein Abo.',
       },
     ],
     rule: 'Ein Code gilt für neue Konten und solange deine Testphase läuft.',
@@ -154,7 +154,7 @@ export const invite: Record<Lang, InviteStrings> = {
         },
         {
           title: '{days} Tage trainieren',
-          text: 'Alle Premium-Funktionen sind frei: KI-Coach, Trainingsplanung, ERG und SIM. Die Testphase endet von selbst.',
+          text: 'Alles ist freigeschaltet: KI-Coach, Trainingsplanung, ERG und SIM. Die Testphase endet von selbst, danach wählst du ENDURE Core, ENDURE Premium oder kein Abo.',
         },
       ],
     },

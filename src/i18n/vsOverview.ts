@@ -137,7 +137,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           {
             feature: 'Pricing model',
             cells: [
-              'One subscription, 14 days free without payment details',
+              'Two tiers, ENDURE Core and Premium, 14 days free without payment details',
               'Subscription',
               'Subscription, 7 days free',
               'Two tiers, 14 days free',
@@ -235,7 +235,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           {
             feature: 'Price',
             cells: [
-              'Subscription, 14 days free without payment details',
+              'ENDURE Core and Premium, 14 days free without payment details',
               'Paid monthly subscription',
               'Paid subscription, monthly or annual',
               'Free, optional in-app purchases',
@@ -372,7 +372,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           {
             feature: 'Preismodell',
             cells: [
-              'Ein Abo, 14 Tage gratis ohne Zahlungsdaten',
+              'Zwei Stufen, ENDURE Core und Premium, 14 Tage gratis ohne Zahlungsdaten',
               'Abo',
               'Abo, 7 Tage gratis',
               'Zwei Stufen, 14 Tage gratis',
@@ -470,7 +470,7 @@ export const vsOverview: Record<'en' | 'de', VsOverviewContent> = {
           {
             feature: 'Preis',
             cells: [
-              'Abo, 14 Tage gratis ohne Zahlungsdaten',
+              'ENDURE Core und Premium, 14 Tage gratis ohne Zahlungsdaten',
               'Kostenpflichtiges Monatsabo',
               'Kostenpflichtiges Abo, monatlich oder jährlich',
               'Kostenlos, optionale In-App-Käufe',

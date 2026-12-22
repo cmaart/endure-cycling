@@ -171,7 +171,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         },
         {
           q: 'Is the coach part of the free trial?',
-          a: 'Yes. ENDURE Premium includes the coach, and every new account gets 14 days of Premium without entering payment details.'
+          a: 'Yes. The coach is part of ENDURE Premium, and every new account gets 14 days with everything unlocked, the coach included, without entering payment details.'
         }
       ],
       relatedTitle: 'Keep reading',
@@ -259,7 +259,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           'Training planning works in the ENDURE apps and in the web app at app.endure-cycling.com. The web app does everything except recording rides. Rides stay in the apps, which control your smart trainer. Account and subscription are the same in both.',
         web: { title: 'Web app in the browser', items: ['AI coach and daily plan', 'Training planning in the calendar', 'Analysis', 'Workout library and builder'] },
         app: { title: 'ENDURE app for iOS, Android and Windows', items: ['Coach, calendar and training planning', 'Analysis', 'Ride recording and smart trainer control in ERG and SIM'] },
-        note: 'You buy the subscription in the iOS or Android app. On a phone, the web app first points you to the store app.'
+        note: 'You buy ENDURE Core or ENDURE Premium in the iOS or Android app. On a phone, the web app first points you to the store app.'
       },
       faqTitle: 'Questions about training planning',
       faq: [
@@ -284,8 +284,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           a: 'Yes. Open app.endure-cycling.com and sign in with your ENDURE account. Training planning also works in the ENDURE apps for iOS, Android and Windows. To ride, you use one of the apps.'
         },
         {
-          q: 'Is training planning part of ENDURE Premium?',
-          a: 'Yes. Training planning is part of ENDURE Premium, and the 14-day trial includes it, without payment details. You buy the subscription in the iOS or Android app.'
+          q: 'Is the coach’s training planning part of ENDURE Premium?',
+          a: 'Yes, the coach’s planning is part of ENDURE Premium, and the 14-day trial includes it, without payment details. In ENDURE Core you plan your training yourself in the calendar. You buy ENDURE Core or ENDURE Premium in the iOS or Android app.'
         },
         {
           q: 'How do I switch training planning on?',
@@ -299,7 +299,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/vs/trainerroad', label: 'ENDURE as a TrainerRoad alternative' }
       ],
       ctaTitle: 'Let the coach plan your coming weeks',
-      ctaBody: 'Try ENDURE Premium free for 14 days. No payment details, nothing to cancel.'
+      ctaBody: 'Try ENDURE free for 14 days, everything included. No payment details, nothing to cancel.'
     },
     'zwift-click': {
       datePublished: '2026-07-28',
@@ -761,7 +761,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         },
         {
           q: 'Ist der Coach Teil der Gratis-Testphase?',
-          a: 'Ja. ENDURE Premium enthält den Coach, und jedes neue Konto bekommt 14 Tage Premium ohne Zahlungsdaten.'
+          a: 'Ja. Der Coach gehört zu ENDURE Premium, und jedes neue Konto bekommt 14 Tage mit allem freigeschaltet, den Coach eingeschlossen, ohne Zahlungsdaten.'
         }
       ],
       relatedTitle: 'Weiterlesen',
@@ -849,7 +849,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           'Die Trainingsplanung läuft in den ENDURE-Apps und in der Web-App unter app.endure-cycling.com. Die Web-App kann alles außer Fahrten aufzeichnen. Gefahren wird in den Apps, die deinen Smart Trainer steuern. Konto und Abo sind in beiden dieselben.',
         web: { title: 'Web-App im Browser', items: ['KI-Coach und Tagesplan', 'Trainingsplanung im Kalender', 'Analyse', 'Workout-Bibliothek und Builder'] },
         app: { title: 'ENDURE-App für iOS, Android und Windows', items: ['Coach, Kalender und Trainingsplanung', 'Analyse', 'Fahrten aufzeichnen, Smart Trainer in ERG und SIM steuern'] },
-        note: 'Das Abo schließt du in der iOS- oder Android-App ab. Am Smartphone verweist dich die Web-App zuerst auf die App im Store.'
+        note: 'ENDURE Core oder ENDURE Premium schließt du in der iOS- oder Android-App ab. Am Smartphone verweist dich die Web-App zuerst auf die App im Store.'
       },
       faqTitle: 'Fragen zur Trainingsplanung',
       faq: [
@@ -874,8 +874,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
           a: 'Ja. Öffne app.endure-cycling.com und melde dich mit deinem ENDURE-Konto an. Die Trainingsplanung läuft auch in den ENDURE-Apps für iOS, Android und Windows. Zum Fahren nimmst du eine der Apps.'
         },
         {
-          q: 'Ist die Trainingsplanung Teil von ENDURE Premium?',
-          a: 'Ja. Die Trainingsplanung gehört zu ENDURE Premium, und die 14 Tage Testphase enthalten sie, ohne Zahlungsdaten. Das Abo schließt du in der iOS- oder Android-App ab.'
+          q: 'Ist die Planung durch den Coach Teil von ENDURE Premium?',
+          a: 'Ja, die Planung durch den Coach gehört zu ENDURE Premium, und die 14 Tage Testphase enthalten sie, ohne Zahlungsdaten. In ENDURE Core planst du dein Training selbst im Kalender. ENDURE Core oder ENDURE Premium schließt du in der iOS- oder Android-App ab.'
         },
         {
           q: 'Wie schalte ich die Trainingsplanung ein?',
@@ -889,7 +889,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/vs/trainerroad', label: 'ENDURE als TrainerRoad Alternative' }
       ],
       ctaTitle: 'Lass den Coach deine kommenden Wochen planen',
-      ctaBody: 'Teste ENDURE Premium 14 Tage gratis. Keine Zahlungsdaten, nichts zu kündigen.'
+      ctaBody: 'Teste ENDURE 14 Tage gratis, mit allem. Keine Zahlungsdaten, nichts zu kündigen.'
     },
     'zwift-click': {
       datePublished: '2026-07-28',

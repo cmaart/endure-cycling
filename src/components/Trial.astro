@@ -19,12 +19,13 @@ const intro = campaign ? c(t.campaign.intro) : t.intro;
 const steps = campaign ? t.campaign.steps.map((s) => ({ day: c(s.day), title: s.title, text: s.text })) : t.steps;
 const redeemHref = campaign ? `${localeHref(lang, '/invite')}?code=${campaign.code}` : null;
 
-// Saving of the annual plan against twelve monthly payments, from config.pricing
-const savePercent = Math.round((1 - pricing.annual / (pricing.monthly * 12)) * 100);
-const plans = [
-  { label: t.monthlyLabel, price: pricing.monthlyLabel, unit: t.perMonth, note: null, save: null, highlight: false },
-  { label: t.annualLabel, price: pricing.annualLabel, unit: t.perYear, note: withPrices(t.annualPerMonth, lang), save: t.annualSave.replace('{percent}', String(savePercent)), highlight: true },
-];
+// Pricing section: both tiers with both billing periods. The saving and the
+// per-month equivalent are computed in getPricing from config.pricing.
+const p = t.pricing;
+const tiers = [
+  { key: 'core', name: p.core.name, forLine: p.core.forLine, price: pricing.core, featured: false },
+  { key: 'premium', name: p.premium.name, forLine: p.premium.forLine, price: pricing.premium, featured: true },
+] as const;
 ---
 
 <section id="trial" class="py-20 md:py-28 relative scroll-mt-8">
@@ -92,28 +93,123 @@ const plans = [
       </div>
     </div>
 
-    <div id="pricing" class="mt-10 max-w-[720px] mx-auto">
-      <p class="mb-3.5 text-sm text-slate-600 text-center">{t.priceIntro}</p>
-      <div class="grid sm:grid-cols-2 gap-4">
-        {plans.map((plan) => (
-          <div class:list={['card-surface !rounded-2xl px-6 py-5 flex flex-col gap-1.5', plan.highlight && '!border-accent !bg-accent/[0.05]']}>
-            <div class="flex items-center justify-between gap-3">
-              <div class="font-mono text-xs tracking-[0.04em] text-slate-600">{plan.label}</div>
-              {plan.save && <span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-white">{plan.save}</span>}
+    <div id="pricing" class="pricing mt-20 scroll-mt-8" data-pricing>
+      <div class="text-center mb-8">
+        <h3 class="text-3xl md:text-4xl font-bold tracking-[-0.02em] text-slate-900 text-balance">{p.title}</h3>
+        <p class="mx-auto mt-3 max-w-[600px] text-base md:text-lg leading-relaxed text-slate-600 text-pretty">{p.intro}</p>
+      </div>
+
+      <!-- Billing switch: only shown with JavaScript. Without it both prices are visible. -->
+      <div class="pricing-switch mb-8 justify-center" role="group" aria-label={p.switchLabel}>
+        <div class="pricing-switch-track">
+          <button type="button" class="pricing-switch-btn" data-billing-btn="annual" aria-pressed="true">{p.annual}</button>
+          <button type="button" class="pricing-switch-btn" data-billing-btn="monthly" aria-pressed="false">{p.monthly}</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5 max-w-[920px] mx-auto items-stretch">
+        {tiers.map((tier) => (
+          <div class:list={['card-surface !rounded-2xl p-7 md:p-8 flex flex-col gap-5', tier.featured && '!border-accent !bg-accent/[0.05]']}>
+            <div>
+              <h4 class="text-2xl font-bold tracking-[-0.02em] text-slate-900">{tier.name}</h4>
+              <p class="mt-2 text-[15px] leading-relaxed text-slate-600">{tier.forLine}</p>
             </div>
-            <div class="flex items-baseline gap-1.5">
-              <span class="font-bold text-[28px] leading-[1.1] tracking-[-0.02em] tabular-nums text-slate-900">{plan.price}</span>
-              <span class="text-sm text-slate-600">{plan.unit}</span>
+            <div class="flex flex-col gap-5 mt-auto">
+              <div data-period="annual" class="flex flex-col gap-1">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <span class="font-mono text-xs tracking-[0.04em] text-slate-600 uppercase">{p.annual}</span>
+                  <span class="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-white">{p.annualSave.replace('{percent}', String(tier.price.savePercent))}</span>
+                </div>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-bold text-[40px] leading-[1.1] tracking-[-0.03em] tabular-nums text-slate-900">{tier.price.annualLabel}</span>
+                  <span class="text-sm text-slate-600">{p.perYear}</span>
+                </div>
+                <div class="text-sm font-semibold text-accent">{p.annualPerMonth.replace('{perMonth}', tier.price.annualPerMonthLabel)}</div>
+              </div>
+              <div data-period="monthly" class="flex flex-col gap-1">
+                <span class="font-mono text-xs tracking-[0.04em] text-slate-600 uppercase">{p.monthly}</span>
+                <div class="flex items-baseline gap-1.5">
+                  <span class="font-bold text-[40px] leading-[1.1] tracking-[-0.03em] tabular-nums text-slate-900">{tier.price.monthlyLabel}</span>
+                  <span class="text-sm text-slate-600">{p.perMonth}</span>
+                </div>
+              </div>
             </div>
-            {plan.note && <div class="text-sm font-semibold text-accent">{plan.note}</div>}
           </div>
         ))}
       </div>
+
+      <div class="mt-8 max-w-[920px] mx-auto overflow-x-auto">
+        <table class="pricing-table w-full text-left border-collapse rounded-2xl overflow-hidden border border-slate-200">
+          <caption class="sr-only">{p.compareTitle}</caption>
+          <thead>
+            <tr class="bg-slate-100">
+              <th scope="col" class="py-4 px-3 sm:px-5 text-sm font-bold text-slate-900">{p.featureLabel}</th>
+              <th scope="col" class="py-4 px-1 sm:px-3 text-xs sm:text-sm font-bold text-slate-900 text-center w-[84px] sm:w-[150px]">{p.core.name}</th>
+              <th scope="col" class="py-4 px-1 sm:px-3 text-xs sm:text-sm font-bold text-slate-900 text-center w-[84px] sm:w-[150px]">{p.premium.name}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {p.rows.map((row) => (
+              <tr class="border-t border-slate-200">
+                <th scope="row" class="py-3.5 px-3 sm:px-5 text-[15px] font-medium text-slate-800">{row.label}</th>
+                <td class="py-3.5 px-3 text-center">
+                  {row.core ? (
+                    <><svg class="pricing-mark pricing-mark--yes" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr-only">{p.included}</span></>
+                  ) : (
+                    <><svg class="pricing-mark pricing-mark--no" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h8"/></svg><span class="sr-only">{p.notIncluded}</span></>
+                  )}
+                </td>
+                <td class="py-3.5 px-3 text-center">
+                  <svg class="pricing-mark pricing-mark--yes" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span class="sr-only">{p.included}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 max-w-[920px] mx-auto text-sm text-slate-600 text-center text-pretty">{p.note}</p>
     </div>
   </div>
 </section>
 
 <style>
+  /* Pricing: the billing switch needs JavaScript, so it stays hidden without it
+     and both prices of a tier are shown. */
+  .pricing-switch { display: none; }
+  :global(html.js) .pricing-switch { display: flex; }
+  :global(html.js) .pricing[data-billing='annual'] [data-period='monthly'],
+  :global(html.js) .pricing[data-billing='monthly'] [data-period='annual'] { display: none; }
+  :global(html.js) .pricing:not([data-billing]) [data-period='monthly'] { display: none; }
+  .pricing-switch-track {
+    display: inline-flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--color-slate-100);
+    border: 1px solid var(--color-slate-200);
+  }
+  .pricing-switch-btn {
+    min-height: 44px;
+    min-width: 112px;
+    padding: 8px 20px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-slate-600);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .pricing-switch-btn:hover { color: var(--color-slate-900); }
+  .pricing-switch-btn[aria-pressed='true'] {
+    background: var(--color-endure-surface);
+    color: var(--color-slate-900);
+    box-shadow: 0 1px 3px rgba(22, 24, 29, 0.12);
+  }
+  .pricing-switch-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .pricing-mark { display: inline-block; width: 18px; height: 18px; vertical-align: middle; }
+  .pricing-mark--yes { color: var(--color-accent); }
+  .pricing-mark--no { color: var(--color-slate-400); }
+  @media (prefers-reduced-motion: reduce) { .pricing-switch-btn { transition: none; } }
   .btn-trial {
     display: inline-flex;
     align-items: center;
@@ -198,6 +294,17 @@ const plans = [
 </style>
 
 <script>
+  // Billing switch of the pricing section (annual first).
+  document.querySelectorAll<HTMLElement>('[data-pricing]').forEach((root) => {
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-billing-btn]');
+    const set = (period: string) => {
+      root.dataset.billing = period;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.billingBtn === period)));
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.billingBtn ?? 'annual')));
+    set('annual');
+  });
+
   // Copy the campaign code. Without clipboard access the code stays selectable.
   document.querySelectorAll<HTMLButtonElement>('[data-trial-copy]').forEach((button) => {
     let reset: number | undefined;

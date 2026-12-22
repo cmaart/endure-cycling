@@ -17,7 +17,7 @@ export const translations = {
     // Announcement bar above the nav, on every page
     topBar: {
       label: "NEW",
-      text: "Try ENDURE Premium free for 14 days, no payment details needed.",
+      text: "Try ENDURE free for 14 days with everything included, no payment details needed.",
       link: "How it works →"
     },
     // Hero
@@ -121,37 +121,62 @@ export const translations = {
       trainersText: "Wahoo, Tacx, Elite, Zwift Hub, Saris, JetBlack and every other Bluetooth FTMS trainer, plus power meters, heart rate straps and the CORE sensor. Pairing takes a minute.",
       trainersLink: "Supported trainers"
     },
-    // 14-day Premium trial. {monthly} / {annual} are filled from
+    // 14-day trial with everything. Price placeholders are filled from
     // config.pricing (src/utils/prices.ts).
     trial: {
-      eyebrow: "ENDURE PREMIUM · FREE TRIAL",
+      eyebrow: "FREE TRIAL",
       title: "Try it for 14 days.",
       titleHighlight: "No payment details.",
-      intro: "Download the app and start riding. You don't need a credit card or PayPal for it. After two weeks you decide, in your own time, whether to keep going.",
+      intro: "Download the app and start riding. You don't need a credit card or PayPal for it. After two weeks you decide, in your own time, which subscription to keep, if any.",
       cardTitle: "days of full access",
-      cardText: "Every Premium feature: ERG & SIM, lactate LT1/LT2, CORE heat zones, Climbing Efficiency, AI coaching.",
+      cardText: "Everything in ENDURE: ERG & SIM, lactate LT1/LT2, CORE heat zones, Climbing Efficiency and the AI coach.",
       cardFoot: "NO PAYMENT DETAILS REQUIRED",
       steps: [
         { day: "DAY 1", title: "Download and ride", text: "Create an account and pair your trainer. We won't ask for payment details." },
-        { day: "DAY 1-14", title: "Everything is unlocked", text: "You use ENDURE Premium without limits and find out whether it suits your training." },
-        { day: "DAY 14", title: "Your call", text: "If you like ENDURE, you subscribe. If not, the trial simply ends." }
+        { day: "DAY 1-14", title: "Everything is unlocked", text: "You use ENDURE with everything unlocked, the AI coach included, and find out whether it suits your training." },
+        { day: "DAY 14", title: "Your call", text: "Choose ENDURE Core or ENDURE Premium. If you do nothing, the trial simply ends." }
       ],
       notsTitle: "What you don't need",
       nots: ["Credit card", "PayPal or bank details", "Cancelling"],
       cta: "Start for free →",
-      // Price cards under the trial grid
-      priceIntro: "If you keep going after the trial:",
-      monthlyLabel: "MONTHLY",
-      annualLabel: "ANNUAL",
-      perMonth: "per month",
-      perYear: "per year",
-      annualPerMonth: "{annualPerMonth} per month",
-      annualSave: "Save {percent}%",
+      // Pricing section (#pricing): two tier cards, billing switch, comparison
+      // table. Prices come from config.pricing (src/utils/prices.ts).
+      pricing: {
+        title: "After the trial, you choose.",
+        intro: "ENDURE Core records and analyses every ride. ENDURE Premium adds the AI coach that plans your training.",
+        switchLabel: "Billing period",
+        monthly: "Monthly",
+        annual: "Annual",
+        perMonth: "per month",
+        perYear: "per year",
+        annualPerMonth: "{perMonth} per month",
+        annualSave: "Save {percent}%",
+        core: { name: "ENDURE Core", forLine: "For riders who plan their training themselves: riding with ERG and SIM, all analysis, imports and export." },
+        premium: { name: "ENDURE Premium", forLine: "Everything in ENDURE Core, plus the coach that plans your training." },
+        compareTitle: "What is in ENDURE Core and ENDURE Premium",
+        featureLabel: "Feature",
+        included: "Included",
+        notIncluded: "Not included",
+        rows: [
+          { label: "Coach plans your training", core: false },
+          { label: "Coach chat", core: false },
+          { label: "Coach analyses your rides", core: false },
+          { label: "Coach responds to your notes", core: false },
+          { label: "Record rides with ERG and SIM", core: true },
+          { label: "FTP, VO2max and Power Profile", core: true },
+          { label: "Plan training yourself in the calendar", core: true },
+          { label: "AI Workout Generator", core: true },
+          { label: "Send workouts to Garmin and Zwift", core: true },
+          { label: "Check-in and Recovery Score", core: true },
+          { label: "Import and export activities", core: true }
+        ],
+        note: "You can switch between the two at any time. Prices in US dollars; in other countries the store may charge a different amount."
+      },
       // Shown instead of the plain 14-day copy while `config.homeCampaign` is
       // set. {days} and {code} come from config.
       campaign: {
         title: "Try it for {days} days.",
-        intro: "With the code {code} you try ENDURE Premium for {days} days in place of 14. You don't need a credit card or PayPal for it. Afterwards you decide, in your own time, whether to keep going.",
+        intro: "With the code {code} you try ENDURE with everything included for {days} days in place of 14. You don't need a credit card or PayPal for it. Afterwards you decide, in your own time, whether to keep going.",
         instead: "in place of 14, with this code",
         codeLabel: "YOUR CODE",
         copy: "Copy code",
@@ -160,8 +185,8 @@ export const translations = {
         heroCheck: "{days} days free with code {code}",
         steps: [
           { day: "DAY 1", title: "Download and enter the code", text: "Create an account and tap “Have a code?” on the welcome screen. We won't ask for payment details." },
-          { day: "DAY 1-{days}", title: "Everything is unlocked", text: "You use ENDURE Premium without limits and find out whether it suits your training." },
-          { day: "DAY {days}", title: "Your call", text: "If you like ENDURE, you subscribe. If not, the trial simply ends." }
+          { day: "DAY 1-{days}", title: "Everything is unlocked", text: "You use ENDURE with everything unlocked, the AI coach included, and find out whether it suits your training." },
+          { day: "DAY {days}", title: "Your call", text: "Choose ENDURE Core or ENDURE Premium. If you do nothing, the trial simply ends." }
         ]
       }
     },
@@ -286,7 +311,7 @@ export const translations = {
       featureLabel: "Capability",
       valueLabel: "What you get",
       rows: [
-        { feature: "Price", value: "Try free for 14 days, no payment details. Then ENDURE Premium for {monthly} / month or {annual} / year", highlight: true },
+        { feature: "Price", value: "Try free for 14 days, no payment details. Then ENDURE Core for {coreMonthly} / month or {coreAnnual} / year, or ENDURE Premium with the AI coach for {premiumMonthly} / month or {premiumAnnual} / year", highlight: true },
         { feature: "Platforms", value: "iOS, Android & Windows, plus a web app for coach, planning and analysis" },
         { feature: "Trainer control", value: "Bluetooth smart trainers, power meters & HR monitors (ERG mode)" },
         { feature: "AI coach", value: "Plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks in your calendar. Change it in chat" },
@@ -308,16 +333,16 @@ export const translations = {
       items: [
         {
           q: "Can I try ENDURE for free?",
-          a: "Yes. For 14 days you can use all of ENDURE Premium, and you don't need a credit card or any other payment details for it. The trial ends on its own, so there is nothing to cancel.",
+          a: "Yes. For 14 days you can use everything in ENDURE, the AI coach included, and you don't need a credit card or any other payment details for it. The trial ends on its own, so there is nothing to cancel.",
           highlight: true
         },
         {
-          q: "How much does ENDURE Premium cost?",
-          a: "After the trial, ENDURE Premium costs {monthly} a month or {annual} a year. On the annual plan that works out to {annualPerMonth} a month. These are US prices; in other countries the store may charge a different amount."
+          q: "What does ENDURE cost, and what is the difference between Core and Premium?",
+          a: "After the trial you choose. ENDURE Core costs {coreMonthly} a month or {coreAnnual} a year, which is {coreAnnualPerMonth} a month on the annual plan. It covers riding with ERG and SIM, all analysis without AI, imports, export, sending workouts, planning by hand and the AI Workout Generator. ENDURE Premium costs {premiumMonthly} a month or {premiumAnnual} a year, {premiumAnnualPerMonth} a month on the annual plan, and adds the AI coach. These are US prices; in other countries the store may charge a different amount."
         },
         {
           q: "Does ENDURE have an AI coach?",
-          a: "Yes. Every morning the coach reads your recent rides, your training load and a short check-in, then puts one workout for today on the Today screen with an easier and a harder alternative and the reason. Tell it in the chat how your legs feel or how much time you have and it proposes something else. On request it also plans the coming weeks in your calendar, and nothing changes there until you apply it. After every ride it reviews what happened."
+          a: "Yes. Every morning the coach reads your recent rides, your training load and a short check-in, then puts one workout for today on the Today screen with an easier and a harder alternative and the reason. Tell it in the chat how your legs feel or how much time you have and it proposes something else. On request it also plans the coming weeks in your calendar, and nothing changes there until you apply it. After every ride it reviews what happened. The coach is part of ENDURE Premium."
         },
         {
           q: "Which smart trainers and sensors work with ENDURE?",
@@ -337,11 +362,11 @@ export const translations = {
         },
         {
           q: "Which platforms is ENDURE available on?",
-          a: "ENDURE is available on iOS, Android and Windows (Microsoft Store), and as a web app at app.endure-cycling.com. You subscribe to ENDURE Premium on iOS or Android, and it works on Windows and in the browser with the same account."
+          a: "ENDURE is available on iOS, Android and Windows (Microsoft Store), and as a web app at app.endure-cycling.com. You subscribe to ENDURE Core or ENDURE Premium on iOS or Android, and it works on Windows and in the browser with the same account."
         },
         {
           q: "Can I use ENDURE in the browser?",
-          a: "Yes, at app.endure-cycling.com. Sign in with your ENDURE account and you get the coach, training planning in the calendar, your analysis and the workout library and builder. Rides are recorded in the apps for iOS, Android and Windows, because they connect to your trainer over Bluetooth. Your account and subscription work in both. On a phone, use the app."
+          a: "Yes, at app.endure-cycling.com. Sign in with your ENDURE account and you get training planning in the calendar, your analysis and the workout library and builder, plus the coach with ENDURE Premium. Rides are recorded in the apps for iOS, Android and Windows, because they connect to your trainer over Bluetooth. Your account and subscription work in both. On a phone, use the app."
         },
         {
           q: "How does ENDURE estimate FTP and VO2max?",
@@ -424,7 +449,7 @@ export const translations = {
         { label: "Competes with", value: "TrainerRoad, TrainingPeaks, JOIN" },
         { label: "Platforms", value: "iOS, Android & Windows, web app in the browser" },
         { label: "Connects to", value: "Strava, Garmin, Wahoo, intervals.icu" },
-        { label: "Pricing", value: "ENDURE Premium, {monthly} a month or {annual} a year. 14-day trial without payment details" },
+        { label: "Pricing", value: "ENDURE Core, {coreMonthly} a month or {coreAnnual} a year; ENDURE Premium with the AI coach, {premiumMonthly} a month or {premiumAnnual} a year. 14-day trial without payment details" },
         { label: "Founder", value: "Christoph Martin" },
         { label: "Website", value: "www.endure-cycling.com" },
         { label: "Contact", value: "info@endure-cycling.com" }
@@ -513,7 +538,7 @@ export const translations = {
       tagline: "Driven by data. Built to endure.",
       ctaTitle1: "Driven by data.",
       ctaTitle2: "Built to endure.",
-      ctaText: "Try ENDURE Premium free for 14 days. You don't enter any payment details and there is nothing to cancel.",
+      ctaText: "Try ENDURE free for 14 days, everything included. You don't enter any payment details and there is nothing to cancel.",
 
       linksTitle: "Links",
       vsOverview: "App comparison",
@@ -602,7 +627,7 @@ export const translations = {
     // Hinweisleiste über der Nav, auf jeder Seite
     topBar: {
       label: "NEU",
-      text: "Teste ENDURE Premium 14 Tage gratis, ohne Zahlungsdaten.",
+      text: "Teste ENDURE 14 Tage gratis mit allem, ohne Zahlungsdaten.",
       link: "So funktioniert's →"
     },
     // Hero
@@ -706,36 +731,61 @@ export const translations = {
       trainersText: "Wahoo, Tacx, Elite, Zwift Hub, Saris, JetBlack und jeder andere Bluetooth-FTMS-Trainer, dazu Powermeter, Brustgurte und der CORE-Sensor. Koppeln dauert eine Minute.",
       trainersLink: "Unterstützte Trainer"
     },
-    // 14-Tage-Premium-Test. {monthly} / {annual} kommen aus
+    // 14-Tage-Test mit allem. Preis-Platzhalter kommen aus
     // config.pricing (src/utils/prices.ts).
     trial: {
-      eyebrow: "ENDURE PREMIUM · GRATIS-TEST",
+      eyebrow: "GRATIS-TEST",
       title: "14 Tage testen.",
       titleHighlight: "Ohne Zahlungsdaten.",
-      intro: "Lade die App und fahr los. Kreditkarte oder PayPal brauchst du dafür nicht. Nach zwei Wochen entscheidest du in Ruhe, ob du weitermachst.",
+      intro: "Lade die App und fahr los. Kreditkarte oder PayPal brauchst du dafür nicht. Nach zwei Wochen entscheidest du in Ruhe, welches Abo du behältst, wenn überhaupt.",
       cardTitle: "Tage voller Zugriff",
-      cardText: "Jedes Premium-Feature: ERG & SIM, Laktat LT1/LT2, CORE Heat Zones, Climbing Efficiency, AI Coaching.",
+      cardText: "Alles in ENDURE: ERG & SIM, Laktat LT1/LT2, CORE Heat Zones, Climbing Efficiency und der KI-Coach.",
       cardFoot: "KEINE ZAHLUNGSDATEN ERFORDERLICH",
       steps: [
         { day: "TAG 1", title: "App laden und losfahren", text: "Leg einen Account an und verbinde deinen Trainer. Nach Zahlungsdaten fragen wir nicht." },
-        { day: "TAG 1-14", title: "Alles ist freigeschaltet", text: "Du nutzt ENDURE Premium ohne Einschränkungen und siehst, ob es zu deinem Training passt." },
-        { day: "TAG 14", title: "Du entscheidest", text: "Gefällt dir ENDURE, schließt du ein Abo ab. Wenn nicht, endet der Test einfach." }
+        { day: "TAG 1-14", title: "Alles ist freigeschaltet", text: "Du nutzt ENDURE mit allem freigeschaltet, den KI-Coach eingeschlossen, und siehst, ob es zu deinem Training passt." },
+        { day: "TAG 14", title: "Du entscheidest", text: "Wähle ENDURE Core oder ENDURE Premium. Machst du nichts, endet der Test einfach." }
       ],
       notsTitle: "Das brauchst du nicht",
       nots: ["Kreditkarte", "PayPal oder Bankdaten", "Kündigung"],
       cta: "Jetzt gratis starten →",
-      // Preiskarten unter dem Trial-Grid
-      priceIntro: "Wenn du nach dem Test weitermachst:",
-      monthlyLabel: "MONATLICH",
-      annualLabel: "JÄHRLICH",
-      perMonth: "im Monat",
-      perYear: "im Jahr",
-      annualPerMonth: "{annualPerMonth} im Monat",
-      annualSave: "{percent} % sparen",
+      // Pricing-Bereich (#pricing): zwei Abo-Karten, Umschalter, Vergleichstabelle.
+      // Preise kommen aus config.pricing (src/utils/prices.ts).
+      pricing: {
+        title: "Nach dem Test wählst du.",
+        intro: "ENDURE Core zeichnet jede Fahrt auf und wertet sie aus. ENDURE Premium bringt zusätzlich den KI-Coach, der dein Training plant.",
+        switchLabel: "Abrechnungszeitraum",
+        monthly: "Monatlich",
+        annual: "Jährlich",
+        perMonth: "im Monat",
+        perYear: "im Jahr",
+        annualPerMonth: "{perMonth} im Monat",
+        annualSave: "{percent} % sparen",
+        core: { name: "ENDURE Core", forLine: "Für alle, die ihr Training selbst planen: Fahren mit ERG und SIM, die komplette Analyse, Import und Export." },
+        premium: { name: "ENDURE Premium", forLine: "Alles aus ENDURE Core, dazu der Coach, der dein Training plant." },
+        compareTitle: "Was in ENDURE Core und ENDURE Premium steckt",
+        featureLabel: "Funktion",
+        included: "Enthalten",
+        notIncluded: "Nicht enthalten",
+        rows: [
+          { label: "Coach plant dein Training", core: false },
+          { label: "Coach-Chat", core: false },
+          { label: "Coach wertet deine Fahrten aus", core: false },
+          { label: "Coach geht auf deine Notizen ein", core: false },
+          { label: "Fahrten aufzeichnen mit ERG und SIM", core: true },
+          { label: "FTP, VO₂max und Power Profile", core: true },
+          { label: "Training selbst im Kalender planen", core: true },
+          { label: "KI-Workout-Generator", core: true },
+          { label: "Workouts an Garmin und Zwift senden", core: true },
+          { label: "Check-in und Recovery Score", core: true },
+          { label: "Aktivitäten importieren und exportieren", core: true }
+        ],
+        note: "Du kannst jederzeit zwischen beiden wechseln. Preise für Deutschland; in anderen Ländern kann der Store einen anderen Betrag verlangen."
+      },
       // Ersetzt den 14-Tage-Text, solange `config.homeCampaign` gesetzt ist.
       campaign: {
         title: "{days} Tage testen.",
-        intro: "Mit dem Code {code} testest du ENDURE Premium {days} statt 14 Tage. Kreditkarte oder PayPal brauchst du dafür nicht. Danach entscheidest du in Ruhe, ob du weitermachst.",
+        intro: "Mit dem Code {code} testest du ENDURE mit allem {days} statt 14 Tage. Kreditkarte oder PayPal brauchst du dafür nicht. Danach entscheidest du in Ruhe, ob du weitermachst.",
         instead: "statt 14, mit diesem Code",
         codeLabel: "DEIN CODE",
         copy: "Code kopieren",
@@ -744,8 +794,8 @@ export const translations = {
         heroCheck: "{days} Tage gratis mit Code {code}",
         steps: [
           { day: "TAG 1", title: "App laden und Code eingeben", text: "Leg einen Account an und tippe im Willkommens-Screen auf „Hast du einen Code?“. Nach Zahlungsdaten fragen wir nicht." },
-          { day: "TAG 1-{days}", title: "Alles ist freigeschaltet", text: "Du nutzt ENDURE Premium ohne Einschränkungen und siehst, ob es zu deinem Training passt." },
-          { day: "TAG {days}", title: "Du entscheidest", text: "Gefällt dir ENDURE, schließt du ein Abo ab. Wenn nicht, endet der Test einfach." }
+          { day: "TAG 1-{days}", title: "Alles ist freigeschaltet", text: "Du nutzt ENDURE mit allem freigeschaltet, den KI-Coach eingeschlossen, und siehst, ob es zu deinem Training passt." },
+          { day: "TAG {days}", title: "Du entscheidest", text: "Wähle ENDURE Core oder ENDURE Premium. Machst du nichts, endet der Test einfach." }
         ]
       }
     },
@@ -868,7 +918,7 @@ export const translations = {
       featureLabel: "Funktion",
       valueLabel: "Das bekommst du",
       rows: [
-        { feature: "Preis", value: "14 Tage gratis testen, ohne Zahlungsdaten. Danach ENDURE Premium für {monthly} / Monat oder {annual} / Jahr", highlight: true },
+        { feature: "Preis", value: "14 Tage gratis testen, ohne Zahlungsdaten. Danach ENDURE Core für {coreMonthly} / Monat oder {coreAnnual} / Jahr, oder ENDURE Premium mit dem KI-Coach für {premiumMonthly} / Monat oder {premiumAnnual} / Jahr", highlight: true },
         { feature: "Plattformen", value: "iOS, Android & Windows, dazu die Web-App für Coach, Planung und Analyse" },
         { feature: "Trainer-Steuerung", value: "Bluetooth Smart Trainer, Power Meter & HR-Monitore (ERG-Modus)" },
         { feature: "KI-Coach", value: "Plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen im Kalender. Im Chat änderbar" },
@@ -890,16 +940,16 @@ export const translations = {
       items: [
         {
           q: "Kann ich ENDURE gratis testen?",
-          a: "Ja, 14 Tage lang kannst du ENDURE Premium komplett nutzen. Eine Kreditkarte oder andere Zahlungsdaten brauchst du dafür nicht. Der Test endet von selbst, kündigen musst du also nichts.",
+          a: "Ja, 14 Tage lang kannst du ENDURE komplett nutzen, den KI-Coach eingeschlossen. Eine Kreditkarte oder andere Zahlungsdaten brauchst du dafür nicht. Der Test endet von selbst, kündigen musst du also nichts.",
           highlight: true
         },
         {
-          q: "Was kostet ENDURE Premium?",
-          a: "Nach dem Test kostet ENDURE Premium {monthly} im Monat oder {annual} im Jahr. Mit dem Jahresabo zahlst du umgerechnet {annualPerMonth} im Monat. Das sind die Preise für Deutschland, in anderen Ländern kann der Store einen anderen Betrag verlangen."
+          q: "Was kostet ENDURE, und was unterscheidet Core von Premium?",
+          a: "Nach dem Test wählst du. ENDURE Core kostet {coreMonthly} im Monat oder {coreAnnual} im Jahr, mit dem Jahresabo umgerechnet {coreAnnualPerMonth} im Monat. Es umfasst das Fahren mit ERG und SIM, die gesamte Analyse ohne KI, Importe, Export, das Senden von Workouts, die Planung von Hand und den KI-Workout-Generator. ENDURE Premium kostet {premiumMonthly} im Monat oder {premiumAnnual} im Jahr, mit dem Jahresabo {premiumAnnualPerMonth} im Monat, und bringt zusätzlich den KI-Coach. Das sind die Preise für Deutschland, in anderen Ländern kann der Store einen anderen Betrag verlangen."
         },
         {
           q: "Hat ENDURE einen KI-Coach?",
-          a: "Ja. Jeden Morgen liest der Coach deine letzten Fahrten, deine Trainingsbelastung und einen kurzen Check-in und legt ein Workout für heute auf den Heute-Screen, mit einer leichteren und einer härteren Alternative und der Begründung. Sag ihm im Chat, wie sich die Beine anfühlen oder wie viel Zeit du hast, und er schlägt etwas anderes vor. Auf Wunsch plant er auch die kommenden Wochen in deinem Kalender, und dort ändert sich nichts, bevor du es übernimmst. Nach jeder Fahrt wertet er aus, wie sie gelaufen ist."
+          a: "Ja. Jeden Morgen liest der Coach deine letzten Fahrten, deine Trainingsbelastung und einen kurzen Check-in und legt ein Workout für heute auf den Heute-Screen, mit einer leichteren und einer härteren Alternative und der Begründung. Sag ihm im Chat, wie sich die Beine anfühlen oder wie viel Zeit du hast, und er schlägt etwas anderes vor. Auf Wunsch plant er auch die kommenden Wochen in deinem Kalender, und dort ändert sich nichts, bevor du es übernimmst. Nach jeder Fahrt wertet er aus, wie sie gelaufen ist. Der Coach gehört zu ENDURE Premium."
         },
         {
           q: "Welche Smart Trainer und Sensoren funktionieren mit ENDURE?",
@@ -919,11 +969,11 @@ export const translations = {
         },
         {
           q: "Auf welchen Plattformen ist ENDURE verfügbar?",
-          a: "ENDURE gibt es für iOS, Android und Windows (Microsoft Store) und als Web-App unter app.endure-cycling.com. ENDURE Premium schließt du auf iOS oder Android ab, unter Windows und im Browser gilt es mit demselben Konto."
+          a: "ENDURE gibt es für iOS, Android und Windows (Microsoft Store) und als Web-App unter app.endure-cycling.com. ENDURE Core oder ENDURE Premium schließt du auf iOS oder Android ab, unter Windows und im Browser gilt es mit demselben Konto."
         },
         {
           q: "Kann ich ENDURE im Browser nutzen?",
-          a: "Ja, unter app.endure-cycling.com. Du meldest dich mit deinem ENDURE-Konto an und hast den Coach, die Trainingsplanung im Kalender, deine Analyse und die Workout-Bibliothek samt Builder. Gefahren wird in den Apps für iOS, Android und Windows, weil nur sie sich per Bluetooth mit deinem Trainer verbinden. Konto und Abo gelten in beiden. Am Smartphone nimmst du am besten die App."
+          a: "Ja, unter app.endure-cycling.com. Du meldest dich mit deinem ENDURE-Konto an und hast die Trainingsplanung im Kalender, deine Analyse und die Workout-Bibliothek samt Builder, mit ENDURE Premium dazu den Coach. Gefahren wird in den Apps für iOS, Android und Windows, weil nur sie sich per Bluetooth mit deinem Trainer verbinden. Konto und Abo gelten in beiden. Am Smartphone nimmst du am besten die App."
         },
         {
           q: "Wie schätzt ENDURE FTP und VO2max?",
@@ -1006,7 +1056,7 @@ export const translations = {
         { label: "Mitbewerber", value: "TrainerRoad, TrainingPeaks, JOIN" },
         { label: "Plattformen", value: "iOS, Android & Windows, Web-App im Browser" },
         { label: "Anbindungen", value: "Strava, Garmin, Wahoo, intervals.icu" },
-        { label: "Preis", value: "ENDURE Premium, {monthly} im Monat oder {annual} im Jahr. 14 Tage Test ohne Zahlungsdaten" },
+        { label: "Preis", value: "ENDURE Core, {coreMonthly} im Monat oder {coreAnnual} im Jahr; ENDURE Premium mit dem KI-Coach, {premiumMonthly} im Monat oder {premiumAnnual} im Jahr. 14 Tage Test ohne Zahlungsdaten" },
         { label: "Gründer", value: "Christoph Martin" },
         { label: "Website", value: "www.endure-cycling.com" },
         { label: "Kontakt", value: "info@endure-cycling.com" }
@@ -1096,7 +1146,7 @@ export const translations = {
       tagline: "Für alle, die es genau wissen wollen.",
       ctaTitle1: "Für alle,",
       ctaTitle2: "die es genau wissen wollen.",
-      ctaText: "Teste ENDURE Premium 14 Tage kostenlos. Du gibst keine Zahlungsdaten an und musst nichts kündigen.",
+      ctaText: "Teste ENDURE 14 Tage kostenlos, mit allem. Du gibst keine Zahlungsdaten an und musst nichts kündigen.",
 
       linksTitle: "Links",
       vsOverview: "App-Vergleich",

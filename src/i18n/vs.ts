@@ -34,7 +34,7 @@ export const vsContent = {
       colOther: "Zwift",
       rows: [
         { feature: "Core focus", endure: "Precision training & physiological analysis", other: "Virtual worlds, racing & social riding" },
-        { feature: "Price", endure: "Affordable subscription, monthly or annual, with a 14-day free trial", other: "Paid monthly subscription" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial", other: "Paid monthly subscription" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks. Change it in chat", other: "Training plans and workouts; no daily coach" },
         { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "PC, Mac, iOS, Android, Apple TV" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, over Bluetooth with smart-smoothing", other: "Yes" },
@@ -76,11 +76,11 @@ export const vsContent = {
       faq: [
         {
           q: "What does ENDURE cost compared with Zwift?",
-          a: "Both are subscriptions. ENDURE Premium is billed monthly or annually through the App Store or Google Play, priced at the low end on purpose, and every new account starts with 14 days free. For that you get ERG smart trainer control, a curated workout library, FTP and VO2max trends, lactate LT1/LT2 estimation and CORE heat zones. What you do not get is virtual worlds and racing, which is Zwift's core."
+          a: "Both are subscriptions. ENDURE is billed monthly or annually through the App Store or Google Play, priced at the low end on purpose, and every new account starts with 14 days free. ENDURE Core covers ERG smart trainer control, a curated workout library, FTP and VO2max trends, lactate LT1/LT2 estimation and CORE heat zones; ENDURE Premium adds the AI coach. What you do not get is virtual worlds and racing, which is Zwift's core."
         },
         {
           q: "Can I try ENDURE for free?",
-          a: "Yes, 14 days on a new account with the full Premium feature set. After that it is a monthly or annual subscription."
+          a: "Yes, 14 days on a new account with everything unlocked, the AI coach included. After that you choose ENDURE Core or ENDURE Premium, monthly or annual."
         },
         {
           q: "Does ENDURE have virtual worlds like Zwift?",
@@ -116,7 +116,7 @@ export const vsContent = {
       colOther: "TrainerRoad",
       rows: [
         { feature: "Core focus", endure: "Daily AI coaching & physiological analysis", other: "Adaptive multi-week training plans" },
-        { feature: "Price", endure: "Affordable subscription, monthly or annual, with a 14-day free trial", other: "Paid monthly/annual subscription" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial", other: "Paid monthly/annual subscription" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks. Change it in chat", other: "Adaptive multi-week plans; TrainNow suggests a workout" },
         { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "PC, Mac, iOS, Android" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, over Bluetooth with smart-smoothing", other: "Yes" },
@@ -155,7 +155,7 @@ export const vsContent = {
       faq: [
         {
           q: "How does ENDURE's pricing compare with TrainerRoad?",
-          a: "Both are subscriptions. ENDURE Premium is billed monthly or annually through the App Store or Google Play, kept at the low end on purpose, and new accounts start with 14 days free. It covers ERG smart trainer control, a curated workout library, FTP and VO2max trends, lactate LT1/LT2 estimation and CORE heat zones. What it does not do is lay out a fixed plan for months toward an event, which is TrainerRoad's core; the ENDURE coach plans a few weeks ahead and you apply each draft."
+          a: "Both are subscriptions. ENDURE is billed monthly or annually through the App Store or Google Play, kept at the low end on purpose, and new accounts start with 14 days free. ENDURE Core covers ERG smart trainer control, a curated workout library, FTP and VO2max trends, lactate LT1/LT2 estimation and CORE heat zones, and ENDURE Premium adds the AI coach. What ENDURE does not do is lay out a fixed plan for months toward an event, which is TrainerRoad's core; the ENDURE coach plans a few weeks ahead and you apply each draft."
         },
         {
           q: "Does ENDURE build training plans like TrainerRoad?",
@@ -163,7 +163,7 @@ export const vsContent = {
         },
         {
           q: "Is ENDURE cheaper than TrainerRoad?",
-          a: "Both charge a subscription. ENDURE Premium is billed monthly or annually through the app stores and sits at the low end of what training apps cost, and the first 14 days are free, so you can compare the two before paying for either."
+          a: "Both charge a subscription. ENDURE is billed monthly or annually through the app stores in two tiers, ENDURE Core and ENDURE Premium, and sits at the low end of what training apps cost, and the first 14 days are free, so you can compare the two before paying for either."
         },
         {
           q: "Which app is better for lactate and heat training?",
@@ -191,7 +191,7 @@ export const vsContent = {
       colOther: "Rouvy",
       rows: [
         { feature: "Core focus", endure: "Structured training and physiological analysis", other: "Filmed real-world routes with gradient simulation" },
-        { feature: "Price", endure: "Affordable subscription, monthly or annual, with a 14-day free trial", other: "Paid subscription, monthly or annual" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial", other: "Paid subscription, monthly or annual" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks. Change it in chat", other: "Training plans; no daily coach" },
         { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "iOS, Android, Windows, macOS, Apple TV" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, over Bluetooth with smart-smoothing", other: "Yes, plus gradient simulation on routes" },
@@ -231,7 +231,7 @@ export const vsContent = {
       faq: [
         {
           q: "What does ENDURE cost compared with Rouvy?",
-          a: "Both are subscriptions. ENDURE Premium is billed monthly or annually through the App Store or Google Play and sits at the low end of what training apps cost. Every new account starts with 14 days free and no payment details. Rouvy charges a monthly or annual subscription for its video routes."
+          a: "Both are subscriptions. ENDURE is billed monthly or annually through the App Store or Google Play in two tiers, ENDURE Core and ENDURE Premium, and sits at the low end of what training apps cost. Every new account starts with 14 days free and no payment details. Rouvy charges a monthly or annual subscription for its video routes."
         },
         {
           q: "Does ENDURE have video routes like Rouvy?",
@@ -267,7 +267,7 @@ export const vsContent = {
       colOther: "MyWhoosh",
       rows: [
         { feature: "Core focus", endure: "Structured training and physiological analysis", other: "Free virtual worlds, racing and workouts" },
-        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial", other: "Free, with optional in-app purchases" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial", other: "Free, with optional in-app purchases" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks. Change it in chat", other: "Training plans and plan builder; no daily coach" },
         { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "iOS, Android, Windows, macOS, Apple TV" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, over Bluetooth with smart-smoothing", other: "Yes" },
@@ -306,7 +306,7 @@ export const vsContent = {
       faq: [
         {
           q: "Is ENDURE free like MyWhoosh?",
-          a: "No. ENDURE Premium is a subscription billed monthly or annually through the App Store or Google Play. The first 14 days are free and need no payment details. MyWhoosh is free to use, with optional in-app purchases."
+          a: "No. ENDURE is a subscription (ENDURE Core or ENDURE Premium) billed monthly or annually through the App Store or Google Play. The first 14 days are free and need no payment details. MyWhoosh is free to use, with optional in-app purchases."
         },
         {
           q: "Why pay for ENDURE when MyWhoosh is free?",
@@ -342,7 +342,7 @@ export const vsContent = {
       colOther: "Wahoo SYSTM",
       rows: [
         { feature: "Core focus", endure: "Structured training and physiological analysis", other: "4DP-based cycling plans, video workouts and multi-sport sessions" },
-        { feature: "Price", endure: "Affordable subscription, monthly or annual, with a 14-day free trial", other: "Paid subscription, monthly or annual, with a free trial" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial", other: "Paid subscription, monthly or annual, with a free trial" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks. Change it in chat", other: "Plans scaled to your 4DP profile; no daily coach" },
         { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "iOS, Android, Windows, macOS" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, over Bluetooth with smart-smoothing", other: "Yes" },
@@ -389,7 +389,7 @@ export const vsContent = {
         },
         {
           q: "What does ENDURE cost compared with Wahoo SYSTM?",
-          a: "Both are subscriptions with a free trial. ENDURE Premium is billed monthly or annually through the App Store or Google Play and sits at the low end of what training apps cost. The first 14 days need no payment details."
+          a: "Both are subscriptions with a free trial. ENDURE is billed monthly or annually through the App Store or Google Play in two tiers, ENDURE Core and ENDURE Premium, and sits at the low end of what training apps cost. The first 14 days need no payment details."
         },
         {
           q: "Does ENDURE work with Wahoo trainers?",
@@ -417,7 +417,7 @@ export const vsContent = {
       colOther: "TrainingPeaks Virtual",
       rows: [
         { feature: "Core focus", endure: "Structured training and physiological analysis", other: "3D virtual world with racing physics, tied to the TrainingPeaks calendar" },
-        { feature: "Price", endure: "Affordable subscription, monthly or annual, with a 14-day free trial", other: "Included in a TrainingPeaks Premium subscription" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial", other: "Included in a TrainingPeaks Premium subscription" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks. Change it in chat", other: "Workouts from your TrainingPeaks calendar" },
         { feature: "Platforms", endure: "iOS, Android & Windows, plus a web app", other: "Windows, macOS, iOS, Android, Apple TV" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, over Bluetooth with smart-smoothing", other: "Yes" },
@@ -464,7 +464,7 @@ export const vsContent = {
         },
         {
           q: "What does ENDURE cost compared with TrainingPeaks Virtual?",
-          a: "ENDURE Premium is a subscription billed monthly or annually through the App Store or Google Play, priced at the low end of training apps, with 14 days free and no payment details. TrainingPeaks Virtual comes with a TrainingPeaks Premium subscription."
+          a: "ENDURE is a subscription billed monthly or annually through the App Store or Google Play in two tiers, ENDURE Core and ENDURE Premium, priced at the low end of training apps, with 14 days free and no payment details. TrainingPeaks Virtual comes with a TrainingPeaks Premium subscription."
         },
         {
           q: "Does ENDURE need a desktop app?",
@@ -492,7 +492,7 @@ export const vsContent = {
       colOther: "JOIN",
       rows: [
         { feature: "Core focus", endure: "AI coach, training planning and physiological analysis", other: "Adaptive cycling training plan" },
-        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Subscription, monthly or annual, with a 7-day free trial" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial and no payment details", other: "Subscription, monthly or annual, with a 7-day free trial" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. On request it plans the coming weeks", other: "Plan adapts instantly to changes in availability and to skipped or swapped workouts" },
         { feature: "Changing the plan", endure: "In chat with the coach, in your own words. You apply each draft", other: "Availability settings and shuffling workouts" },
         { feature: "Goal event", endure: "The coach drafts the coming weeks toward your event date", other: "Plans built toward a goal" },
@@ -567,8 +567,8 @@ export const vsContent = {
       rows: [
         { feature: "Core focus", endure: "AI coach, training planning and physiological analysis for cycling", other: "Adaptive training plans for running, cycling and triathlon" },
         { feature: "Sports", endure: "Cycling", other: "Running, cycling, triathlon; swim sessions for triathletes" },
-        { feature: "Price", endure: "One subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Two tiers, Pro and Pro+, with a 14-day free trial for new customers" },
-        { feature: "Coach chat", endure: "Included in the subscription", other: "Weekly message limit that depends on the tier" },
+        { feature: "Price", endure: "Two tiers, ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial and no payment details", other: "Two tiers, Pro and Pro+, with a 14-day free trial for new customers" },
+        { feature: "Coach chat", endure: "Included in ENDURE Premium", other: "Weekly message limit that depends on the tier" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason", other: "Daily feeling check-in suggests adjustments; the plan adapts to missed sessions" },
         { feature: "Goal event", endure: "The coach drafts the coming weeks toward your event date", other: "Season plan with phases toward your goal; several competitions" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, in the app over Bluetooth", other: "Workouts are exported to devices and other apps, also as .fit, .erg or .mrc files" },
@@ -583,7 +583,7 @@ export const vsContent = {
         "ride a bike and nothing else needs planning",
         "train indoors and want the planned workout to run on your trainer in the same app",
         "want FTP and VO2max from the rides you already do",
-        "want the coach chat included in one subscription",
+        "want the coach chat included in ENDURE Premium, without a weekly message limit",
         "measure lactate or ride with a CORE sensor"
       ],
       chooseOtherTitle: "Choose enduco if you…",
@@ -608,7 +608,7 @@ export const vsContent = {
         },
         {
           q: "Is the coach chat included in ENDURE?",
-          a: "Yes, the chat is part of ENDURE Premium. You can ask about a session, move a ride or tell the coach you are ill, and it answers with a changed plan you can apply."
+          a: "Yes, the chat is part of ENDURE Premium, the tier with the AI coach. You can ask about a session, move a ride or tell the coach you are ill, and it answers with a changed plan you can apply."
         },
         {
           q: "Can I ride the workout indoors with ENDURE?",
@@ -632,7 +632,7 @@ export const vsContent = {
       breadcrumb: "TrainingPeaks alternative",
       h1: "ENDURE: the TrainingPeaks alternative that brings its own coach",
       subtitle: "Looking to switch? Here is how the two differ.",
-      directAnswer: "ENDURE is an alternative to TrainingPeaks for cyclists who train without a human coach. TrainingPeaks is a calendar and analysis platform: the plan in it comes from a coach you hire or a training plan you buy, and neither is part of Premium. In ENDURE the planning is part of the subscription. The AI coach plans each day from your rides, drafts the coming weeks toward your goal event and changes them in chat. The app also runs the workout on your smart trainer.",
+      directAnswer: "ENDURE is an alternative to TrainingPeaks for cyclists who train without a human coach. TrainingPeaks is a calendar and analysis platform: the plan in it comes from a coach you hire or a training plan you buy, and neither is part of Premium. In ENDURE the coach's planning is part of ENDURE Premium. The AI coach plans each day from your rides, drafts the coming weeks toward your goal event and changes them in chat. The app also runs the workout on your smart trainer.",
       intro: "TrainingPeaks has been the standard tool for coaches and their athletes for years, and it has belonged to Garmin since July 2026. It is a strong choice when a coach writes your plan. ENDURE is for riders who want the plan written for them without hiring anyone, on whatever bike computer they own.",
       tableCaption: "Feature comparison",
       colFeature: "Feature",
@@ -640,8 +640,8 @@ export const vsContent = {
       colOther: "TrainingPeaks",
       rows: [
         { feature: "Core focus", endure: "AI coach, training planning and physiological analysis for cycling", other: "Training calendar and analysis for coached athletes, many sports" },
-        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Free Basic tier; Premium subscription with a 14-day trial" },
-        { feature: "Who writes the plan", endure: "The AI coach, included in the subscription", other: "A coach or a purchased training plan, both sold separately from Premium" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial and no payment details", other: "Free Basic tier; Premium subscription with a 14-day trial" },
+        { feature: "Who writes the plan", endure: "The AI coach, included in ENDURE Premium", other: "A coach or a purchased training plan, both sold separately from Premium" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason", other: "Depends on your coach" },
         { feature: "Changing the plan", endure: "In chat with the coach, in your own words", other: "Drag and drop in the calendar (Premium), or your coach does it" },
         { feature: "Smart trainer control (ERG)", endure: "Yes, in the app over Bluetooth", other: "In the separate TrainingPeaks Virtual app, included in Premium" },
@@ -687,7 +687,7 @@ export const vsContent = {
         },
         {
           q: "Do I need to buy a training plan in ENDURE?",
-          a: "No. Planning is part of ENDURE Premium. Tap Plan with coach and the AI coach drafts the coming weeks in your calendar from your recent rides and training load, aimed at your goal event. You change the draft in chat and apply it."
+          a: "No. Planning with the coach is part of ENDURE Premium (you can also plan your own training by hand in ENDURE Core). Tap Plan with coach and the AI coach drafts the coming weeks in your calendar from your recent rides and training load, aimed at your goal event. You change the draft in chat and apply it."
         },
         {
           q: "Can a human coach work with me in ENDURE?",
@@ -716,7 +716,7 @@ export const vsContent = {
       rows: [
         { feature: "Core focus", endure: "AI coach, training planning and physiological analysis for cycling", other: "AI coach and training plans for several endurance sports" },
         { feature: "Sports", endure: "Cycling", other: "Running, cycling, triathlon, duathlon" },
-        { feature: "Price", endure: "Subscription, monthly or annual, with a 14-day free trial and no payment details", other: "Subscription, monthly or annual, with a 14-day free trial and no payment details" },
+        { feature: "Price", endure: "ENDURE Core and ENDURE Premium, monthly or annual, with a 14-day free trial and no payment details", other: "Subscription, monthly or annual, with a 14-day free trial and no payment details" },
         { feature: "Daily coaching", endure: "AI coach plans each day from your rides and a morning check-in: one workout, two alternatives, the reason", other: "Proposes an easier workout when recovery data says you are not recovered" },
         { feature: "Changing the plan", endure: "In chat with the coach. You apply each draft", other: "In chat with the coach. You confirm each change on a card" },
         { feature: "Goal event", endure: "The coach drafts the coming weeks toward your event date", other: "Plan toward a goal race with taper; B and C races" },
@@ -791,7 +791,7 @@ export const vsContent = {
       colOther: "Zwift",
       rows: [
         { feature: "Kernfokus", endure: "Präzises Training & physiologische Analyse", other: "Virtuelle Welten, Rennen & Social Riding" },
-        { feature: "Preis", endure: "Preiswertes Abo, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Monatsabo" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Monatsabo" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen. Im Chat änderbar", other: "Trainingspläne und Workouts; kein täglicher Coach" },
         { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "PC, Mac, iOS, Android, Apple TV" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, über Bluetooth mit Smart-Smoothing", other: "Ja" },
@@ -833,11 +833,11 @@ export const vsContent = {
       faq: [
         {
           q: "Was kostet ENDURE im Vergleich zu Zwift?",
-          a: "Beide kosten ein Abo. ENDURE Premium wird monatlich oder jährlich über den App Store oder Google Play abgerechnet, bewusst am unteren Ende, und jedes neue Konto startet mit 14 Tagen gratis. Dafür bekommst du ERG-Steuerung für Smart Trainer, eine kuratierte Workout-Bibliothek, FTP- und VO2max-Trends, LT1/LT2-Schätzung aus Laktatwerten und CORE Heat Zones. Was du nicht bekommst, sind virtuelle Welten und Rennen, und das ist der Kern von Zwift."
+          a: "Beide kosten ein Abo. ENDURE wird monatlich oder jährlich über den App Store oder Google Play abgerechnet, bewusst am unteren Ende, und jedes neue Konto startet mit 14 Tagen gratis. ENDURE Core umfasst ERG-Steuerung für Smart Trainer, eine kuratierte Workout-Bibliothek, FTP- und VO2max-Trends, LT1/LT2-Schätzung aus Laktatwerten und CORE Heat Zones, ENDURE Premium bringt den KI-Coach dazu. Was du nicht bekommst, sind virtuelle Welten und Rennen, und das ist der Kern von Zwift."
         },
         {
           q: "Kann ich ENDURE gratis testen?",
-          a: "Ja, 14 Tage lang mit dem vollen Premium-Funktionsumfang. Danach läuft ein monatliches oder jährliches Abo."
+          a: "Ja, 14 Tage lang mit allem freigeschaltet, den KI-Coach eingeschlossen. Danach wählst du ENDURE Core oder ENDURE Premium, monatlich oder jährlich."
         },
         {
           q: "Hat ENDURE virtuelle Welten wie Zwift?",
@@ -873,7 +873,7 @@ export const vsContent = {
       colOther: "TrainerRoad",
       rows: [
         { feature: "Kernfokus", endure: "Tägliches KI-Coaching & physiologische Analyse", other: "Adaptive Mehrwochenpläne" },
-        { feature: "Preis", endure: "Preiswertes Abo, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Monats-/Jahresabo" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Monats-/Jahresabo" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen. Im Chat änderbar", other: "Adaptive Mehrwochenpläne; TrainNow schlägt ein Workout vor" },
         { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "PC, Mac, iOS, Android" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, über Bluetooth mit Smart-Smoothing", other: "Ja" },
@@ -912,7 +912,7 @@ export const vsContent = {
       faq: [
         {
           q: "Was kostet ENDURE im Vergleich zu TrainerRoad?",
-          a: "Beide kosten ein Abo. ENDURE Premium wird monatlich oder jährlich über den App Store oder Google Play abgerechnet und liegt bewusst am unteren Ende, neue Konten starten mit 14 Tagen gratis. Enthalten sind ERG-Steuerung für Smart Trainer, eine kuratierte Workout-Bibliothek, FTP- und VO2max-Trends, LT1/LT2-Schätzung aus Laktatwerten und CORE Heat Zones. Was ENDURE nicht macht, ist ein starrer Plan über Monate Richtung Event, der Kern von TrainerRoad; der ENDURE-Coach plant einige Wochen voraus, und jeden Entwurf übernimmst du selbst."
+          a: "Beide kosten ein Abo. ENDURE wird monatlich oder jährlich über den App Store oder Google Play abgerechnet und liegt bewusst am unteren Ende, neue Konten starten mit 14 Tagen gratis. ENDURE Core enthält ERG-Steuerung für Smart Trainer, eine kuratierte Workout-Bibliothek, FTP- und VO2max-Trends, LT1/LT2-Schätzung aus Laktatwerten und CORE Heat Zones, ENDURE Premium bringt den KI-Coach dazu. Was ENDURE nicht macht, ist ein starrer Plan über Monate Richtung Event, der Kern von TrainerRoad; der ENDURE-Coach plant einige Wochen voraus, und jeden Entwurf übernimmst du selbst."
         },
         {
           q: "Erstellt ENDURE Trainingspläne wie TrainerRoad?",
@@ -920,7 +920,7 @@ export const vsContent = {
         },
         {
           q: "Ist ENDURE günstiger als TrainerRoad?",
-          a: "Beide kosten ein Abo. ENDURE Premium wird monatlich oder jährlich über die App Stores abgerechnet und liegt am unteren Ende dessen, was Trainings-Apps kosten. Die ersten 14 Tage sind gratis, du kannst also vergleichen, bevor du zahlst."
+          a: "Beide kosten ein Abo. ENDURE wird monatlich oder jährlich über die App Stores abgerechnet, in zwei Stufen (ENDURE Core und ENDURE Premium), und liegt am unteren Ende dessen, was Trainings-Apps kosten. Die ersten 14 Tage sind gratis, du kannst also vergleichen, bevor du zahlst."
         },
         {
           q: "Welche App ist besser für Laktat- und Hitzetraining?",
@@ -948,7 +948,7 @@ export const vsContent = {
       colOther: "Rouvy",
       rows: [
         { feature: "Kernfokus", endure: "Strukturiertes Training & physiologische Analyse", other: "Gefilmte reale Strecken mit Steigungssimulation" },
-        { feature: "Preis", endure: "Preiswertes Abo, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Abo, monatlich oder jährlich" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Abo, monatlich oder jährlich" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen. Im Chat änderbar", other: "Trainingspläne; kein täglicher Coach" },
         { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "iOS, Android, Windows, macOS, Apple TV" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, über Bluetooth mit Smart-Smoothing", other: "Ja, plus Steigungssimulation auf Strecken" },
@@ -988,7 +988,7 @@ export const vsContent = {
       faq: [
         {
           q: "Was kostet ENDURE im Vergleich zu Rouvy?",
-          a: "Beide kosten ein Abo. ENDURE Premium wird monatlich oder jährlich über den App Store oder Google Play abgerechnet und liegt am unteren Ende dessen, was Trainings-Apps kosten. Jedes neue Konto startet mit 14 Tagen gratis und ohne Zahlungsdaten. Rouvy verlangt ein Monats- oder Jahresabo für seine Videostrecken."
+          a: "Beide kosten ein Abo. ENDURE wird monatlich oder jährlich über den App Store oder Google Play abgerechnet, in zwei Stufen (ENDURE Core und ENDURE Premium), und liegt am unteren Ende dessen, was Trainings-Apps kosten. Jedes neue Konto startet mit 14 Tagen gratis und ohne Zahlungsdaten. Rouvy verlangt ein Monats- oder Jahresabo für seine Videostrecken."
         },
         {
           q: "Hat ENDURE Videostrecken wie Rouvy?",
@@ -1024,7 +1024,7 @@ export const vsContent = {
       colOther: "MyWhoosh",
       rows: [
         { feature: "Kernfokus", endure: "Strukturiertes Training & physiologische Analyse", other: "Kostenlose virtuelle Welten, Rennen und Workouts" },
-        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis testen", other: "Gratis, mit optionalen In-App-Käufen" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis testen", other: "Gratis, mit optionalen In-App-Käufen" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen. Im Chat änderbar", other: "Trainingspläne und Plan-Builder; kein täglicher Coach" },
         { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "iOS, Android, Windows, macOS, Apple TV" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, über Bluetooth mit Smart-Smoothing", other: "Ja" },
@@ -1063,7 +1063,7 @@ export const vsContent = {
       faq: [
         {
           q: "Ist ENDURE gratis wie MyWhoosh?",
-          a: "Nein. ENDURE Premium ist ein Abo, monatlich oder jährlich über den App Store oder Google Play abgerechnet. Die ersten 14 Tage sind gratis und brauchen keine Zahlungsdaten. MyWhoosh ist kostenlos nutzbar, mit optionalen In-App-Käufen."
+          a: "Nein. ENDURE ist ein Abo (ENDURE Core oder ENDURE Premium), monatlich oder jährlich über den App Store oder Google Play abgerechnet. Die ersten 14 Tage sind gratis und brauchen keine Zahlungsdaten. MyWhoosh ist kostenlos nutzbar, mit optionalen In-App-Käufen."
         },
         {
           q: "Warum für ENDURE zahlen, wenn MyWhoosh gratis ist?",
@@ -1099,7 +1099,7 @@ export const vsContent = {
       colOther: "Wahoo SYSTM",
       rows: [
         { feature: "Kernfokus", endure: "Strukturiertes Training & physiologische Analyse", other: "4DP-basierte Radpläne, Video-Workouts und Multisport-Einheiten" },
-        { feature: "Preis", endure: "Preiswertes Abo, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Abo, monatlich oder jährlich, mit Testphase" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis testen", other: "Kostenpflichtiges Abo, monatlich oder jährlich, mit Testphase" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen. Im Chat änderbar", other: "Pläne, skaliert auf dein 4DP-Profil; kein täglicher Coach" },
         { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "iOS, Android, Windows, macOS" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, über Bluetooth mit Smart-Smoothing", other: "Ja" },
@@ -1146,7 +1146,7 @@ export const vsContent = {
         },
         {
           q: "Was kostet ENDURE im Vergleich zu Wahoo SYSTM?",
-          a: "Beide sind Abos mit Testphase. ENDURE Premium wird monatlich oder jährlich über den App Store oder Google Play abgerechnet und liegt am unteren Ende dessen, was Trainings-Apps kosten. Die ersten 14 Tage brauchen keine Zahlungsdaten."
+          a: "Beide sind Abos mit Testphase. ENDURE wird monatlich oder jährlich über den App Store oder Google Play abgerechnet, in zwei Stufen (ENDURE Core und ENDURE Premium), und liegt am unteren Ende dessen, was Trainings-Apps kosten. Die ersten 14 Tage brauchen keine Zahlungsdaten."
         },
         {
           q: "Funktioniert ENDURE mit Wahoo-Trainern?",
@@ -1174,7 +1174,7 @@ export const vsContent = {
       colOther: "TrainingPeaks Virtual",
       rows: [
         { feature: "Kernfokus", endure: "Strukturiertes Training & physiologische Analyse", other: "3D-Welt mit Rennphysik, an den TrainingPeaks-Kalender gekoppelt" },
-        { feature: "Preis", endure: "Preiswertes Abo, monatlich oder jährlich, 14 Tage gratis testen", other: "In einem TrainingPeaks-Premium-Abo enthalten" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis testen", other: "In einem TrainingPeaks-Premium-Abo enthalten" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen. Im Chat änderbar", other: "Workouts aus deinem TrainingPeaks-Kalender" },
         { feature: "Plattformen", endure: "iOS, Android & Windows, dazu eine Web-App", other: "Windows, macOS, iOS, Android, Apple TV" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, über Bluetooth mit Smart-Smoothing", other: "Ja" },
@@ -1221,7 +1221,7 @@ export const vsContent = {
         },
         {
           q: "Was kostet ENDURE im Vergleich zu TrainingPeaks Virtual?",
-          a: "ENDURE Premium ist ein Abo, monatlich oder jährlich über den App Store oder Google Play abgerechnet, am unteren Ende dessen, was Trainings-Apps kosten, mit 14 Tagen gratis und ohne Zahlungsdaten. TrainingPeaks Virtual ist Teil eines TrainingPeaks-Premium-Abos."
+          a: "ENDURE ist ein Abo in zwei Stufen (ENDURE Core und ENDURE Premium), monatlich oder jährlich über den App Store oder Google Play abgerechnet, am unteren Ende dessen, was Trainings-Apps kosten, mit 14 Tagen gratis und ohne Zahlungsdaten. TrainingPeaks Virtual ist Teil eines TrainingPeaks-Premium-Abos."
         },
         {
           q: "Braucht ENDURE eine Desktop-App?",
@@ -1249,7 +1249,7 @@ export const vsContent = {
       colOther: "JOIN",
       rows: [
         { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse", other: "Adaptiver Rad-Trainingsplan" },
-        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Abo, monatlich oder jährlich, 7 Tage gratis" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Abo, monatlich oder jährlich, 7 Tage gratis" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung. Auf Wunsch plant er die kommenden Wochen", other: "Plan passt sich sofort an geänderte Verfügbarkeit und an ausgelassene oder getauschte Workouts an" },
         { feature: "Plan ändern", endure: "Im Chat mit dem Coach, in deinen Worten. Du übernimmst jeden Entwurf selbst", other: "Verfügbarkeit einstellen und Workouts tauschen" },
         { feature: "Zielevent", endure: "Der Coach entwirft die kommenden Wochen auf dein Eventdatum hin", other: "Pläne auf ein Ziel hin" },
@@ -1324,8 +1324,8 @@ export const vsContent = {
       rows: [
         { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse fürs Rad", other: "Adaptive Trainingspläne für Laufen, Radfahren und Triathlon" },
         { feature: "Sportarten", endure: "Radfahren", other: "Laufen, Radfahren, Triathlon; Schwimmeinheiten für Triathleten" },
-        { feature: "Preis", endure: "Ein Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Zwei Stufen, Pro und Pro+, 14 Tage gratis für Neukunden" },
-        { feature: "Coach-Chat", endure: "Im Abo enthalten", other: "Nachrichtenlimit pro Woche, je nach Stufe" },
+        { feature: "Preis", endure: "Zwei Stufen, ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Zwei Stufen, Pro und Pro+, 14 Tage gratis für Neukunden" },
+        { feature: "Coach-Chat", endure: "In ENDURE Premium enthalten", other: "Nachrichtenlimit pro Woche, je nach Stufe" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung", other: "Täglicher Gefühls-Check-in schlägt Anpassungen vor; der Plan reagiert auf ausgefallene Einheiten" },
         { feature: "Zielevent", endure: "Der Coach entwirft die kommenden Wochen auf dein Eventdatum hin", other: "Saisonplan mit Phasen bis zum Ziel; mehrere Wettkämpfe" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, in der App über Bluetooth", other: "Workouts werden an Geräte und andere Apps exportiert, auch als .fit-, .erg- oder .mrc-Datei" },
@@ -1340,7 +1340,7 @@ export const vsContent = {
         "Rad fährst und sonst nichts geplant werden muss",
         "indoor trainierst und das geplante Workout in derselben App auf dem Trainer laufen soll",
         "FTP und VO2max aus den Fahrten haben willst, die du ohnehin fährst",
-        "den Coach-Chat im einen Abo dabeihaben willst",
+        "den Coach-Chat in ENDURE Premium dabeihaben willst, ohne Wochenlimit für Nachrichten",
         "Laktat misst oder mit CORE-Sensor fährst"
       ],
       chooseOtherTitle: "Wähle enduco, wenn du…",
@@ -1365,7 +1365,7 @@ export const vsContent = {
         },
         {
           q: "Ist der Coach-Chat in ENDURE enthalten?",
-          a: "Ja, der Chat gehört zu ENDURE Premium. Du kannst nach einer Einheit fragen, eine Fahrt verschieben oder dem Coach sagen, dass du krank bist, und bekommst einen geänderten Plan, den du übernehmen kannst."
+          a: "Ja, der Chat gehört zu ENDURE Premium, der Stufe mit dem KI-Coach. Du kannst nach einer Einheit fragen, eine Fahrt verschieben oder dem Coach sagen, dass du krank bist, und bekommst einen geänderten Plan, den du übernehmen kannst."
         },
         {
           q: "Kann ich das Workout mit ENDURE indoor fahren?",
@@ -1389,7 +1389,7 @@ export const vsContent = {
       breadcrumb: "TrainingPeaks Alternative",
       h1: "ENDURE: die TrainingPeaks Alternative, die ihren Coach mitbringt",
       subtitle: "Du überlegst zu wechseln? So unterscheiden sich die beiden.",
-      directAnswer: "ENDURE ist eine Alternative zu TrainingPeaks für Radfahrer, die ohne menschlichen Trainer trainieren. TrainingPeaks ist eine Kalender- und Analyseplattform: Der Plan darin kommt von einem Trainer, den du engagierst, oder von einem gekauften Trainingsplan, und beides ist in Premium nicht enthalten. Bei ENDURE gehört die Planung zum Abo. Der KI-Coach plant jeden Tag aus deinen Fahrten, entwirft die kommenden Wochen bis zu deinem Zielevent und ändert sie im Chat. Die App fährt das Workout auch gleich auf deinem Smart Trainer.",
+      directAnswer: "ENDURE ist eine Alternative zu TrainingPeaks für Radfahrer, die ohne menschlichen Trainer trainieren. TrainingPeaks ist eine Kalender- und Analyseplattform: Der Plan darin kommt von einem Trainer, den du engagierst, oder von einem gekauften Trainingsplan, und beides ist in Premium nicht enthalten. Bei ENDURE gehört die Planung durch den Coach zu ENDURE Premium. Der KI-Coach plant jeden Tag aus deinen Fahrten, entwirft die kommenden Wochen bis zu deinem Zielevent und ändert sie im Chat. Die App fährt das Workout auch gleich auf deinem Smart Trainer.",
       intro: "TrainingPeaks ist seit Jahren das Standardwerkzeug für Trainer und ihre Athleten und gehört seit Juli 2026 zu Garmin. Wenn ein Trainer deinen Plan schreibt, ist es eine gute Wahl. ENDURE ist für alle, die ihren Plan geschrieben bekommen wollen, ohne jemanden zu engagieren, und das mit jedem Radcomputer.",
       tableCaption: "Feature-Vergleich",
       colFeature: "Feature",
@@ -1397,8 +1397,8 @@ export const vsContent = {
       colOther: "TrainingPeaks",
       rows: [
         { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse fürs Rad", other: "Trainingskalender und Analyse für betreute Athleten, viele Sportarten" },
-        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Kostenlose Basic-Stufe; Premium-Abo mit 14 Tagen Testzeit" },
-        { feature: "Wer den Plan schreibt", endure: "Der KI-Coach, im Abo enthalten", other: "Ein Trainer oder ein gekaufter Trainingsplan, beides getrennt von Premium zu bezahlen" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Kostenlose Basic-Stufe; Premium-Abo mit 14 Tagen Testzeit" },
+        { feature: "Wer den Plan schreibt", endure: "Der KI-Coach, in ENDURE Premium enthalten", other: "Ein Trainer oder ein gekaufter Trainingsplan, beides getrennt von Premium zu bezahlen" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung", other: "Hängt von deinem Trainer ab" },
         { feature: "Plan ändern", endure: "Im Chat mit dem Coach, in deinen Worten", other: "Per Drag-and-drop im Kalender (Premium), oder dein Trainer macht es" },
         { feature: "Smart-Trainer-Steuerung (ERG)", endure: "Ja, in der App über Bluetooth", other: "In der eigenen App TrainingPeaks Virtual, in Premium enthalten" },
@@ -1444,7 +1444,7 @@ export const vsContent = {
         },
         {
           q: "Muss ich in ENDURE einen Trainingsplan kaufen?",
-          a: "Nein. Die Planung gehört zu ENDURE Premium. Tipp auf Mit Coach planen, und der KI-Coach entwirft die kommenden Wochen in deinem Kalender aus deinen letzten Fahrten und deiner Trainingsbelastung, ausgerichtet auf dein Zielevent. Du änderst den Entwurf im Chat und übernimmst ihn."
+          a: "Nein. Die Planung durch den Coach gehört zu ENDURE Premium (dein eigenes Training planst du auch in ENDURE Core von Hand). Tipp auf Mit Coach planen, und der KI-Coach entwirft die kommenden Wochen in deinem Kalender aus deinen letzten Fahrten und deiner Trainingsbelastung, ausgerichtet auf dein Zielevent. Du änderst den Entwurf im Chat und übernimmst ihn."
         },
         {
           q: "Kann ein menschlicher Trainer in ENDURE mit mir arbeiten?",
@@ -1473,7 +1473,7 @@ export const vsContent = {
       rows: [
         { feature: "Kernfokus", endure: "KI-Coach, Trainingsplanung und physiologische Analyse fürs Rad", other: "KI-Coach und Trainingspläne für mehrere Ausdauersportarten" },
         { feature: "Sportarten", endure: "Radfahren", other: "Laufen, Radfahren, Triathlon, Duathlon" },
-        { feature: "Preis", endure: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten" },
+        { feature: "Preis", endure: "ENDURE Core und ENDURE Premium, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten", other: "Abo, monatlich oder jährlich, 14 Tage gratis ohne Zahlungsdaten" },
         { feature: "Tägliche Trainingsführung", endure: "KI-Coach plant jeden Tag aus deinen Fahrten und einem Morgen-Check-in: ein Workout, zwei Alternativen, die Begründung", other: "Schlägt ein leichteres Workout vor, wenn die Erholungsdaten zeigen, dass du nicht erholt bist" },
         { feature: "Plan ändern", endure: "Im Chat mit dem Coach. Du übernimmst jeden Entwurf selbst", other: "Im Chat mit dem Coach. Du bestätigst jede Änderung auf einer Karte" },
         { feature: "Zielevent", endure: "Der Coach entwirft die kommenden Wochen auf dein Eventdatum hin", other: "Plan bis zum Zielrennen mit Tapering; B- und C-Rennen" },

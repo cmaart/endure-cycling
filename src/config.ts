@@ -25,11 +25,19 @@ export const config = {
   webApp: {
     url: 'https://app.endure-cycling.com/',
   },
-  // ENDURE Premium store prices shown on the site: US for English, Germany for
-  // German. Keep in sync with App Store Connect when prices change.
+  // Store prices of the two tiers shown on the site: US for English, Germany
+  // for German. Keep in sync with App Store Connect when prices change.
   pricing: {
-    en: { currency: 'USD', monthly: 12.99, annual: 99 },
-    de: { currency: 'EUR', monthly: 12.99, annual: 99 },
+    en: {
+      currency: 'USD',
+      core: { monthly: 7.99, annual: 69 },
+      premium: { monthly: 13.99, annual: 119 },
+    },
+    de: {
+      currency: 'EUR',
+      core: { monthly: 7.99, annual: 69 },
+      premium: { monthly: 13.99, annual: 119 },
+    },
   },
   // Trial Codes (app repo: docs/features/trial-codes.md): campaign codes that
   // give a longer free trial than the usual 14 days. The codes themselves live

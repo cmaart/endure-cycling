@@ -4,7 +4,7 @@ import { withPrices } from '../utils/prices';
 
 const lang = Astro.currentLocale as 'en' | 'de' || 'en';
 const t = getTranslations(lang).faq;
-// Price answers carry {monthly}/{annual} placeholders; fill them once so the
+// Price answers carry {coreMonthly}, {premiumAnnual} etc. placeholders; fill them once so the
 // visible text and the JSON-LD agree.
 const items: { q: string; a: string; highlight?: boolean }[] = t.items.map((item) => ({ ...item, a: withPrices(item.a, lang) }));
 
