@@ -95,7 +95,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
   en: {
     'ai-coach': {
       datePublished: '2026-10-18',
-      dateModified: '2026-10-28',
+      dateModified: '2026-12-23',
       seoTitle: 'AI Cycling Coach: Daily Training Recommendation | ENDURE',
       seoDescription:
         'ENDURE has an AI cycling coach that plans each day from your rides and a morning check-in: one workout, two alternatives, the reason. Change it in chat. iOS, Android, Windows.',
@@ -179,7 +179,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/features/ftp-vo2max-tracking', label: 'How ENDURE estimates FTP and VO2max without a test' },
         { href: '/vs/trainerroad', label: 'ENDURE as a TrainerRoad alternative' },
         { href: '/features/training-planning', label: 'Training planning: the coach plans your coming weeks' },
-        { href: '/blog/vo2max-intervals', label: 'VO2max intervals: how to ride 30/30, 40/20 and 30/15' }
+        { href: '/blog/vo2max-intervals', label: 'VO2max intervals: how to ride 30/30, 40/20 and 30/15' },
+        { href: '/blog/endure-in-brutkasten', label: 'brutkasten wrote about ENDURE and the AI coach' }
       ],
       ctaTitle: 'Ask the coach what to ride today',
       ctaBody:
@@ -685,7 +686,7 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
   de: {
     'ai-coach': {
       datePublished: '2026-10-18',
-      dateModified: '2026-10-28',
+      dateModified: '2026-12-23',
       seoTitle: 'KI-Radcoach: tägliche Trainingsempfehlung | ENDURE',
       seoDescription:
         'ENDURE hat einen KI-Coach, der jeden Tag aus deinen Fahrten und einem Morgen-Check-in plant: ein Workout, zwei Alternativen, die Begründung. Im Chat änderbar. iOS, Android, Windows.',
@@ -769,7 +770,8 @@ export const featurePages: Record<'en' | 'de', Record<FeatureKey, FeatureContent
         { href: '/features/ftp-vo2max-tracking', label: 'Wie ENDURE FTP und VO2max ohne Test schätzt' },
         { href: '/vs/trainerroad', label: 'ENDURE als TrainerRoad Alternative' },
         { href: '/features/training-planning', label: 'Trainingsplanung: Der Coach plant deine kommenden Wochen' },
-        { href: '/blog/vo2max-intervals', label: 'VO2max-Intervalle: 30/30, 40/20 und 30/15 richtig fahren' }
+        { href: '/blog/vo2max-intervals', label: 'VO2max-Intervalle: 30/30, 40/20 und 30/15 richtig fahren' },
+        { href: '/blog/endure-in-brutkasten', label: 'brutkasten hat über ENDURE und den KI-Coach geschrieben' }
       ],
       ctaTitle: 'Frag den Coach, was du heute fährst',
       ctaBody:

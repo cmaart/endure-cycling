@@ -74,9 +74,11 @@ const articleSchema = {
           </p>
 
           <!-- Direct answer (featured-snippet target) -->
-          <p class="mb-12 rounded-2xl bg-accent/[0.06] px-6 py-5 text-lg font-medium leading-relaxed">
-            {t.directAnswer}
-          </p>
+          {t.directAnswer && (
+            <p class="mb-12 rounded-2xl bg-accent/[0.06] px-6 py-5 text-lg font-medium leading-relaxed">
+              {t.directAnswer}
+            </p>
+          )}
 
           <div class="space-y-12">
             {t.sections.map((section, i) => (

@@ -2,11 +2,13 @@
 // exports `{ en, de }`, plus one line in `registry` below: the routes, the
 // overview, the feed, the sitemap and llms-full.txt all read from here.
 import type { BlogEntry, BlogPost, BlogCategory } from './types';
+import { endureInBrutkasten } from './endure-in-brutkasten';
 import { vo2maxIntervals } from './vo2max-intervals';
 import { strengthTrainingCalendar } from './strength-training-calendar';
 import { workoutFromText } from './workout-from-text';
 
 const registry: Record<string, BlogEntry> = {
+  'endure-in-brutkasten': endureInBrutkasten,
   'vo2max-intervals': vo2maxIntervals,
   'strength-training-calendar': strengthTrainingCalendar,
   'workout-from-text': workoutFromText,

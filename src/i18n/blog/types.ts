@@ -44,7 +44,8 @@ export interface BlogPost {
   h1: string;
   /** One line under the headline, also the text of the overview card. */
   teaser: string;
-  directAnswer: string;
+  /** Left out on short news posts, where the teaser already says it. */
+  directAnswer?: string;
   hero: ArticleImage;
   /** Which part of a portrait hero the overview card shows: 0 is the top, 100 the bottom. */
   cardFocus?: number;

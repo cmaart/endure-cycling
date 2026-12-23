@@ -133,7 +133,7 @@ export const GET: APIRoute = () => {
       '',
       `Source: ${localeUrl(lang, `/blog/${key}`)} (published ${post.datePublished}, updated ${post.dateModified})`,
       '',
-      plain(post.directAnswer),
+      plain(post.directAnswer ?? post.teaser),
     );
     for (const s of post.sections) {
       out.push('', `#### ${plain(s.title)}`, '', s.body.map(plain).join('\n\n') + bullets(s.bullets));

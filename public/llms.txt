@@ -45,6 +45,7 @@ Full text of every product, comparison and guide page in one file: https://www.e
 ## Blog
 
 - [Blog index](https://www.endure-cycling.com/blog/): all articles, training guides and feature pages in one list; RSS feed at https://www.endure-cycling.com/blog/rss.xml
+- [brutkasten wrote about ENDURE](https://www.endure-cycling.com/blog/endure-in-brutkasten/): short summary of the portrait of ENDURE and its AI coach in the Austrian startup magazine brutkasten (original article in German, 23 December 2026)
 - [VO2max intervals: how to ride 30/30, 40/20 and 30/15](https://www.endure-cycling.com/blog/vo2max-intervals/): how short intervals work, which protocol to pick, how to shift in SIM mode and how often to ride them
 - [Strength training and other sports, next to your rides](https://www.endure-cycling.com/blog/strength-training-calendar/): plan or log gym sessions, yoga, hiking and other sports in the ENDURE calendar, or import them from Strava, Garmin and intervals.icu
 - [Type your workout, then ride it](https://www.endure-cycling.com/blog/workout-from-text/): the AI workout generator turns one sentence into a structured workout with warmup and cooldown, changeable by sentence and exportable

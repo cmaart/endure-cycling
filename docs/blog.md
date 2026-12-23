@@ -21,7 +21,7 @@ The blog at `/blog/` is the one place for training knowledge and for what is new
 ## Structure
 
 - `h1` and the section titles use the words riders search for. Section titles are questions where that reads naturally.
-- `directAnswer` answers the main question in 40 to 80 words, without needing the rest of the page.
+- `directAnswer` answers the main question in 40 to 80 words, without needing the rest of the page. A short news post can leave it out when the teaser already says it.
 - Sections stay short. Formats with numbers go into `stats`, a procedure into `ordered` bullets.
 - Exactly **one** `inApp` box per article, with three to four steps in the app's own labels and one screenshot. `inAppAfter` places it where the reader wants to act. The rest of the text does not advertise.
 - `faq` holds only questions the sections do not answer.
