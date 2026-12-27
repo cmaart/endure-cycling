@@ -1,0 +1,337 @@
+---
+/**
+ * Homepage app showcase, before the feature list (2026-12-27). It replaces
+ * the six full phone screenshots that stood under the feature list: whole
+ * screens at 260 px were too small to read.
+ *
+ * Top: a full-bleed ride photo (a 4K still at 0:03 of the drone shot
+ * VN20260829_131843.mp4, a different frame than the hero and the video band)
+ * with two slices of the ride screen on it. The photo fades into the dark
+ * stage below, where four tiles each show one slice of an analysis screen at
+ * readable size. A click opens the whole screenshot in the shared Lightbox.
+ *
+ * Slices: public/assets/showcase/<lang>/, cut from public/assets/app/<lang>/
+ * by scripts/showcase/crop.cjs. Run it again when the screenshots change.
+ */
+import { Picture } from 'astro:assets';
+import { getTranslations } from '../i18n/translations';
+import { appShotDir } from '../utils/appShots';
+import ridePhoto from '../assets/showcase/ride-road.jpg';
+
+const lang = (Astro.currentLocale as 'en' | 'de') || 'en';
+const t = getTranslations(lang).showcase;
+const dir = `/assets/showcase/${lang}`;
+const app = appShotDir(lang);
+const enlarge = (name: string) => t.enlarge.replace('{name}', name);
+
+// Per tile: the slice, its pixel size and the screenshot it was cut from.
+// The wide tiles span 7 of 12 columns from lg, the others 5; the slice
+// heights are chosen so both tiles of a row end up equally tall.
+const shots = [
+  { img: 'activity', w: 1080, h: 820, full: 'activity_detail', wide: true },
+  { img: 'vo2max', w: 1080, h: 1240, full: 'vo2max_detail', wide: false },
+  { img: 'ftp', w: 720, h: 815, full: 'ftp_detail', wide: false },
+  { img: 'kpis', w: 1080, h: 810, full: 'kpi_dashboard', wide: true },
+];
+const tiles = t.tiles.map((tile, i) => ({ ...tile, ...shots[i] }));
+---
+
+<section id="showcase" class="showcase" aria-labelledby="showcase-title">
+  <div class="showcase-band">
+    <div class="showcase-photo" aria-hidden="true">
+      <Picture
+        src={ridePhoto}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[640, 960, 1280, 1920, 2560, 3200]}
+        sizes="100vw"
+        loading="lazy"
+        decoding="async"
+        class="showcase-photo-img"
+      />
+    </div>
+
+    <div class="showcase-copy page-container">
+      <h2 id="showcase-title" class="showcase-title font-extrabold tracking-[-0.04em] leading-[1.02] text-white">
+        <span class="block">{t.headline1}</span>
+        <span class="block">{t.headline2}</span>
+      </h2>
+      <p class="mt-5 max-w-[30rem] text-base md:text-lg leading-relaxed text-white/90 text-pretty">{t.body}</p>
+      <ul class="showcase-points">
+        {t.points.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+
+    <div class="showcase-float page-container">
+      <div class="showcase-float-inner">
+        <button type="button" class="showcase-slice showcase-slice--chart" data-lightbox-src={`${app}/ride_screen.webp`} data-lightbox-alt={t.ride.alt} aria-label={enlarge(t.ride.name)} tabindex="-1" aria-hidden="true">
+          <img src={`${dir}/ride-chart.webp`} alt="" width="900" height="460" loading="lazy" decoding="async" />
+        </button>
+        <button type="button" class="showcase-slice showcase-slice--ride" data-lightbox-src={`${app}/ride_screen.webp`} data-lightbox-alt={t.ride.alt} aria-label={enlarge(t.ride.name)}>
+          <img src={`${dir}/ride-top.webp`} alt={t.ride.alt} width="900" height="1045" loading="lazy" decoding="async" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="showcase-grid page-container" data-reveal>
+    {tiles.map((tile) => (
+      <article class:list={['showcase-tile', tile.wide && 'showcase-tile--wide']}>
+        <div class="showcase-text">
+          <p class="showcase-label">{tile.label}</p>
+          <h3 class="mt-3 text-2xl md:text-[28px] font-bold tracking-[-0.02em] leading-[1.2] text-white text-balance">{tile.title}</h3>
+          <p class="mt-3 text-[15px] md:text-base leading-relaxed text-[#B4B6BB] text-pretty">{tile.body}</p>
+        </div>
+        <div class="showcase-shot">
+          <button type="button" data-lightbox-src={`${app}/${tile.full}.webp`} data-lightbox-alt={tile.alt} aria-label={enlarge(tile.name)}>
+            <img src={`${dir}/${tile.img}.webp`} alt={tile.alt} width={tile.w} height={tile.h} loading="lazy" decoding="async" />
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .showcase {
+    --stage: #17181a;
+    background: var(--stage);
+    color: #fff;
+  }
+
+  /* ---------- Stacked layout (default): photo, copy, ride slice ---------- */
+  .showcase-band { position: relative; }
+  .showcase-photo {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    max-height: 460px;
+    width: 100%;
+    overflow: hidden;
+  }
+  .showcase-photo :global(.showcase-photo-img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% 60%;
+  }
+  .showcase-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(23 24 26 / 0) 45%, rgb(23 24 26 / 0.7) 80%, var(--stage));
+  }
+  .showcase-copy {
+    position: relative;
+    margin-top: -32px;
+  }
+  .showcase-title { font-size: clamp(2.25rem, 4.2vw, 3.75rem); }
+  .showcase-points {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: rgb(255 255 255 / 0.92);
+  }
+  .showcase-points li {
+    position: relative;
+    padding-left: 20px;
+  }
+  .showcase-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 10px;
+    height: 1px;
+    background: #e58a63;
+  }
+  .showcase-float { margin-top: 36px; }
+  .showcase-float-inner { position: relative; max-width: 420px; }
+  .showcase-slice {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    border-radius: 24px;
+  }
+  .showcase-slice img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    box-shadow: 0 40px 80px -30px #000;
+  }
+  .showcase-slice--chart { display: none; }
+  .showcase-slice:focus-visible,
+  .showcase-shot button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Tiles ---------- */
+  .showcase-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-top: 40px;
+    padding-bottom: 80px;
+  }
+  .showcase-tile {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 24px 0;
+    overflow: hidden;
+    background: #1f2023;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 24px;
+  }
+  .showcase-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #e58a63;
+  }
+  /* The slice stands on the tile's bottom edge, so it reads as cut out of a longer screen. */
+  .showcase-shot {
+    margin-top: auto;
+    padding-top: 28px;
+  }
+  .showcase-shot button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+    border-radius: 20px 20px 0 0;
+  }
+  .showcase-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 40px 80px -30px #000;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .showcase-shot button:hover img { transform: translateY(-4px); }
+
+  /* ---------- Tablet: text beside the slice ---------- */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .showcase-grid { gap: 20px; padding-top: 56px; padding-bottom: 96px; }
+    .showcase-tile {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 32px;
+      padding: 36px 36px 0;
+      border-radius: 28px;
+    }
+    .showcase-text { flex: 1; min-width: 0; align-self: center; padding-bottom: 36px; }
+    .showcase-shot { flex: none; width: 320px; margin-top: 0; padding-top: 0; }
+  }
+
+  /* ---------- Desktop: copy and slices on the photo, 7/5 tiles ---------- */
+  @media (min-width: 1024px) {
+    .showcase-band { height: clamp(640px, 56vw, 820px); }
+    .showcase-photo {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      max-height: none;
+    }
+    .showcase-photo :global(.showcase-photo-img) { object-position: 30% 50%; }
+    /* Dark at the top for the copy, clear around the rider, into the stage at the bottom. */
+    .showcase-photo::after {
+      background: linear-gradient(180deg,
+        rgb(14 15 18 / 0.8) 0%,
+        rgb(14 15 18 / 0.5) 30%,
+        rgb(14 15 18 / 0.12) 56%,
+        rgb(23 24 26 / 0.62) 84%,
+        var(--stage) 100%);
+    }
+    .showcase-copy {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      padding-top: clamp(64px, 6vw, 92px);
+      padding-bottom: 44px;
+      pointer-events: none;
+      text-shadow: 0 1px 18px rgb(0 0 0 / 0.35);
+    }
+    .showcase-copy > * { pointer-events: auto; }
+    .showcase-points {
+      margin-top: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 10px 40px;
+    }
+    .showcase-float {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      margin-top: 0;
+      pointer-events: none;
+    }
+    .showcase-float-inner {
+      position: absolute;
+      top: clamp(64px, 6.6vw, 100px);
+      right: 4rem;
+      width: clamp(300px, 27vw, 380px);
+      max-width: none;
+    }
+    .showcase-slice { pointer-events: auto; position: relative; z-index: 1; width: 100%; }
+    .showcase-slice--chart {
+      display: block;
+      position: absolute;
+      z-index: 0;
+      top: 76%;
+      right: calc(100% - 96px);
+      width: 76%;
+    }
+    .showcase-slice--chart img { border-radius: 20px; }
+
+    .showcase-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      padding-top: 24px;
+      padding-bottom: 112px;
+    }
+    .showcase-tile {
+      grid-column: span 5;
+      padding: 40px 40px 0;
+      border-radius: 28px;
+    }
+    .showcase-tile--wide { grid-column: span 7; }
+    .showcase-shot { padding-top: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-shot img { transition: none; }
+    .showcase-shot button:hover img { transform: none; }
+  }
+</style>
+
+<script>
+  // Slices open the whole screenshot in the shared Lightbox.
+  document.querySelectorAll<HTMLElement>('#showcase [data-lightbox-src]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.dispatchEvent(new CustomEvent('lightbox:open', {
+        detail: { src: el.dataset.lightboxSrc, alt: el.dataset.lightboxAlt },
+      }));
+    });
+  });
+</script>

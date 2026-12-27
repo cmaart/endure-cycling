@@ -40,9 +40,9 @@ export const translations = {
       // Aria-label for the carousel phones and their dots; {name} is an appScreens label.
       screenshotAction: "Show {name} screenshot"
     },
-    // App screenshots, shared by the hero carousel (Hero.astro) and the
-    // screenshot showcase (Features.astro). label = short name for aria-labels,
-    // alt = descriptive alt text, caption = only on the screens the grid shows.
+    // App screenshots (Hero.astro). label = short name for aria-labels, alt =
+    // descriptive alt text. The captions belonged to the screenshot grid under
+    // the feature list, which AppShowcase.astro replaced on 2026-12-27.
     appScreens: {
       ride: {
         label: "Ride screen",
@@ -198,8 +198,9 @@ export const translations = {
       eyebrow: "AI COACH · TRAINING PLANNING",
       headline: "You set the week. The coach plans every session.",
       intro: "ENDURE’s AI coach drafts your coming weeks against the targets you set, explains every session and picks today’s session each morning. The coach drafts, you decide: nothing lands in your calendar until you apply it.",
-      // Order matters: Week planner, Plan with coach, Every session explained, Ride.
-      // Each step shows a phone screenshot (public/assets/coach/<lang>/).
+      // One tile each in CoachSection.astro, in this order: Week planner, Plan with coach,
+      // Every session explained, Review your ride. Each shows a slice of a phone
+      // screenshot (public/assets/coach/<lang>/). Riding and FTP/VO2max are in `showcase`.
       steps: [
         {
           title: "Week planner",
@@ -217,26 +218,11 @@ export const translations = {
           imageAlt: "The ENDURE today screen: recovery, load balance and week goal, the morning check-in, the coach’s note on today’s plan and the confirmed VO2max session with its workout profile and the Start button"
         },
         {
-          title: "Ride it in the app",
-          body: "One tap starts the workout and your smart trainer follows in ERG mode. The ride screen shows power against target, heart rate, cadence, the current interval and the whole workout. ",
-          imageAlt: "The ENDURE ride screen during a workout: current power against the target, heart rate, cadence, NP, IF and TSS, the current interval with its time left and the workout chart"
-        },
-        {
           title: "Review your ride",
           body: "See your route, weather along the way and your ride data together. The AI coach reviews your pacing and execution and explains what the session trained.",
           imageAlt: "The coach’s review of a VO2max interval ride: tags for workout type, execution and pacing, a summary of the efforts, the key strength and the area for improvement"
-        },
-        {
-          title: "See your training pay off",
-          body: "Follow your FTP and VO2max estimates over time, based on your recorded rides. See how your fitness changes without a separate test.",
-          imageAlt: "VO2max estimate and trend, age-group comparison and rides that influenced it"
         }
       ],
-      // Cards that pop out of the phone in steps 3 and 4, quoting the app.
-      cards: {
-        today: { label: "COACH · PLAN FROM 6:17 PM", text: "You landed fresh today. Keep the planned hard ride, then leave the weekend easy.", tag: "Hard" },
-        review: { label: "AI COACHING INSIGHTS", text: "You held the 30-second hard efforts at roughly 333 to 370 W, with no average power drop within reps.", tags: ["VO2max Intervals", "Execution 8/10", "Strong pacing"] }
-      },
       // Accessible name of the phone screenshots, which open full size; {name} is the step title.
       enlarge: "Enlarge the {name} screenshot",
       link: "How training planning works",
@@ -303,6 +289,55 @@ export const translations = {
       
       analyticsLink: "FTP & VO2max tracking in detail",
       trainersLink: "Which smart trainers work with ENDURE"
+    },
+    // App showcase before the feature list (AppShowcase.astro): a ride photo
+    // with slices of the ride screen, then four tiles with slices of the
+    // analysis screens. {name} in enlarge is a tile's or slice's name.
+    showcase: {
+      headline1: "Ride the workout.",
+      headline2: "Then read the numbers.",
+      body: "ENDURE controls your trainer during the workout and keeps the numbers from every ride.",
+      points: [
+        "ERG and SIM mode",
+        "NP, IF and TSS for every ride",
+        "FTP and VO2max from your rides, without a test"
+      ],
+      enlarge: "Enlarge the {name} screenshot",
+      ride: {
+        name: "ride screen",
+        alt: "ENDURE ride screen: 246 W in zone against a 245 W target, heart rate, cadence and a sweet spot interval with 4:20 remaining",
+        chartAlt: "Workout chart of the ride screen with power and heart rate drawn over the planned intervals"
+      },
+      tiles: [
+        {
+          label: "Review",
+          name: "activity detail",
+          title: "The ride in numbers.",
+          body: "Every ride gets NP, IF, TSS, VI and efficiency factor, plus minimum, average and maximum for power, heart rate and cadence.",
+          alt: "Activity detail of a tempo ride: 190 W average power, intensity 0.75, TSS 112, 63.6 km"
+        },
+        {
+          label: "VO2max",
+          name: "VO2max",
+          title: "VO2max against your age group.",
+          body: "ENDURE estimates VO2max from your rides and shows where you stand in your age group.",
+          alt: "VO2max of 60.1 with its trend over six months and the comparison with men aged 30 to 39"
+        },
+        {
+          label: "FTP",
+          name: "FTP",
+          title: "FTP from your normal rides.",
+          body: "The estimate updates from the best sustained efforts in your recent rides. You don't need a test.",
+          alt: "FTP estimate of 279 W with its trend over one year"
+        },
+        {
+          label: "Overview",
+          name: "KPI dashboard",
+          title: "Your key numbers on one screen.",
+          body: "Form, weekly TSS, VO2max, FTP, Z2 share. You choose which ones show.",
+          alt: "KPI dashboard with form, weekly TSS, VO2max and FTP, each with a trend line"
+        }
+      ]
     },
     // Comparison / capability table
     comparison: {
@@ -651,9 +686,9 @@ export const translations = {
       // Aria-Label der Karussell-Phones und ihrer Dots; {name} ist ein appScreens-Label.
       screenshotAction: "Screenshot {name} anzeigen"
     },
-    // App-Screenshots, gemeinsam genutzt von Hero-Karussell (Hero.astro) und
-    // Screenshot-Showcase (Features.astro). label = Kurzname für Aria-Labels,
-    // alt = beschreibender Alt-Text, caption = nur bei den Screens im Grid.
+    // App-Screenshots (Hero.astro). label = Kurzname für Aria-Labels, alt =
+    // beschreibender Alt-Text. Die Captions gehörten zum Screenshot-Raster unter
+    // der Feature-Liste, das AppShowcase.astro am 2026-12-27 ersetzt hat.
     appScreens: {
       ride: {
         label: "Ride Screen",
@@ -825,26 +860,11 @@ export const translations = {
           imageAlt: "Der Heute-Screen von ENDURE: Erholung, Belastung und Wochenziel, der Morgen-Check-in, die Notiz des Coaches zum heutigen Plan und die bestätigte VO2max-Einheit mit Workout-Profil und Starten-Button"
         },
         {
-          title: "In der App fahren",
-          body: "Ein Fingertipp startet das Workout, dein Smart Trainer folgt im ERG-Modus. Der Ride-Screen zeigt Leistung und Ziel, Herzfrequenz, Trittfrequenz, das aktuelle Intervall und das ganze Workout. ",
-          imageAlt: "Der Ride-Screen von ENDURE während eines Workouts: aktuelle Leistung und Ziel, Herzfrequenz, Trittfrequenz, NP, IF und TSS, das aktuelle Intervall mit Restzeit und der Workout-Verlauf"
-        },
-        {
           title: "Fahrt auswerten",
           body: "Sieh deine Strecke, das Wetter entlang der Route und deine Fahrtdaten auf einen Blick. Der KI-Coach bewertet Pacing und Ausführung und erklärt, was die Einheit trainiert hat.",
           imageAlt: "Die Auswertung des Coaches zu einer VO2max-Intervalleinheit: Tags für Einheitstyp, Ausführung und Pacing, eine Zusammenfassung der Belastungen, die Stärke und das Verbesserungspotenzial"
-        },
-        {
-          title: "Sieh, ob dein Training wirkt",
-          body: "Verfolge deine FTP- und VO2max-Schätzungen über die Zeit, berechnet aus deinen aufgezeichneten Fahrten. So siehst du deine Entwicklung ohne separaten Test.",
-          imageAlt: "VO2max-Schätzung und Verlauf mit Altersklassenvergleich und den Fahrten, die den Wert beeinflusst haben"
         }
       ],
-      // Karten, die in Schritt 3 und 4 aus dem Handy herausragen; sie zitieren die App.
-      cards: {
-        today: { label: "COACH · PLAN VON 17:41", text: "Du wirkst heute frisch. Die geplante harte Einheit passt nach dem freien Donnerstag, also bleibt sie stehen.", tag: "Hart" },
-        review: { label: "AI COACHING INSIGHTS", text: "Die 30-Sekunden-Belastungen lagen meist bei 349 bis 370 W und blieben innerhalb der Wiederholungen stabil.", tags: ["Anaerobic", "Ausführung 8/10", "Gutes Pacing"] }
-      },
       // Accessible Name der Handy-Screenshots, die sich groß öffnen; {name} ist der Schritt-Titel.
       enlarge: "Screenshot „{name}“ vergrößern",
       link: "So funktioniert die Trainingsplanung",
@@ -911,6 +931,55 @@ export const translations = {
       
       analyticsLink: "FTP- & VO2max-Tracking im Detail",
       trainersLink: "Welche Rollentrainer mit ENDURE funktionieren"
+    },
+    // App-Showcase vor der Feature-Liste (AppShowcase.astro): ein Fahrfoto mit
+    // Ausschnitten des Ride Screens, darunter vier Kacheln mit Ausschnitten der
+    // Analyse-Screens. {name} in enlarge ist der Name einer Kachel oder eines Ausschnitts.
+    showcase: {
+      headline1: "Erst das Workout.",
+      headline2: "Dann die Zahlen.",
+      body: "ENDURE steuert deinen Trainer während des Workouts und speichert die Werte jeder Fahrt.",
+      points: [
+        "ERG- und SIM-Modus",
+        "NP, IF und TSS zu jeder Fahrt",
+        "FTP und VO2max aus deinen Fahrten, ohne Test"
+      ],
+      enlarge: "Screenshot „{name}“ vergrößern",
+      ride: {
+        name: "Ride Screen",
+        alt: "ENDURE Ride Screen: 246 W in der Zone bei 245 W Ziel, Herzfrequenz, Trittfrequenz und ein Sweet-Spot-Intervall mit 4:20 Restzeit",
+        chartAlt: "Workout-Diagramm des Ride Screens mit Leistung und Herzfrequenz über den geplanten Intervallen"
+      },
+      tiles: [
+        {
+          label: "Auswertung",
+          name: "Aktivitätsdetail",
+          title: "Die Fahrt in Zahlen.",
+          body: "Zu jeder Fahrt bekommst du NP, IF, TSS, VI und Efficiency Factor, dazu Minimum, Durchschnitt und Maximum für Leistung, Herzfrequenz und Trittfrequenz.",
+          alt: "Aktivitätsdetail einer Tempofahrt: 190 W Durchschnittsleistung, Intensität 0,75, TSS 112, 63,6 km"
+        },
+        {
+          label: "VO2max",
+          name: "VO2max",
+          title: "VO2max im Vergleich zu deiner Altersklasse.",
+          body: "ENDURE schätzt deine VO2max aus deinen Fahrten und zeigt, wo du in deiner Altersklasse stehst.",
+          alt: "VO2max von 60,1 mit Verlauf über sechs Monate und dem Vergleich mit Männern von 30 bis 39"
+        },
+        {
+          label: "FTP",
+          name: "FTP",
+          title: "FTP aus deinen normalen Fahrten.",
+          body: "Die Schätzung richtet sich nach den besten Dauerleistungen deiner letzten Fahrten. Einen Test brauchst du nicht.",
+          alt: "FTP-Schätzung von 279 W mit Verlauf über ein Jahr"
+        },
+        {
+          label: "Überblick",
+          name: "KPI-Dashboard",
+          title: "Deine wichtigsten Werte auf einem Screen.",
+          body: "Form, Wochen-TSS, VO2max, FTP, Z2-Anteil. Du wählst, welche angezeigt werden.",
+          alt: "KPI-Dashboard mit Form, Wochen-TSS, VO2max und FTP, jeweils mit Trendlinie"
+        }
+      ]
     },
     // Comparison / capability table
     comparison: {

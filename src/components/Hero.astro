@@ -1,8 +1,10 @@
 ---
 /**
  * Homepage hero, photo-editorial (2026-11-10, prototype "C"): a full-bleed
- * ride photo, the headline in the sky, subline and store badges on the road,
- * the coach screen on a phone at the right. Nav floats over it
+ * ride photo, the headline in the sky, subline and store badges on the road.
+ * Since 2026-12-27 the card of today's session from the app's calendar lies at
+ * the right in place of a whole phone, whose screen was too small to read
+ * (the card is cut by scripts/showcase/crop.cjs). Nav floats over it
  * (Layout `navOverlay`). Below `lg` the photo ends above the text, which sits
  * on a dark ground continuing the grass, so nothing covers the rider. There
  * the store badges come straight after the photo and before the subline, so
@@ -13,7 +15,6 @@ import { Picture } from 'astro:assets';
 import { getTranslations } from '../i18n/translations';
 import { config } from '../config';
 import WebAppLink from './WebAppLink.astro';
-import { appShotDir } from '../utils/appShots';
 import { getCampaign, withCampaign } from '../utils/campaign';
 import ridePhoto from '../assets/hero/ride-field.jpg';
 
@@ -23,14 +24,16 @@ const t = getTranslations(lang).hero;
 // leads to the trial section, where it can be copied.
 const campaign = getCampaign(lang);
 const campaignCheck = campaign ? withCampaign(getTranslations(lang).trial.campaign.heroCheck, campaign) : null;
-const screens = getTranslations(lang).appScreens;
+const coach = getTranslations(lang).coach;
 const iosUrl = config.platforms.ios.url;
 const androidUrl = config.platforms.android.url;
 const windowsUrl = config.platforms.windows.url;
 const microsoftStoreBadge = lang === 'de' ? '/assets/badges/microsoft-store-badge-de.svg' : '/assets/badges/microsoft-store-badge.svg';
 const appStoreBadge = lang === 'de' ? '/assets/badges/app-store-badge-de.svg' : '/assets/badges/app-store-badge.svg';
 const googlePlayBadge = lang === 'de' ? '/assets/badges/google-play-badge-de.svg' : '/assets/badges/google-play-badge.svg';
-const coachShot = `${appShotDir(lang)}/ai_coaching.webp`;
+// Today's entry in the calendar; a click opens the whole calendar screenshot.
+const todayCard = `/assets/showcase/${lang}/today-card.webp`;
+const calendarShot = `/assets/coach/${lang}/week-planner.webp`;
 ---
 
 <header class="hero relative isolate overflow-hidden text-white">
@@ -95,16 +98,16 @@ const coachShot = `${appShotDir(lang)}/ai_coaching.webp`;
       </div>
     </div>
 
-    <!-- The coach screen, from lg. Opens full size in the shared Lightbox. -->
+    <!-- Today's session as the calendar shows it, from lg. Opens the calendar in the shared Lightbox. -->
     <button
       type="button"
-      class="hero-phone hero-enter"
+      class="hero-card hero-enter"
       style="--i:6"
-      data-lightbox-src={coachShot}
-      data-lightbox-alt={screens.coaching.alt}
-      aria-label={t.screenshotAction.replace('{name}', screens.coaching.label)}
+      data-lightbox-src={calendarShot}
+      data-lightbox-alt={coach.steps[0].imageAlt}
+      aria-label={coach.enlarge.replace('{name}', coach.steps[0].title)}
     >
-      <img src={coachShot} alt="" width="300" height="667" decoding="async" class="block w-full rounded-[30px]" />
+      <img src={todayCard} alt="" width="700" height="255" decoding="async" class="block w-full h-auto" />
     </button>
   </div>
 </header>
@@ -215,18 +218,17 @@ const coachShot = `${appShotDir(lang)}/ai_coaching.webp`;
     .hero-badge--windows { display: none; }
   }
 
-  .hero-phone {
+  /* The image has transparent corners, so the shadow follows the card. */
+  .hero-card {
     display: none;
-    width: 240px;
-    padding: 9px;
-    border-radius: 40px;
-    background: #0b0b0c;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 40px 80px -30px rgb(0 0 0 / 0.6);
+    padding: 0;
+    border-radius: 22px;
+    filter: drop-shadow(0 26px 34px rgb(0 0 0 / 0.5));
     cursor: zoom-in;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .hero-phone:hover { transform: translateY(-4px); }
-  .hero-phone:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .hero-card:hover { transform: translateY(-4px); }
+  .hero-card:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 
   @media (min-width: 1024px) {
     .hero {
@@ -246,14 +248,17 @@ const coachShot = `${appShotDir(lang)}/ai_coaching.webp`;
     .hero-title { padding-top: 0; }
     .hero-copy { margin-top: 28px; padding-block: 0; }
     .hero-foot { padding-top: 28px; padding-bottom: 48px; }
-    /* The phone sits on the container's right edge, out of the flow, so it
-       never makes the hero taller than the screen. */
-    .hero-phone {
+  }
+  /* The card sits on the container's right edge, out of the flow, so it never
+     makes the hero taller than the screen. From 1200px only: below that it
+     would lie over the check marks beside it. */
+  @media (min-width: 1200px) {
+    .hero-card {
       display: block;
       position: absolute;
       right: max(4rem, calc((100vw - 1248px) / 2 + 4rem));
-      bottom: 48px;
-      width: min(230px, 17vw);
+      bottom: 56px;
+      width: clamp(320px, 27vw, 380px);
     }
   }
 
@@ -263,7 +268,7 @@ const coachShot = `${appShotDir(lang)}/ai_coaching.webp`;
 
   @media (prefers-reduced-motion: reduce) {
     .hero-photo :global(img), .hero-line > span, .hero-enter { animation: none; }
-    .hero-badge, .hero-phone { transition: none; }
+    .hero-badge, .hero-card { transition: none; }
   }
 </style>
 

@@ -1,12 +1,13 @@
 ---
 /**
  * Homepage AI coach section, first section after the hero (2026-10-29).
- * Since 2026-11-10 six pinned steps (prototype "C"): Week planner, Plan with
- * coach, every session explained (daily guidance), ride it in the app (with
- * the coach's ride review). From lg the section holds on screen while the
- * steps open in turn and the frame at the right changes to each step's phone
- * screenshot, with a card popping out of it. Below lg, and under reduced
- * motion, each step stands with its screenshot under it.
+ * Since 2026-12-27 in the style of AppShowcase.astro: a dark stage with four
+ * tiles (Week planner, Plan with coach, every session explained, the coach's
+ * ride review), each with a slice of the app at readable size. The pinned
+ * scroll steps with a whole phone per step are gone, and so are the two steps
+ * about riding and about FTP and VO2max: AppShowcase shows both further down.
+ *
+ * A slice is cut by CSS: `top` is the row of the screenshot where it starts.
  * Screenshots: public/assets/coach/<lang>/, from the app repo
  * (distribution/screenshots), converted to 720 px WebP.
  */
@@ -19,16 +20,32 @@ const lang = (Astro.currentLocale as 'en' | 'de') || 'en';
 const t = getTranslations(lang).coach;
 const dir = `/assets/coach/${lang}`;
 
-// Per step: the phone screenshot, its pixel size and the card beside it.
-const shots = [
-  { phone: 'week-planner.webp', h: 1600, card: { img: 'card-week.webp', w: 800, h: 465 }, beta: true },
-  { phone: 'plan-change.webp', h: 1600, card: { img: 'card-change.webp', w: 800, h: lang === 'de' ? 756 : 803, narrow: true }, beta: true },
-  { phone: 'today.webp', h: 1600, quote: 'today' as const },
-  { phone: 'ride.webp', h: 1600 },
-  { phone: 'review.webp', h: 1600, quote: 'review' as const },
-  { phone: 'vo2max_detail.webp', h: 2400, app: true, progress: true },
+interface Shot {
+  src: string;
+  /** Pixel size of the screenshot. */
+  w: number;
+  h: number;
+  /** Row of the screenshot where the slice starts, in source pixels. */
+  top: number;
+  /** The week's card, which lies over the calendar slice. */
+  card?: { src: string; w: number; h: number };
+  wide?: boolean;
+  beta?: boolean;
+}
+
+// One per step in `coach.steps`, in the same order. The texts run differently in the two
+// languages, so two slices start on a different row; look at both when a screenshot changes.
+// A slice in a narrow tile shows 1000 rows from `top` (see .coach-shot).
+const de = lang === 'de';
+const shots: Shot[] = [
+  { src: `${dir}/week-planner.webp`, w: 720, h: 1600, top: 118, card: { src: `${dir}/card-week.webp`, w: 800, h: 465 }, wide: true, beta: true },
+  // From the rider's message down to Accept and Keep plan.
+  { src: `${dir}/plan-change.webp`, w: 720, h: 1600, top: de ? 420 : 383, beta: true },
+  // Ends between two lines of the confirmed session.
+  { src: `${dir}/today.webp`, w: 720, h: 1600, top: de ? 140 : 100 },
+  { src: `${dir}/review.webp`, w: 720, h: 1600, top: 552, wide: true },
 ];
-const steps = t.steps.map((step, i) => ({ ...step, ...shots[i] }));
+const tiles = t.steps.map((step, i) => ({ ...step, ...shots[i] }));
 ---
 
 <section id="coach" class="coach py-20 md:py-28">
@@ -36,96 +53,39 @@ const steps = t.steps.map((step, i) => ({ ...step, ...shots[i] }));
 
     <header data-reveal class="flex flex-col lg:flex-row lg:items-end gap-5 lg:gap-16">
       <div class="lg:basis-7/12">
-        <h2 class="text-4xl md:text-6xl font-extrabold tracking-[-0.04em] leading-[1.02] text-slate-900 text-balance">
+        <p class="coach-label">{t.eyebrow}</p>
+        <h2 class="mt-4 text-4xl md:text-6xl font-extrabold tracking-[-0.04em] leading-[1.02] text-white text-balance">
           {t.headline}
         </h2>
       </div>
-      <p class="lg:basis-5/12 text-base md:text-lg text-slate-600 leading-relaxed max-w-2xl">{t.intro}</p>
+      <p class="lg:basis-5/12 text-base md:text-lg text-[#B4B6BB] leading-relaxed max-w-2xl">{t.intro}</p>
     </header>
 
-    <div class="coach-pin" style={`--n:${steps.length}`}>
-      <div class="coach-chap">
-        <ol class="coach-steps">
-          {steps.map((step, i) => (
-            <li class="coach-step" data-step={i}>
-              <h3 class="coach-step-title">
-                <button type="button" class="coach-step-control" disabled><span class="coach-step-n">0{i + 1}</span><span>{step.title}{step.beta && <BetaTag />}</span></button>
-              </h3>
-              <div class="coach-step-body">
-                <p>{step.body}</p>
-                <div class="coach-bar" aria-hidden="true"><i></i></div>
+    <div class="coach-grid" data-reveal>
+      {tiles.map((tile, i) => (
+        <article class:list={['coach-tile', tile.wide && 'coach-tile--wide']}>
+          <div class="coach-text">
+            <p class="coach-label">0{i + 1}</p>
+            <h3 class="mt-3 text-2xl md:text-[28px] font-bold tracking-[-0.02em] leading-[1.2] text-white text-balance">{tile.title}{tile.beta && <BetaTag />}</h3>
+            <p class="mt-3 text-[15px] md:text-base leading-relaxed text-[#B4B6BB] text-pretty">{tile.body}</p>
+          </div>
+          <div class:list={['coach-shot', tile.card && 'coach-shot--week']}>
+            <button type="button" class="coach-slice" style={`--off:${(tile.top / tile.w).toFixed(4)}`} data-lightbox-src={tile.src} data-lightbox-alt={tile.imageAlt} aria-label={t.enlarge.replace('{name}', tile.title)}>
+              <span><img src={tile.src} alt={tile.imageAlt} width={tile.w} height={tile.h} loading="lazy" decoding="async" /></span>
+            </button>
+            {tile.card && (
+              <div class="coach-card" aria-hidden="true">
+                <img src={tile.card.src} alt="" width={tile.card.w} height={tile.card.h} loading="lazy" decoding="async" />
               </div>
-              <!-- Stacked layout (below lg, reduced motion): the step's composition under it,
-                   the same phone + card (or second phone) as the pinned frame. -->
-              <div class:list={['coach-mobile-comp', (step.card || step.quote || step.progress) && 'coach-mobile-comp--duo']}>
-                <button type="button" class="coach-mobile-shot" data-lightbox-src={`${step.app ? `/assets/app/${lang}` : dir}/${step.phone}`} data-lightbox-alt={step.imageAlt} aria-label={t.enlarge.replace('{name}', step.title)}>
-                  <img src={`${step.app ? `/assets/app/${lang}` : dir}/${step.phone}`} alt="" width="720" height={step.h} loading="lazy" decoding="async" />
-                </button>
-                {step.progress && <button type="button" class="coach-mobile-shot coach-mobile-shot--second" data-lightbox-src={`/assets/app/${lang}/ftp_detail.webp`} data-lightbox-alt={lang === 'de' ? 'FTP-Schätzung mit Verlauf und relevanten Fahrten' : 'FTP estimate with trend and contributing rides'} aria-label={lang === 'de' ? 'FTP-Ansicht vergrößern' : 'Enlarge FTP estimate'}>
-                  <img src={`/assets/app/${lang}/ftp_detail.webp`} alt="" width="720" height="1600" loading="lazy" decoding="async" />
-                </button>}
-                {(step.card || step.quote) && (
-                  <div class:list={['coach-mobile-card', step.card?.narrow && 'coach-mobile-card--narrow']} aria-hidden="true">
-                    {step.card && <img src={`${dir}/${step.card.img}`} alt="" width={step.card.w} height={step.card.h} loading="lazy" decoding="async" />}
-                    {step.quote === 'today' && (
-                      <div class="coach-quote">
-                        <small>{t.cards.today.label}</small>
-                        <p>{t.cards.today.text}</p>
-                        <span class="coach-quote-pill">● {t.cards.today.tag}</span>
-                      </div>
-                    )}
-                    {step.quote === 'review' && (
-                      <div class="coach-quote">
-                        <small>{t.cards.review.label}</small>
-                        <p>{t.cards.review.text}</p>
-                        <div class="coach-quote-tags">{t.cards.review.tags.map((tag) => <span>{tag}</span>)}</div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-
-        <!-- Pinned layout: one frame, one composition per step. -->
-        <div class="coach-frame">
-          {steps.map((step, i) => (
-            <div class="coach-comp" data-comp={i}>
-              <button type="button" class="coach-phone" data-lightbox-src={`${step.app ? `/assets/app/${lang}` : dir}/${step.phone}`} data-lightbox-alt={step.imageAlt} aria-label={t.enlarge.replace('{name}', step.title)} tabindex="-1">
-                <img src={`${step.app ? `/assets/app/${lang}` : dir}/${step.phone}`} alt={step.imageAlt} width="720" height={step.h} loading="lazy" decoding="async" />
-              </button>
-              {step.progress && <button type="button" class="coach-progress-shot" data-lightbox-src={`/assets/app/${lang}/ftp_detail.webp`} data-lightbox-alt={lang === 'de' ? 'FTP-Schätzung mit Verlauf und relevanten Fahrten' : 'FTP estimate with trend and contributing rides'} aria-label={lang === 'de' ? 'FTP-Ansicht vergrößern' : 'Enlarge FTP estimate'} tabindex="-1">
-                <img src={`/assets/app/${lang}/ftp_detail.webp`} alt="" width="720" height="1600" loading="lazy" decoding="async" />
-              </button>}
-              <div class:list={['coach-card', step.card?.narrow && 'coach-card--narrow']} aria-hidden="true">
-                {step.card && (
-                  <img src={`${dir}/${step.card.img}`} alt="" width={step.card.w} height={step.card.h} loading="lazy" decoding="async" />
-                )}
-                {step.quote === 'today' && (
-                  <div class="coach-quote">
-                    <small>{t.cards.today.label}</small>
-                    <p>{t.cards.today.text}</p>
-                    <span class="coach-quote-pill">● {t.cards.today.tag}</span>
-                  </div>
-                )}
-                {step.quote === 'review' && (
-                  <div class="coach-quote">
-                    <small>{t.cards.review.label}</small>
-                    <p>{t.cards.review.text}</p>
-                    <div class="coach-quote-tags">{t.cards.review.tags.map((tag) => <span>{tag}</span>)}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+            )}
+          </div>
+        </article>
+      ))}
     </div>
 
-    <div data-reveal class="pt-10 md:pt-12 border-t border-slate-100 flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center gap-x-8 gap-y-2">
+    <div data-reveal class="coach-foot pt-10 md:pt-12 flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:items-center gap-x-8 gap-y-2">
       <a href={localeHref(lang, '/features/training-planning')} class="btn-secondary justify-center">{t.link} <span aria-hidden="true">→</span></a>
-      <a href={localeHref(lang, '/features/ai-coach')} class="inline-flex items-center min-h-11 text-accent-hover font-semibold hover:underline">{t.coachLink} →</a>
+      <a href={localeHref(lang, '/features/ai-coach')} class="coach-textlink inline-flex items-center min-h-11 font-semibold hover:underline">{t.coachLink} →</a>
       <WebAppLink lang={lang} placement="home-coach" label={t.webLink} />
     </div>
 
@@ -133,261 +93,154 @@ const steps = t.steps.map((step, i) => ({ ...step, ...shots[i] }));
 </section>
 
 <style>
-  /* ---------- Stacked layout (default) ---------- */
-  .coach-pin { margin-top: 48px; }
-  .coach-steps { list-style: none; margin: 0; padding: 0; }
-  .coach-step {
-    padding: 32px 0;
-    border-top: 1px solid var(--color-slate-200);
+  /* Dark stage, the same tokens as AppShowcase.astro. */
+  .coach {
+    --stage: #17181a;
+    --warm: #e58a63; /* the accent, lightened for contrast on the stage */
+    background: var(--stage);
+    color: #fff;
   }
-  .coach-step-title {
+  .coach-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm);
+  }
+
+  /* ---------- Tiles ---------- */
+  .coach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 40px;
+    margin-bottom: 56px;
+  }
+  .coach-tile {
     display: flex;
-    align-items: baseline;
-    gap: 14px;
-    font-size: 26px;
-    line-height: 1.15;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    color: var(--color-slate-900);
-  }
-  .coach-step-control { display: flex; align-items: baseline; gap: 14px; text-align: left; font: inherit; color: inherit; }
-  .coach-step-control:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-  .coach-step-n {
-    flex: none;
-    font: 800 15px var(--font-sans);
-    color: var(--color-accent);
-  }
-  .coach-step-body p {
-    margin-top: 12px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--color-slate-600);
-    max-width: 36rem;
-  }
-  .coach-bar { display: none; }
-  .coach-mobile-comp {
-    position: relative;
-    margin-top: 22px;
-    padding: 24px 0 28px;
-    border-radius: 16px;
+    flex-direction: column;
+    padding: 28px 24px 0;
     overflow: hidden;
-    background: #17181a;
-    isolation: isolate;
+    background: #1f2023;
+    border: 1px solid rgb(255 255 255 / 0.08);
+    border-radius: 24px;
   }
-  .coach-mobile-comp::before {
-    content: "";
+  .coach-text :global(sup) { color: #9a9da3; }
+
+  /* The slice stands on the tile's bottom edge, so it reads as cut out of a longer screen.
+     The box keeps its shape, so every width shows the same rows of the screenshot. */
+  .coach-shot {
+    --sw: 100%; /* slice width */
+    --sl: 0%;   /* slice left */
+    position: relative;
+    margin-top: auto;
+    aspect-ratio: 18 / 25; /* 720 wide, 1000 rows */
+  }
+  .coach-text { padding-bottom: 28px; }
+  .coach-slice {
     position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(60% 50% at 40% 45%, rgb(194 85 43 / 0.28), transparent 70%);
-  }
-  .coach-mobile-shot {
-    display: block;
-    width: min(62%, 280px);
-    margin-inline: auto;
+    left: var(--sl);
+    top: 0;
+    bottom: 0;
+    width: var(--sw);
+    padding: 0;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 40px 80px -30px #000;
     cursor: zoom-in;
   }
-  /* With a card or a second phone, the phone moves left to make room, as in the pinned frame. */
-  .coach-mobile-comp--duo .coach-mobile-shot { margin-left: 9%; width: min(56%, 260px); }
-  .coach-mobile-shot img {
+  .coach-slice span {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  /* --off is the slice's first row divided by the screenshot's width; a margin in percent counts against the width. */
+  .coach-slice img {
+    display: block;
     width: 100%;
-    border-radius: 26px;
-    border: 7px solid #0b0b0c;
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 60px -25px #000;
+    max-width: none;
+    height: auto;
+    margin-top: calc(var(--off) * -100%);
   }
-  .coach-mobile-comp--duo .coach-mobile-shot--second {
-    position: absolute;
-    right: 6%;
-    top: 14%;
-    width: min(44%, 210px);
-    margin: 0;
+  .coach-slice:focus-visible {
+    outline: 2px solid var(--warm);
+    outline-offset: 3px;
   }
-  .coach-mobile-shot--second img { border-width: 6px; border-radius: 22px; }
-  .coach-mobile-card {
+
+  /* Week planner: the week's card lies over the calendar, under its month line, and hides
+     the entries down to today's. It is wider than the slice on both sides, so no cut-off
+     words show beside it. Its place and size hang on the slice's width and on the slice's
+     first row (118), so they hold at every tile width. */
+  .coach-shot--week { --sw: 80%; --sl: 5%; }
+  .coach-card {
     position: absolute;
-    right: 4%;
-    bottom: 9%;
-    width: min(66%, 320px);
+    top: 0;
+    left: calc(var(--sl) - var(--sw) * 0.04);
+    width: calc(var(--sw) * 1.165);
+    padding-top: calc(var(--sw) * 0.118);
     pointer-events: none;
     filter: drop-shadow(0 24px 32px rgb(0 0 0 / 0.5));
   }
-  .coach-mobile-card--narrow { width: min(52%, 250px); }
-  .coach-mobile-card img { width: 100%; border-radius: 16px; }
-  .coach-mobile-card .coach-quote { padding: 14px 16px; border-radius: 16px; }
-  .coach-mobile-card .coach-quote small { margin-bottom: 6px; font-size: 9px; }
-  .coach-mobile-card .coach-quote p { font-size: 13px; line-height: 1.4; }
-  .coach-mobile-card .coach-quote-pill { margin-top: 8px; padding: 3px 9px; font-size: 11px; }
-  .coach-mobile-card .coach-quote-tags { gap: 5px; margin-top: 9px; }
-  .coach-mobile-card .coach-quote-tags span { padding: 4px 7px; font-size: 11px; border-radius: 8px; }
-  @media (prefers-reduced-motion: no-preference) {
-    .coach-mobile-card {
-      opacity: 0;
-      transform: translateX(24px) scale(0.97);
-      transition: opacity 0.5s ease 0.2s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s;
-    }
-    .coach-mobile-comp.in .coach-mobile-card { opacity: 1; transform: none; }
-  }
-  .coach-frame { display: none; }
+  .coach-card img { display: block; width: 100%; height: auto; border-radius: 16px; }
 
-  /* ---------- Pinned layout (lg, motion allowed) ---------- */
-  @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
-    .coach-pin {
-      height: calc(var(--n) * 50vh + 50vh);
-      margin-top: 24px;
-    }
-    .coach-chap {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      display: grid;
-      grid-template-columns: 5fr 7fr;
-      gap: 64px;
-      align-items: center;
-    }
-    .coach-step { padding: 14px 0; transition: border-color 0.35s; }
-    .coach-step-title { font-size: 26px; color: var(--color-slate-500); transition: color 0.35s; }
-    .coach-step-control { display: flex; align-items: baseline; gap: 14px; text-align: left; font: inherit; color: inherit; }
-  .coach-step-control:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
-  .coach-step-n { opacity: 0.6; transition: opacity 0.35s; }
-    .coach-step-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .coach-step-body > * { overflow: hidden; }
-    .coach-step-body p { margin-top: 0; padding-top: 12px; }
-    .coach-bar {
-      display: block;
-      height: 2px;
-      margin-top: 18px;
-      border-radius: 2px;
-      background: var(--color-slate-200);
-    }
-    .coach-bar i { display: block; height: 100%; width: 0; background: var(--color-accent); }
-    .coach-step.on { border-color: var(--color-slate-900); }
-    .coach-step.on .coach-step-title { color: var(--color-slate-900); }
-    .coach-step.on .coach-step-n { opacity: 1; }
-    .coach-step.on .coach-step-body { grid-template-rows: 1fr; }
-    .coach-mobile-comp { display: none; }
-
-    .coach-frame {
-      display: block;
-      position: relative;
-      aspect-ratio: 1 / 1;
-      max-height: 84vh;
-      width: 100%;
-      margin-inline: auto;
-      border-radius: 20px;
-      overflow: hidden;
-      background: #17181a;
-    }
-    .coach-frame::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(60% 50% at 40% 45%, rgb(194 85 43 / 0.28), transparent 70%);
-    }
-    .coach-comp {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.5s ease, visibility 0s linear 0.5s;
-    }
-    .coach-comp.on { opacity: 1; visibility: visible; transition: opacity 0.5s ease; }
-    .coach-phone {
-      position: absolute;
-      left: 14%;
-      top: 7%;
-      height: 86%;
-      aspect-ratio: 9 / 20;
-      padding: 8px;
-      border-radius: 36px;
-      background: #0b0b0c;
-      box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 40px 80px -30px #000;
-      overflow: hidden;
-      cursor: zoom-in;
-      transform: translateY(16px);
-      transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .coach-phone img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top;
+  /* ---------- Tablet: text beside the slice ---------- */
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .coach-grid { gap: 20px; margin-top: 56px; margin-bottom: 64px; }
+    .coach-tile {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: 32px;
+      padding: 36px 36px 0;
       border-radius: 28px;
     }
-    .coach-progress-shot {
-      position: absolute;
-      right: 8%;
-      top: 15%;
-      height: 72%;
-      aspect-ratio: 9 / 20;
-      padding: 7px;
-      border-radius: 30px;
-      background: #0b0b0c;
-      overflow: hidden;
-      cursor: zoom-in;
-      box-shadow: 0 30px 60px -25px #000;
-    }
-    .coach-progress-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 23px; }
-    .coach-progress-shot:focus-visible { outline: 2px solid white; outline-offset: -4px; }
-    .coach-card {
-      position: absolute;
-      right: 5%;
-      bottom: 10%;
-      width: 52%;
-      opacity: 0;
-      transform: translateX(28px) scale(0.97);
-      transition: opacity 0.5s ease 0.25s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
-      filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
-    }
-    .coach-card--narrow { width: 42%; }
-    .coach-card img { width: 100%; border-radius: 22px; }
-    .coach-comp.on .coach-phone { transform: none; }
-    .coach-comp.on .coach-card { opacity: 1; transform: none; }
+    .coach-text { flex: 1; min-width: 0; align-self: center; padding-bottom: 36px; }
+    .coach-shot { flex: none; width: 320px; margin-top: 0; }
   }
 
-  /* App-styled quote card (steps 3 and 4), in the app's own system font */
-  .coach-quote {
-    background: #fff;
-    border-radius: 22px;
-    padding: 22px 24px;
-    font-family: Roboto, system-ui, -apple-system, sans-serif;
-    color: #1d2230;
+  /* ---------- Small desktop: two equal tiles per row ---------- */
+  @media (min-width: 1024px) {
+    .coach-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 64px;
+      margin-bottom: 72px;
+    }
+    .coach-tile { padding: 40px 40px 0; border-radius: 28px; }
+    .coach-text { padding-bottom: 32px; }
+    .coach-card img { border-radius: 20px; }
   }
-  .coach-quote small {
-    display: block;
-    margin-bottom: 10px;
-    font: 500 11px var(--font-mono);
-    letter-spacing: 0.14em;
-    color: #6b7280;
+
+  /* ---------- Desktop: 7/5 tiles ---------- */
+  @media (min-width: 1280px) {
+    .coach-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .coach-tile { grid-column: span 5; }
+    .coach-tile--wide { grid-column: span 7; }
+    /* As tall as the slice in the narrow tile beside it (inner widths 558 and 376). */
+    .coach-tile--wide .coach-shot { aspect-ratio: 558 / 522; }
+    /* When the text beside it runs longer, the wide tile's slice fills the height, up to
+       the last row it may show: the review ends above the home indicator, the calendar
+       above the app's tab bar. The tile's inner width is 558 px at every width from here. */
+    .coach-tile--wide .coach-shot { flex-grow: 1; max-height: 780px; }
+    .coach-tile--wide .coach-shot--week { max-height: 640px; }
+    .coach-shot--week { --sw: 66%; --sl: 14%; }
   }
-  .coach-quote p { font-size: 17px; line-height: 1.45; }
-  .coach-quote-pill {
-    display: inline-block;
-    margin-top: 12px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #b07800;
-    background: #fff4d6;
+
+  /* ---------- Links under the tiles, on the dark stage ---------- */
+  .coach-foot { border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .coach-foot .btn-secondary {
+    border-color: rgb(255 255 255 / 0.28);
+    background: rgb(255 255 255 / 0.06);
+    color: #fff;
   }
-  .coach-quote-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .coach-quote-tags span {
-    padding: 6px 10px;
-    border-radius: 10px;
-    border: 1px solid #c9d8e3;
-    background: #eef3f7;
-    font-size: 13px;
-    font-weight: 600;
-    color: #4a6b85;
-  }
+  .coach-foot .btn-secondary:hover { border-color: rgb(255 255 255 / 0.55); }
+  .coach-textlink { color: var(--warm); }
+  .coach-foot :global(a[data-placement]) { color: #fff; }
+  .coach-foot :global(a[data-placement] .text-accent) { color: var(--warm); }
 </style>
 
 <script>
-  // Screenshots open full size in the shared Lightbox.
+  // Slices open the whole screenshot in the shared Lightbox.
   document.querySelectorAll<HTMLElement>('#coach [data-lightbox-src]').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -396,66 +249,4 @@ const steps = t.steps.map((step, i) => ({ ...step, ...shots[i] }));
       }));
     });
   });
-
-  // Stacked layout: each card pops out of its phone once the composition is on screen.
-  const mobileComps = document.querySelectorAll<HTMLElement>('#coach .coach-mobile-comp');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('in');
-      io.unobserve(entry.target);
-    }), { threshold: 0.45 });
-    mobileComps.forEach((el) => io.observe(el));
-  } else {
-    mobileComps.forEach((el) => el.classList.add('in'));
-  }
-
-  // Pinned chapters: the step whose share of the pinned scroll is current opens,
-  // its bar fills with the scroll, the frame shows its composition.
-  const pin = document.querySelector<HTMLElement>('#coach .coach-pin');
-  if (pin) {
-    const steps = Array.from(pin.querySelectorAll<HTMLElement>('.coach-step'));
-    const comps = Array.from(pin.querySelectorAll<HTMLElement>('.coach-comp'));
-    const pinned = window.matchMedia('(min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference)');
-    let current = -1;
-
-    const show = (i: number) => {
-      if (i === current) return;
-      current = i;
-      steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.querySelector('.coach-step-control')?.setAttribute('aria-current', k === i ? 'step' : 'false'); });
-      comps.forEach((c, k) => {
-        c.classList.toggle('on', k === i);
-        c.querySelectorAll('button').forEach((button) => button.setAttribute('tabindex', k === i ? '0' : '-1'));
-      });
-    };
-
-    const tick = () => {
-      if (!pinned.matches) return;
-      const r = pin.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / span));
-      const f = p * steps.length;
-      const i = Math.min(steps.length - 1, Math.floor(f));
-      show(i);
-      steps.forEach((s, k) => {
-        const bar = s.querySelector<HTMLElement>('.coach-bar i');
-        if (bar) bar.style.width = `${k < i ? 100 : k === i ? Math.min(100, (f - i) * 100) : 0}%`;
-      });
-    };
-
-    // A click on a closed step scrolls to its share of the pinned range.
-    const updateControls = () => steps.forEach((s) => { const button = s.querySelector<HTMLButtonElement>('.coach-step-control'); if (button) button.disabled = !pinned.matches; });
-    steps.forEach((s, k) => s.querySelector('.coach-step-control')?.addEventListener('click', () => {
-      if (!pinned.matches) return;
-      const top = pin.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: top + (pin.offsetHeight - window.innerHeight) * (k + 0.1) / steps.length, behavior: 'smooth' });
-    }));
-
-    show(0);
-    window.addEventListener('scroll', tick, { passive: true });
-    window.addEventListener('resize', tick);
-    pinned.addEventListener('change', () => { updateControls(); tick(); });
-    updateControls();
-    tick();
-  }
 </script>

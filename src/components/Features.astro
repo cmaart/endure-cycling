@@ -1,33 +1,16 @@
 ---
 import { getTranslations } from '../i18n/translations';
 import { localeHref } from '../utils/paths';
-import { appShotDir } from '../utils/appShots';
 
 const lang = Astro.currentLocale as 'en' | 'de' || 'en';
 const t = getTranslations(lang).features;
-const screens = getTranslations(lang).appScreens;
 
-/*
- * The captioned screenshots below the feature cards. Alt text and captions come
- * from the shared appScreens map, so the hero carousel and this showcase never
- * drift apart. The screens listed here are the ones that read cleanly at this
- * size. The rest of the set stays in the carousel.
- */
-const app = appShotDir(lang);
+// The app screenshots that stood under this list moved to AppShowcase.astro (2026-12-27).
 const groups = [
   { title: t.performance.title, items: [t.performance.feature1, t.performance.feature2, t.performance.feature3] },
   { title: t.analytics.title, items: [t.analytics.feature1, t.analytics.feature2, t.analytics.feature3] },
   { title: t.training.title, items: [t.training.feature1, t.training.feature2, t.training.feature3] },
   { title: t.connectivity.title, items: [t.connectivity.feature1, t.connectivity.feature2, t.connectivity.feature3, t.connectivity.feature4] },
-];
-
-const screenshots = [
-  { src: `${app}/ride_screen.webp`, ...screens.ride },
-  { src: `${app}/vo2max_detail.webp`, ...screens.vo2max },
-  { src: `${app}/time_in_zones.webp`, ...screens.zones },
-  { src: `${app}/ai_coaching.webp`, ...screens.coaching },
-  { src: `${app}/activity_detail.webp`, ...screens.activity },
-  { src: `${app}/kpi_dashboard.webp`, ...screens.kpis, caption: lang === 'de' ? 'Deine wichtigsten Trainingswerte auf einen Blick' : 'Your key training metrics at a glance' },
 ];
 ---
 
@@ -65,25 +48,6 @@ const screenshots = [
               </li>
             ))}
           </ul>
-        </div>
-      ))}
-    </div>
-
-    <!-- Screenshot showcase -->
-    <div class="mt-20 mx-auto max-w-[900px] flex flex-wrap justify-center gap-x-8 gap-y-12" data-reveal>
-      {screenshots.map((shot) => (
-        <div class="w-[240px] md:w-[260px]">
-          <img
-            src={shot.src}
-            alt={shot.alt}
-            width="260"
-            height="578"
-            loading="lazy"
-            decoding="async"
-            data-zoomable
-            class="relative rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/50 w-full cursor-zoom-in hover:shadow-2xl transition-shadow"
-          />
-          <p class="text-center mt-4 text-slate-600 text-sm">{shot.caption}</p>
         </div>
       ))}
     </div>
