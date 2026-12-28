@@ -7,3 +7,4 @@ Copy rules from `CLAUDE.md` and the vocabulary in `CONTEXT.md` apply here too: c
 ## Channels
 
 - [YouTube](youtube.md) — own channel with app walkthroughs and training topics; [production workflow](youtube-production.md)
+- [Instagram](instagram.md) — the basis for ads and posts: look, story, approved copy, formats, production

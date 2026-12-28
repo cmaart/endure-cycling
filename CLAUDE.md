@@ -100,6 +100,10 @@ Never hand-write an internal path. `src/utils/paths.ts` exports `localeHref(lang
 
 `Layout.astro` points `og:image` / `twitter:image` at `public/assets/og/endure-og.jpg` (1200×630, with a `?v=N` cache-buster). The source is `scripts/og/og-image.html`: serve the repo root over HTTP, screenshot the page in a headless browser at 1200×630, then run `node scripts/og/compress.cjs`. Bump `v` in `Layout.astro` after every change, otherwise WhatsApp, iMessage and LinkedIn keep serving the old cached preview. Pages can pass their own absolute `ogImage` prop.
 
+### Instagram ads and posts
+
+**Read `docs/marketing/instagram.md` before making an ad, Reel, Story or post.** It holds the look (yellow `#FFE11A`, Sora, IBM Plex Mono), the scene order, the approved copy in both languages, safe areas and the checklist. The main rule: one thought per scene, and show it instead of writing it. The approved ad is `scripts/ads/coach-short/` (texts in `copy.json`, `node render.mjs` renders videos and stills); start new ones from a copy of it. The raw footage and the rendered videos are not in git.
+
 ### Styling
 
 Tailwind v4 via the `@tailwindcss/vite` plugin. Global styles import in `src/layouts/Layout.astro` from `src/styles/global.css`. Inter font is loaded via `@fontsource/inter` imports in the layout frontmatter (weights 300–800).

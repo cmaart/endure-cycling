@@ -1,0 +1,38 @@
+{
+  "de": {
+    "hook": ["Was fährst", "du heute?"],
+    "plan": ["Dein Coach hat’s", "schon geplant."],
+    "coachNote": "Du wirkst heute frisch.",
+    "workout": "VO2max · 1:17 h",
+    "change": ["Keine Zeit?", "Schreib’s dem Coach."],
+    "rider": "Morgen schaffe ich kein Training.",
+    "coach": "Klar. Morgen wird Ruhetag.",
+    "coachBubbleWidth": 560,
+    "dayFrom": "Sa",
+    "dayTo": "Mo",
+    "restDay": "Ruhetag",
+    "review": ["Wie war", "die Fahrt?"],
+    "score": "Ausführung 8/10",
+    "claim": ["Dein KI-Coach", "fürs Radtraining."],
+    "cta": "14 Tage kostenlos testen",
+    "badges": ["app-store-badge-de.svg", "google-play-badge-de.svg"]
+  },
+  "en": {
+    "hook": ["What are you", "riding today?"],
+    "plan": ["Your coach already", "has a plan."],
+    "coachNote": "You look fresh today.",
+    "workout": "VO2max · 1:17 h",
+    "change": ["No time?", "Text your coach."],
+    "rider": "I can’t train tomorrow.",
+    "coach": "Sure. Tomorrow becomes a rest day.",
+    "coachBubbleWidth": 680,
+    "dayFrom": "Sat",
+    "dayTo": "Mon",
+    "restDay": "Rest day",
+    "review": ["How was", "the ride?"],
+    "score": "Execution 8/10",
+    "claim": ["Your AI", "cycling coach."],
+    "cta": "Try it free for 14 days",
+    "badges": ["app-store-badge.svg", "google-play-badge.svg"]
+  }
+}
