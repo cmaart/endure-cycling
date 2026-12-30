@@ -1,0 +1,427 @@
+{
+  "source": "src/i18n/blog/vo2max-intervals.ts",
+  "handle": "endure-cycling.com",
+  "cover": {
+    "photo": "/scripts/social/carousel/photos/tt-side-cornfield.jpg",
+    "layout": "bottom",
+    "focus": "36% 0",
+    "source": "album 19"
+  },
+  "en": {
+    "kicker": "Training · VO2max",
+    "swipe": "Swipe",
+    "slides": [
+      {
+        "type": "cover",
+        "h": [
+          "30/30, 40/20",
+          "or 30/15?"
+        ],
+        "body": "How to ride VO2max intervals, and why ERG mode stays off for them.",
+        "alt": "A cyclist in an aero position on a time trial bike, riding past a corn field. Headline: 30/30, 40/20 or 30/15? How to ride VO2max intervals."
+      },
+      {
+        "type": "ceiling",
+        "h": [
+          "VO2max is",
+          "your ceiling"
+        ],
+        "body": "It is the most oxygen your body can use per minute. Your FTP sits below it. Once the two get close, FTP only rises when the ceiling does.",
+        "top": "VO2max",
+        "bottom": "FTP"
+      },
+      {
+        "type": "study",
+        "h": [
+          "Short beat long",
+          "in this study"
+        ],
+        "body": "18 elite cyclists, three weeks, the same perceived effort.",
+        "metric": "20-minute power",
+        "rows": [
+          {
+            "label": "3 × 13 × 30/15",
+            "value": "+4.7 %",
+            "n": 4.7,
+            "win": true
+          },
+          {
+            "label": "4 × 5 min",
+            "value": "−1.4 %",
+            "n": -1.4
+          }
+        ],
+        "note": "VO2max: no difference between the groups.",
+        "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports"
+      },
+      {
+        "type": "intervals",
+        "h": [
+          "Start with",
+          "30/30"
+        ],
+        "body": "30 seconds hard, 30 seconds easy. 3 sets of 6 to 10 repeats, with 5 minutes of easy riding between the sets.",
+        "set": "Set",
+        "rest": "5 min easy"
+      },
+      {
+        "type": "formats",
+        "h": [
+          "Three formats"
+        ],
+        "rows": [
+          {
+            "value": "30/30",
+            "work": 30,
+            "rest": 30,
+            "label": "The entry",
+            "note": "As much recovery as work."
+          },
+          {
+            "value": "40/20",
+            "work": 40,
+            "rest": 20,
+            "label": "The next step",
+            "note": "Longer effort, shorter break."
+          },
+          {
+            "value": "30/15",
+            "work": 30,
+            "rest": 15,
+            "label": "Little recovery",
+            "note": "The format the studies used."
+          }
+        ]
+      },
+      {
+        "type": "check",
+        "h": [
+          "How hard?"
+        ],
+        "body": "As hard as you can repeat until the set is over.",
+        "cards": [
+          {
+            "shape": "fall",
+            "label": "Too hard",
+            "note": "Your power collapses half way through the set."
+          },
+          {
+            "shape": "flat",
+            "label": "Too easy",
+            "note": "You could add five more repeats."
+          }
+        ]
+      },
+      {
+        "type": "study",
+        "theme": "dark",
+        "h": [
+          "Switch ERG off"
+        ],
+        "body": "Twelve well-trained athletes rode 3 × 13 × 30/15 at a fixed target and by feel at full effort.",
+        "metric": "Time above 90 % of VO2max",
+        "rows": [
+          {
+            "label": "Fixed target",
+            "value": "7 min",
+            "n": 420
+          },
+          {
+            "label": "By feel",
+            "value": "19 min",
+            "n": 1130,
+            "win": true
+          }
+        ],
+        "note": "ERG mode holds a fixed target. In SIM mode you set the power.",
+        "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform"
+      },
+      {
+        "type": "ladder",
+        "h": [
+          "More repeats",
+          "first"
+        ],
+        "rows": [
+          {
+            "label": "Getting started",
+            "value": "3 × 6 × 30/30",
+            "min": 9,
+            "unit": "9 min of work"
+          },
+          {
+            "label": "Solid",
+            "value": "3 × 10 × 30/30",
+            "min": 15,
+            "unit": "15 min of work"
+          },
+          {
+            "label": "Next step",
+            "value": "3 × 8 × 40/20",
+            "min": 16,
+            "unit": "16 min of work"
+          }
+        ],
+        "note": "ENDURE: 30/30 at 125 % of FTP, 40/20 at 120 %."
+      },
+      {
+        "type": "app",
+        "h": [
+          "Planned by",
+          "your coach"
+        ],
+        "body": "In ENDURE the AI coach picks the format, sizes the sets by what you have ridden lately and tells you why.",
+        "image": "/public/assets/blog/vo2max-intervals/en/workout.webp",
+        "crop": {
+          "x": 25,
+          "y": 365,
+          "w": 670,
+          "h": 330
+        }
+      },
+      {
+        "type": "recap",
+        "h": [
+          "The session",
+          "in six lines"
+        ],
+        "items": [
+          "Start with 30/30",
+          "3 sets of 6 to 10, 5 min easy between them",
+          "As hard as you can repeat",
+          "SIM mode, not ERG",
+          "More repeats first, then a fourth set",
+          "One or two sessions a week"
+        ]
+      },
+      {
+        "type": "cta",
+        "h": [
+          "Save it for",
+          "your next",
+          "interval day"
+        ],
+        "body": "Your AI cycling coach. Try it free for 14 days."
+      }
+    ],
+    "caption": "30/30, 40/20 or 30/15: which VO2max intervals should you ride first?\n\nStart with 30/30. Three sets of 6 to 10 repeats, each one as hard as you can still repeat at the end of the set. One or two of these sessions a week are enough.\n\nWhat the research says: in a study with 18 elite cyclists, three weeks of 30/15 intervals raised 20-minute power by 4.7 %. The group that rode 4 × 5 minutes at the same effort lost 1.4 %. VO2max changed the same in both groups. A 2026 meta-analysis of 239 protocols found more time near VO2max with intervals of two minutes or more, so longer intervals work too. We start riders on the short ones because the sessions are easy to size and to repeat.\n\nRide them in SIM mode. In a study with twelve well-trained athletes, 30/15 intervals paced by feel gave 19 minutes above 90 % of VO2max. At a fixed target it was 7.\n\nSources: Rønnestad et al. 2020, Scand J Med Sci Sports. Appelhans et al. 2025, Int J Sports Physiol Perform. Schoenmakers et al. 2026, BMC Sports Sci Med Rehabil. The links are in the article on the ENDURE blog.\n\nSave this for your next interval day.\n\n#vo2max #cyclingtraining #indoorcycling #intervaltraining #ftp",
+    "keywords": "VO2max intervals,30/30,ERG mode"
+  },
+  "de": {
+    "kicker": "Training · VO2max",
+    "swipe": "Wischen",
+    "slides": [
+      {
+        "type": "cover",
+        "h": [
+          "30/30, 40/20",
+          "oder 30/15?"
+        ],
+        "body": "So fährst du VO2max-Intervalle. Und warum der ERG-Modus dabei aus bleibt.",
+        "alt": "Ein Radfahrer in Aeroposition auf einem Zeitfahrrad vor einem Maisfeld. Überschrift: 30/30, 40/20 oder 30/15? So fährst du VO2max-Intervalle."
+      },
+      {
+        "type": "ceiling",
+        "h": [
+          "Die VO2max ist",
+          "deine Obergrenze"
+        ],
+        "body": "So viel Sauerstoff kann dein Körper pro Minute nutzen. Deine FTP liegt darunter. Rückt sie nah heran, steigt sie erst weiter, wenn sich die Grenze bewegt.",
+        "top": "VO2max",
+        "bottom": "FTP"
+      },
+      {
+        "type": "study",
+        "h": [
+          "Kurz schlug lang",
+          "in dieser Studie"
+        ],
+        "body": "18 Elite-Radsportler, drei Wochen, gleiche gefühlte Anstrengung.",
+        "metric": "20-Minuten-Leistung",
+        "rows": [
+          {
+            "label": "3 × 13 × 30/15",
+            "value": "+4,7 %",
+            "n": 4.7,
+            "win": true
+          },
+          {
+            "label": "4 × 5 Min.",
+            "value": "−1,4 %",
+            "n": -1.4
+          }
+        ],
+        "note": "VO2max: kein Unterschied zwischen den Gruppen.",
+        "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports"
+      },
+      {
+        "type": "intervals",
+        "h": [
+          "Fang mit",
+          "30/30 an"
+        ],
+        "body": "30 Sekunden hart, 30 Sekunden locker. 3 Serien zu 6 bis 10 Wiederholungen, dazwischen 5 Minuten locker fahren.",
+        "set": "Serie",
+        "rest": "5 Min. locker"
+      },
+      {
+        "type": "formats",
+        "h": [
+          "Drei Formate"
+        ],
+        "rows": [
+          {
+            "value": "30/30",
+            "work": 30,
+            "rest": 30,
+            "label": "Der Einstieg",
+            "note": "Gleich viel Pause wie Belastung."
+          },
+          {
+            "value": "40/20",
+            "work": 40,
+            "rest": 20,
+            "label": "Der nächste Schritt",
+            "note": "Längere Belastung, kürzere Pause."
+          },
+          {
+            "value": "30/15",
+            "work": 30,
+            "rest": 15,
+            "label": "Wenig Pause",
+            "note": "Das Format aus den Studien."
+          }
+        ]
+      },
+      {
+        "type": "check",
+        "h": [
+          "Wie hart?"
+        ],
+        "body": "So hart, wie du es bis zum Ende der Serie wiederholen kannst.",
+        "cards": [
+          {
+            "shape": "fall",
+            "label": "Zu hart",
+            "note": "Deine Leistung bricht in der Mitte der Serie ein."
+          },
+          {
+            "shape": "flat",
+            "label": "Zu locker",
+            "note": "Fünf Wiederholungen mehr wären noch drin."
+          }
+        ]
+      },
+      {
+        "type": "study",
+        "theme": "dark",
+        "h": [
+          "Schalt ERG aus"
+        ],
+        "body": "Zwölf gut trainierte Athleten fuhren 3 × 13 × 30/15 mit fester Zielleistung und nach Gefühl.",
+        "metric": "Zeit über 90 % der VO2max",
+        "rows": [
+          {
+            "label": "Feste Zielleistung",
+            "value": "7 Min.",
+            "n": 420
+          },
+          {
+            "label": "Nach Gefühl",
+            "value": "19 Min.",
+            "n": 1130,
+            "win": true
+          }
+        ],
+        "note": "Der ERG-Modus hält eine feste Zielleistung. Im SIM-Modus bestimmst du die Leistung.",
+        "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform"
+      },
+      {
+        "type": "ladder",
+        "h": [
+          "Erst mehr",
+          "Wiederholungen"
+        ],
+        "rows": [
+          {
+            "label": "Zum Einstieg",
+            "value": "3 × 6 × 30/30",
+            "min": 9,
+            "unit": "9 Min. Belastung"
+          },
+          {
+            "label": "Solide",
+            "value": "3 × 10 × 30/30",
+            "min": 15,
+            "unit": "15 Min. Belastung"
+          },
+          {
+            "label": "Der nächste Schritt",
+            "value": "3 × 8 × 40/20",
+            "min": 16,
+            "unit": "16 Min. Belastung"
+          }
+        ],
+        "note": "ENDURE: 30/30 bei 125 % FTP, 40/20 bei 120 %."
+      },
+      {
+        "type": "app",
+        "h": [
+          "Vom Coach",
+          "geplant"
+        ],
+        "body": "In ENDURE wählt der KI-Coach das Format, richtet die Serien nach deinen letzten Fahrten und sagt dir, warum.",
+        "image": "/public/assets/blog/vo2max-intervals/de/workout.webp",
+        "crop": {
+          "x": 25,
+          "y": 365,
+          "w": 670,
+          "h": 330
+        }
+      },
+      {
+        "type": "recap",
+        "h": [
+          "Die Einheit in",
+          "sechs Zeilen"
+        ],
+        "items": [
+          "Fang mit 30/30 an",
+          "3 Serien zu 6 bis 10, dazwischen 5 Min. locker",
+          "So hart, wie du es wiederholen kannst",
+          "SIM-Modus statt ERG",
+          "Erst mehr Wiederholungen, dann eine vierte Serie",
+          "Ein bis zwei Einheiten pro Woche"
+        ]
+      },
+      {
+        "type": "cta",
+        "h": [
+          "Speichern für",
+          "deinen nächsten",
+          "Intervalltag"
+        ],
+        "body": "Dein KI-Coach fürs Radtraining. 14 Tage kostenlos testen."
+      }
+    ],
+    "caption": "30/30, 40/20 oder 30/15: Mit welchen VO2max-Intervallen fängst du an?\n\nMit 30/30. Drei Serien zu 6 bis 10 Wiederholungen, jede so hart, wie du es bis zum Ende der Serie durchhältst. Ein bis zwei solche Einheiten pro Woche reichen.\n\nWas die Forschung sagt: In einer Studie mit 18 Elite-Radsportlern stieg die 20-Minuten-Leistung nach drei Wochen mit 30/15-Intervallen um 4,7 %. Die Gruppe, die 4 × 5 Minuten mit gleicher Anstrengung fuhr, verlor 1,4 %. Die VO2max veränderte sich in beiden Gruppen gleich. Eine Metaanalyse von 2026 über 239 Protokolle fand mehr Zeit nahe der VO2max bei Intervallen ab zwei Minuten, längere Intervalle wirken also auch. Wir lassen mit den kurzen anfangen, weil sich die Einheiten leicht dosieren und wiederholen lassen.\n\nFahr sie im SIM-Modus. In einer Studie mit zwölf gut trainierten Athleten brachten 30/15-Intervalle nach Gefühl 19 Minuten über 90 % der VO2max. Mit fester Zielleistung waren es 7.\n\nQuellen: Rønnestad et al. 2020, Scand J Med Sci Sports. Appelhans et al. 2025, Int J Sports Physiol Perform. Schoenmakers et al. 2026, BMC Sports Sci Med Rehabil. Die Links stehen im Artikel im ENDURE-Blog.\n\nSpeicher dir den Post für deinen nächsten Intervalltag.\n\n#vo2max #radtraining #rollentraining #intervalltraining #ftp",
+    "keywords": "VO2max-Intervalle,30/30,ERG-Modus"
+  },
+  "sources": [
+    {
+      "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31977120/",
+      "checked": "2026-12-30, abstract: n = 9 + 9 elite cyclists, 3 weeks, 3 x 13 x 30/15 vs 4 x 5 min effort-matched; 20-min power +4.7 % vs -1.4 %; no group difference in VO2max"
+    },
+    {
+      "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40328438/",
+      "checked": "2026-12-30, abstract: 12 well-trained cyclists and triathletes; 30/15 time above 90 % VO2max 1130 s self-paced vs 420 s fixed"
+    },
+    {
+      "cite": "Schoenmakers et al. 2026, BMC Sports Sci Med Rehabil",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42237396/",
+      "checked": "2026-12-30, abstract: 239 protocols; work intervals of 2 min or more gave more time near VO2max than 30 s or less"
+    }
+  ]
+}

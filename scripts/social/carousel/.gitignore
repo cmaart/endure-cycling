@@ -1,0 +1,4 @@
+node_modules/
+out/
+# Photos of people, some from race photographers: kept locally, never committed
+photos/

@@ -1,0 +1,7 @@
+{
+  "name": "endure-social-carousel",
+  "private": true,
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "playwright-core": "^1.50.0" }
+}

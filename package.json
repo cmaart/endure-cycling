@@ -23,6 +23,7 @@
     "tailwindcss": "^4.1.18"
   },
   "devDependencies": {
+    "@fontsource/bebas-neue": "^6.0.0",
     "mjml": "^5.1.0",
     "png-to-ico": "^3.0.1",
     "sharp": "^0.34.5"

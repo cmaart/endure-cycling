@@ -1,0 +1,238 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Bebas;src:url(/node_modules/@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:400;src:url(/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2)}
+:root{--yellow:#FFE11A;--ink:#0E0F12;--paper:#F3EFE4;--rule:rgba(14,15,18,.16);--soft:rgba(14,15,18,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--paper)}
+body{font-family:Plex,monospace;color:var(--ink);-webkit-font-smoothing:antialiased}
+.slide{position:absolute;inset:0;width:1080px;height:1350px;padding:80px;display:none;flex-direction:column;background:var(--paper);overflow:hidden}
+.slide.on{display:flex}
+.dark{background:var(--ink);color:#fff;--rule:rgba(255,255,255,.2);--soft:rgba(255,255,255,.7)}
+.yellow{background:var(--yellow)}
+
+/* Frame: logo and counter at the top, website address and swipe hint at the bottom */
+.top,.foot{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:26px;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:2}
+.top img{height:30px;display:block}
+.slide:not(.dark) .top img{filter:brightness(0)}
+.foot{margin-top:auto;padding-top:28px;border-top:2px solid var(--rule);letter-spacing:.06em}
+.foot .handle{text-transform:none;letter-spacing:0}
+.foot .arrow{display:inline-block;margin-left:14px}
+
+.kicker{display:flex;align-items:center;gap:16px;margin-top:62px;font-weight:600;font-size:28px;letter-spacing:.2em;text-transform:uppercase}
+.kicker::before{content:"";width:18px;height:18px;background:var(--yellow)}
+.slide:not(.dark):not(.yellow) .kicker::before{outline:2px solid var(--ink)}
+.yellow .kicker::before{background:var(--ink)}
+h1{font-family:Bebas,sans-serif;font-weight:400;line-height:.9;text-transform:uppercase;margin-top:22px;white-space:nowrap}
+h1 span{display:block}
+.body{font-size:36px;line-height:1.42;margin-top:34px;max-width:900px;text-wrap:pretty}
+.check .body{font-size:46px;font-weight:500;line-height:1.3}
+.cta .body{text-wrap:balance}
+.label{font-weight:600;font-size:28px;letter-spacing:.14em;text-transform:uppercase}
+.note{font-size:32px;line-height:1.4;color:var(--soft)}
+.visual{margin-top:auto;padding-top:36px;margin-bottom:8px}
+mark{background:var(--yellow);color:var(--ink);padding:2px 12px}
+
+/* Cover */
+.cover .photo{position:absolute;left:0;right:0;top:400px;bottom:0;background-size:cover;background-position:27% 50%;filter:contrast(1.08) saturate(.92) brightness(.9)}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--ink) 0,var(--ink) 400px,rgba(14,15,18,.86) 640px,rgba(14,15,18,.5) 760px,rgba(14,15,18,.08) 900px,rgba(14,15,18,0) 1050px,rgba(14,15,18,.75) 1350px)}
+.cover h1{color:var(--yellow)}
+.cover .body{position:relative;z-index:2;max-width:820px}
+.cover .kicker,.cover h1{position:relative;z-index:2}
+.cover .foot{border-top-color:rgba(255,255,255,.35)}
+
+/* Cover with the text at the bottom: for photos whose subject sits in the upper two thirds */
+.cover.bottom .photo{top:0;bottom:auto;height:970px;background-position:var(--focus,50% 0)}
+.cover.bottom .shade{background:linear-gradient(180deg,rgba(14,15,18,.5) 0,rgba(14,15,18,0) 230px,rgba(14,15,18,0) 560px,rgba(14,15,18,.7) 760px,var(--ink) 960px)}
+.cover.bottom .kicker{margin-top:auto}
+.cover.bottom .body{font-size:32px;margin-top:22px;max-width:920px}
+.cover.bottom .foot{margin-top:30px}
+
+/* Formats */
+.frow{display:grid;grid-template-columns:270px 1fr;column-gap:36px;align-items:center;padding:30px 0;border-top:2px solid var(--rule)}
+.frow .val{font-family:Bebas;font-size:124px;line-height:.9}
+.frow .strip{display:flex;align-items:flex-end;height:46px;gap:0;margin-bottom:18px}
+.frow .strip i{display:block;height:100%;background:var(--ink)}
+.frow .strip b{display:block;height:30%;background:rgba(14,15,18,.25)}
+.frow .note{margin-top:6px}
+
+/* Check cards */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.card{border:2px solid var(--ink);padding:30px 30px 34px;background:rgba(255,255,255,.5)}
+.card svg{display:block;width:100%;height:190px;margin-bottom:26px}
+.card .note{margin-top:10px;color:var(--ink)}
+
+/* Ladder */
+.lrow{padding:20px 0 24px;border-top:2px solid var(--rule)}
+.lrow .line{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.lrow .val{font-family:Bebas;font-size:92px;line-height:.95}
+.lrow .unit{font-size:30px;font-weight:500}
+.lrow .bar{height:22px;background:var(--ink);margin-top:10px}
+.lrow:last-of-type .bar{background:var(--yellow);outline:2px solid var(--ink)}
+
+/* Study: two results side by side, the source underneath */
+.vrow{padding:18px 0 24px;border-top:2px solid var(--rule)}
+.vrow .val{font-family:Bebas;font-size:108px;line-height:.95;display:block;margin-top:4px}
+.vrow .bar{height:22px;background:var(--ink);margin-top:8px}
+.dark .vrow .bar{background:#fff}
+.vrow.win .bar{background:var(--yellow);outline:2px solid var(--ink)}
+.dark .vrow.win .val{color:var(--yellow)}
+.vrow.neg .bar{background:transparent;outline:2px solid currentColor;outline-offset:-2px}
+.study .metric{margin-bottom:16px}
+.study .note{margin-top:4px;color:inherit}
+.cite{font-size:24px;line-height:1.35;color:var(--soft);margin-top:22px}
+
+/* App slice */
+.slice{border-radius:44px;overflow:hidden;position:relative;background:#fff;width:920px}
+.slice img{position:absolute;display:block}
+
+/* Recap */
+.recap ol{list-style:none;margin-top:44px}
+.recap li{display:grid;grid-template-columns:86px 1fr;align-items:center;min-height:100px;padding:12px 0;border-top:2px solid var(--rule);font-size:36px;line-height:1.3;font-weight:500;text-wrap:balance}
+.recap li:last-child{border-bottom:2px solid var(--rule)}
+.recap li b{font-weight:600;font-size:28px;background:var(--yellow);width:58px;height:58px;display:grid;place-items:center}
+
+/* CTA */
+.cta .lock{height:74px;filter:brightness(0);margin-top:auto;align-self:flex-start}
+.cta .body{font-weight:500;margin-top:30px;margin-bottom:10px}
+.cta .foot{border-top-color:rgba(14,15,18,.3)}
+</style>
+<body></body>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const post = await (await fetch(`posts/${q.get('post')}.json`)).json();
+const lang = q.get('lang') || 'en';
+const copy = post[lang];
+const LOGO = '/scripts/ads/coach-short/assets/lockup.png';
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const total = copy.slides.length;
+const pad = (n) => String(n).padStart(2, '0');
+
+const head = (s, max) => `<h1 data-max="${max}">${s.h.map((l) => `<span>${esc(l)}</span>`).join('')}</h1>`;
+const body = (s) => (s.body ? `<p class="body">${esc(s.body)}</p>` : '');
+
+// Three sets of ten efforts, the way the session looks on the trainer.
+const intervals = (s) => {
+  const W = 920, H = 330, sets = 3, reps = 10, gap = 96, setW = (W - gap * (sets - 1)) / sets, bw = setW / (reps * 2 - 1);
+  let out = '';
+  for (let k = 0; k < sets; k++) {
+    const x0 = k * (setW + gap);
+    for (let r = 0; r < reps; r++) {
+      out += `<rect x="${x0 + r * 2 * bw}" y="0" width="${bw}" height="${H - 70}" fill="#0E0F12"/>`;
+      if (r < reps - 1) out += `<rect x="${x0 + (r * 2 + 1) * bw}" y="${H - 70 - 62}" width="${bw}" height="62" fill="rgba(14,15,18,.22)"/>`;
+    }
+    out += `<text x="${x0}" y="${H - 18}" class="t">${esc(s.set)} ${k + 1}</text>`;
+    if (k < sets - 1) out += `<rect x="${x0 + setW + 10}" y="${H - 70 - 62}" width="${gap - 20}" height="62" fill="#FFE11A" stroke="#0E0F12" stroke-width="2"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><style>.t{font:600 26px Plex;letter-spacing:.14em;text-transform:uppercase}</style>${out}</svg>
+  <p class="label" style="margin-top:18px;display:flex;align-items:center;gap:14px"><i style="width:44px;height:26px;background:var(--yellow);outline:2px solid var(--ink);display:block"></i>${esc(s.rest)}</p>`;
+};
+
+// FTP pressing against the VO2max line.
+const ceiling = (s) => `<svg viewBox="0 0 920 380" width="920" height="380">
+  <style>.t{font:600 28px Plex;letter-spacing:.14em}</style>
+  <rect x="0" y="34" width="920" height="54" fill="#FFE11A" stroke="#0E0F12" stroke-width="2"/>
+  <text x="22" y="71" class="t">${esc(s.top.toUpperCase())}</text>
+  <rect x="0" y="150" width="920" height="230" fill="#0E0F12"/>
+  <text x="22" y="204" class="t" fill="#fff">${esc(s.bottom.toUpperCase())}</text>
+  <g stroke="#0E0F12" stroke-width="5" fill="none" stroke-linecap="square">
+    <path d="M460 142V100M440 118l20-20 20 20"/><path d="M700 142V100M680 118l20-20 20 20"/><path d="M220 142V100M200 118l20-20 20 20"/>
+  </g></svg>`;
+
+const formats = (s) => s.rows.map((r) => {
+  const cycle = r.work + r.rest, unit = 520 / 240;
+  let strip = '';
+  for (let t = 0; t + cycle <= 240; t += cycle) strip += `<i style="width:${r.work * unit}px"></i><b style="width:${r.rest * unit}px"></b>`;
+  return `<div class="frow"><div class="val">${esc(r.value)}</div><div><div class="strip">${strip}</div><p class="label">${esc(r.label)}</p><p class="note">${esc(r.note)}</p></div></div>`;
+}).join('');
+
+const bars = (shape) => {
+  const hs = shape === 'fall' ? [150, 150, 148, 146, 120, 96, 78, 64] : [84, 84, 84, 84, 84, 84, 84, 84];
+  let out = hs.map((h, i) => `<rect x="${i * 28}" y="${190 - h}" width="18" height="${h}" fill="#0E0F12"/>`).join('');
+  if (shape === 'flat') for (let i = 8; i < 13; i++) out += `<rect x="${i * 28}" y="${190 - 84}" width="18" height="84" fill="#FFE11A" stroke="#0E0F12" stroke-width="2"/>`;
+  return `<svg viewBox="0 0 ${13 * 28 - 10} 190" preserveAspectRatio="xMinYMax meet">${out}</svg>`;
+};
+const check = (s) => `<div class="cards">${s.cards.map((c) => `<div class="card">${bars(c.shape)}<p class="label">${esc(c.label)}</p><p class="note">${esc(c.note)}</p></div>`).join('')}</div>`;
+
+// Target power as a square wave, the trainer in ERG mode trailing behind it.
+const erg = (s) => {
+  const lo = 240, hi = 40, seg = 230, lag = 78;
+  let target = `M0 ${lo}`, actual = `M0 ${lo}`, fill = '';
+  for (let k = 0; k < 2; k++) {
+    const a = 60 + k * 2 * seg, b = a + seg;
+    target += `H${a}V${hi}H${b}V${lo}`;
+    actual += `H${a}C${a + lag * .5} ${lo} ${a + lag * .55} ${hi} ${a + lag} ${hi}H${b}C${b + lag * .5} ${hi} ${b + lag * .55} ${lo} ${b + lag} ${lo}`;
+    fill += `<path d="M${a} ${hi}V${lo}C${a + lag * .5} ${lo} ${a + lag * .55} ${hi} ${a + lag} ${hi}Z" fill="rgba(255,225,26,.28)"/>`;
+  }
+  return `<svg viewBox="0 0 920 310" width="920" height="310">
+  <style>.t{font:600 26px Plex;letter-spacing:.14em}</style>
+  ${fill}<path d="${target}H920" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" opacity=".75"/>
+  <path d="${actual}H920" fill="none" stroke="#FFE11A" stroke-width="8" stroke-linejoin="round"/>
+  <line x1="0" y1="288" x2="46" y2="288" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" opacity=".75"/><text x="62" y="297" class="t" fill="#fff">${esc(s.target.toUpperCase())}</text>
+  <line x1="330" y1="288" x2="376" y2="288" stroke="#FFE11A" stroke-width="8"/><text x="392" y="297" class="t" fill="#FFE11A">${esc(s.actual.toUpperCase())}</text>
+  </svg><p class="note" style="margin-top:22px;color:#fff">${esc(s.note)}</p>`;
+};
+
+const ladder = (s) => {
+  const max = Math.max(...s.rows.map((r) => r.min));
+  return s.rows.map((r) => `<div class="lrow"><p class="label">${esc(r.label)}</p><div class="line"><span class="val">${esc(r.value)}</span><span class="unit">${esc(r.unit)}</span></div><div class="bar" style="width:${(r.min / max) * 100}%"></div></div>`).join('')
+    + `<p class="body" style="margin-top:6px;font-size:32px;max-width:none"><mark>${esc(s.note)}</mark></p>`;
+};
+
+const app = (s) => {
+  const k = 920 / s.crop.w;
+  return `<div class="slice" style="height:${Math.round(s.crop.h * k)}px"><img src="${s.image}" style="width:${720 * k}px;left:${-s.crop.x * k}px;top:${-s.crop.y * k}px"></div>`;
+};
+
+// Two results of one study. `n` sets the bar length; a negative value gets an empty bar.
+const study = (s) => {
+  const max = Math.max(...s.rows.map((r) => Math.abs(r.n)));
+  return `<p class="label metric">${esc(s.metric)}</p>`
+    + s.rows.map((r) => `<div class="vrow ${r.win ? 'win' : ''} ${r.n < 0 ? 'neg' : ''}"><p class="label">${esc(r.label)}</p><span class="val">${esc(r.value)}</span><div class="bar" style="width:${(Math.abs(r.n) / max) * 100}%"></div></div>`).join('')
+    + (s.note ? `<p class="note">${esc(s.note)}</p>` : '');
+};
+const cite = (s) => (s.cite ? `<p class="cite">${esc(s.cite)}</p>` : '');
+
+const visuals = { intervals, ceiling, formats, check, erg, ladder, app, study };
+const themes = { cover: 'dark', erg: 'dark', app: 'dark', cta: 'yellow' };
+const sizes = { cover: 250, cta: 250, ceiling: 200, intervals: 210, formats: 230, check: 300, erg: 230, ladder: 170, app: 190, recap: 170, study: 190 };
+
+copy.slides.forEach((s, i) => {
+  const el = document.createElement('section');
+  el.className = `slide ${s.type} ${s.theme || themes[s.type] || ''} ${s.type === 'cover' ? post.cover.layout || '' : ''}`;
+  const top = `<div class="top"><img src="${LOGO}" alt=""><span>${pad(i + 1)}/${pad(total)}</span></div>`;
+  const foot = `<div class="foot"><span class="handle">${esc(post.handle)}</span>${i < total - 1 ? `<span>${esc(copy.swipe)}<span class="arrow">→</span></span>` : ''}</div>`;
+  const kicker = `<p class="kicker">${esc(copy.kicker)}</p>`;
+  let inner;
+  if (s.type === 'cover') inner = `<div class="photo" style="background-image:url(${post.cover.photo});--focus:${post.cover.focus || '50% 0'}"></div><div class="shade"></div>${top}${kicker}${head(s, sizes.cover)}${body(s)}`;
+  else if (s.type === 'recap') inner = `${top}${kicker}${head(s, sizes.recap)}<ol>${s.items.map((t, n) => `<li><b>${pad(n + 1)}</b><span>${esc(t)}</span></li>`).join('')}</ol>`;
+  else if (s.type === 'cta') inner = `${top}${kicker}${head(s, sizes.cta)}<img class="lock" src="${LOGO}" alt=""><p class="body">${esc(s.body)}</p>`;
+  else inner = `${top}${kicker}${head(s, sizes[s.type] || 190)}${body(s)}<div class="visual">${visuals[s.type](s)}</div>${cite(s)}`;
+  el.innerHTML = inner + foot;
+  document.body.append(el);
+});
+
+await Promise.all(['400 100px Bebas', '400 30px Plex', '500 30px Plex', '600 30px Plex'].map((f) => document.fonts.load(f)));
+await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+// Fit each headline: as large as its longest line and the height of the slide allow.
+for (const el of document.querySelectorAll('.slide')) {
+  el.classList.add('on');
+  const h = el.querySelector('h1');
+  let size = el.matches('.cover.bottom') ? 168 : Number(h.dataset.max);
+  h.style.fontSize = size + 'px';
+  while ((h.scrollWidth > 920 || el.scrollHeight > 1350) && size > 90) h.style.fontSize = (size -= 2) + 'px';
+  el.classList.remove('on');
+}
+window.count = total;
+window.show = (i) => document.querySelectorAll('.slide').forEach((el, n) => el.classList.toggle('on', n === i));
+// A slide whose content runs past its frame is a copy problem, so the render fails on it.
+window.overflow = (i) => {
+  const el = document.querySelectorAll('.slide')[i];
+  return el.scrollHeight > 1350 || [...el.querySelectorAll('.body,.note,.label,.cite,li')].some((n) => n.getBoundingClientRect().right > 1001);
+};
+window.show(0);
+window.ready = true;
+</script>

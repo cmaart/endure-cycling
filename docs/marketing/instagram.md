@@ -125,6 +125,57 @@ It needs Chrome, ffmpeg and Python with numpy and scipy. Fonts and store badges 
 
 **Make a post:** render a still in 4:5. Good single frames are 1.5 s (hook), 5.2 s (coach card) and 11 s (moved workout). As a carousel, these frames plus the end card (17.5 s) tell the same story.
 
+## Carousel from a blog article
+
+A blog article becomes a carousel of 8 to 11 slides in 4:5. The project is `scripts/social/carousel/`; the first one is `posts/vo2max-intervals.json` (posted 2026-12-30). The skill `instagram-carousel` (`.claude/skills/`) holds the order of work.
+
+| File | Content |
+|---|---|
+| `posts/<slug>.json` | Slides, caption, search terms and cover alt text per language; `source` names the article |
+| `carousel.html` | Look and slide types |
+| `render.mjs` | Renders `out/<slug>/<lang>/01.jpg` and so on, `caption.txt`, `alt.txt` and `sheet.png` with all slides |
+| `album.mjs` | Fetches the shared photo album into `photos/album/` as numbered contact sheets; `--full=19` saves a full-size copy |
+| `publish.mjs` | Posts a rendered carousel through the Instagram Graph API |
+
+```bash
+cd scripts/social/carousel
+npm install
+node render.mjs vo2max-intervals             # both languages
+node render.mjs vo2max-intervals --lang=de
+```
+
+**Look.** Headlines are Bebas Neue in capitals, everything else IBM Plex Mono, on paper `#F3EFE4`, near-black or yellow. Body text is 36 px and never below 32 px. Every slide carries the logo, the slide count and the website address (`handle` in the post file, `endure-cycling.com`; not the Instagram handle). A headline grows until its longest line fills the column; the render fails when a slide runs past its frame, and then the copy is too long.
+
+**Order.** Cover (the question, six words or fewer, on a ride photo), the reason it matters, one idea per slide with a drawing that shows it, one slide with a slice of the app, a recap that works as a screenshot, and a last slide with one request.
+
+| Slide type | Shows |
+|---|---|
+| `cover` | Photo, headline, one line. `cover` in the post file names the photo, the `layout` (`bottom` puts the text under a subject that sits in the upper two thirds, without it the text stands above the photo) and the `focus` |
+| `ceiling`, `intervals`, `formats`, `check`, `erg`, `ladder` | A drawing built from the numbers in the post file |
+| `study` | Two results of one study as numbers with bars (`rows` with `value`, `n` for the bar, `win` for the yellow one), the measure in `metric`, one sentence in `note` |
+| `app` | A slice of an app screenshot; `crop` is in pixels of the 720 px wide original |
+| `recap` | Numbered lines |
+| `cta` | Yellow surface, one request, logo and claim |
+
+A new article usually needs one or two new drawings: add a function to `visuals` in `carousel.html` and use its name as the slide `type`.
+
+**Facts and sources.** The article is the starting point, not the proof. Before a carousel is written, check every claim against the study itself (the PubMed abstract at least; `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=<PMID>&rettype=abstract&retmode=text` returns it as text) and sort the claims into three kinds: measured in a study, a value of the app, or coaching practice. A carousel shows at least one study result with its numbers, and that slide carries the source in `cite` (first author, year, journal). The caption lists all sources. Say who was studied and what was compared, and keep the result that speaks against us (a study that found no difference, a meta-analysis that points the other way). Never write "studies show" or "the most effective" without the study next to it. A value of the app is named as one ("ENDURE: 125 % of FTP"). Coaching practice stays without a source and without the tone of a finding. The post file keeps what was checked under `sources`. When the check turns up something the article has wrong or unclear, tell the team so the article gets fixed too.
+
+**Copy.** Take numbers from the checked sources and the article, never from memory. A headline has at most six words, the text under it about 25. The skills `ig-carousel`, `ig-caption` and `ig-repurpose` (from `jakeschincariol/instagram-agent-skill`, installed for the user) give the structure; `python ~/.claude/skills/ig-caption/caption.py out/<slug>/<lang>/caption.txt --keywords "…"` checks a caption. Its "one ask" check only knows English. The caption has no link, one request and at most five hashtags.
+
+**Photos.** The team keeps a shared album with ride and sport photos and adds to it over time. Its link is not public: it lies in `photos/album-url.txt`, and `photos/` is ignored by git, because the photos show people and some come from race photographers. Run `node album.mjs`, look at every sheet and pick the photo that fits the topic (a hard effort for intervals, an easy ride for endurance). Do not use the same photo twice in a row, and use the drone shot from the website sparingly: it is already on the homepage and in the ad. Entries with a play button in the album are clips. Before a race photo goes out, the team confirms that we may use it.
+
+**Publishing.** Both languages are posted, each as its own carousel. Instagram fetches the images from public URLs, so they go through the website:
+
+```bash
+node publish.mjs vo2max-intervals --lang=de --stage     # copies the slides to public/social/
+# commit, push, wait for the deploy
+node publish.mjs vo2max-intervals --lang=de             # dry run: token, account, image URLs
+node publish.mjs vo2max-intervals --lang=de --publish
+```
+
+The token and the account id are read from `~/.config/endure/instagram.env` (`IG_USER_ID`, `IG_ACCESS_TOKEN`; a system-user token of the Meta app with `instagram_basic` and `instagram_content_publish`). Nothing is posted without `--publish`, and `--publish` needs the team's approval of exactly these slides. `public/social/<slug>/` can be removed again once the post is live.
+
 ## Before publishing
 
 - [ ] Stills checked in every language and format: nothing cut off, no text over the helmet, safe areas free
@@ -141,3 +192,4 @@ It needs Chrome, ffmpeg and Python with numpy and scipy. Fonts and store badges 
 | 2026-12-24 | Coach short v1, German, 15 s | Direction liked, too much text for the time |
 | 2026-12-28 | Coach short v2, German, 18.5 s: one thought per scene, workout moves instead of a calendar card | Approved |
 | 2026-12-28 | Coach short v2, English | Delivered |
+| 2026-12-30 | First carousel from a blog article (VO2max intervals), German and English, 11 slides, two study slides with sources | Posted |

@@ -4,7 +4,7 @@ import { localeHref, type Lang } from '../../utils/paths';
 // Formats, % FTP targets and session lengths are those of the workout library
 // (app repo: docs/features/workout-library-vo2max-variant-proposal.md); the
 // training advice follows docs/coach-philosophy/philosophy.md there. The
-// studies were checked against their PubMed abstracts on 2026-12-15.
+// studies were checked against their PubMed abstracts on 2026-12-15 and again on 2026-12-30.
 
 const link = (lang: Lang, path: string, text: string) =>
   `<a href="${localeHref(lang, path)}" class="font-semibold text-accent underline underline-offset-4 hover:no-underline">${text}</a>`;
@@ -39,7 +39,7 @@ export const vo2maxIntervals: BlogEntry = {
   en: {
     category: 'training',
     datePublished: '2026-12-15',
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-30',
     seoTitle: 'VO2max Intervals for Cyclists: 30/30, 40/20 and 30/15',
     seoDescription:
       'How to ride VO2max intervals on the bike: 30/30, 40/20 and 30/15 compared, how many sets to do, how hard to go and why short intervals belong in SIM mode.',
@@ -107,7 +107,7 @@ export const vo2maxIntervals: BlogEntry = {
       {
         title: 'How many sets, and how do you progress?',
         body: [
-          'A normal session has at least 3 sets of 6, which is 9 minutes of hard work. From there, add repeats to the sets first and a fourth set later. Keep the intensity the same, otherwise you are no longer training your VO2max.',
+          'A normal session has at least 3 sets of 6, which is 9 minutes of hard work. From there, add repeats to the sets first and a fourth set later. Keep the effort the same when you do: every repeat as hard as you can still repeat at the end of the set. The watts depend on the format. With the longer effort and shorter break of 40/20 you ride a little lower than in 30/30, and the library sets 120 % of FTP for it instead of 125 %.',
         ],
         bullets: [
           '<strong>Getting started:</strong> 3 × 6 × 30/30, 9 minutes of work.',
@@ -173,7 +173,7 @@ export const vo2maxIntervals: BlogEntry = {
   de: {
     category: 'training',
     datePublished: '2026-12-15',
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-30',
     seoTitle: 'VO2max-Intervalle am Rad: 30/30, 40/20 und 30/15',
     seoDescription:
       'So fährst du VO2max-Intervalle am Rad: 30/30, 40/20 und 30/15 im Vergleich, wie viele Serien, wie hart und warum kurze Intervalle in den SIM-Modus gehören.',
@@ -241,7 +241,7 @@ export const vo2maxIntervals: BlogEntry = {
       {
         title: 'Wie viele Serien, und wie steigerst du dich?',
         body: [
-          'Eine normale Einheit hat mindestens 3 Serien zu 6, das sind 9 Minuten harte Arbeit. Von dort aus kommen zuerst Wiederholungen dazu, später eine vierte Serie. Die Intensität bleibt gleich, sonst trainierst du nicht mehr die VO2max.',
+          'Eine normale Einheit hat mindestens 3 Serien zu 6, das sind 9 Minuten harte Arbeit. Von dort aus kommen zuerst Wiederholungen dazu, später eine vierte Serie. Die Anstrengung bleibt dabei gleich: jede Wiederholung so hart, wie du sie am Ende der Serie noch wiederholen kannst. Die Wattzahl hängt vom Format ab. Mit der längeren Belastung und der kürzeren Pause bei 40/20 fährst du etwas niedriger als bei 30/30, die Bibliothek setzt dafür 120 % der FTP statt 125 %.',
         ],
         bullets: [
           '<strong>Zum Einstieg:</strong> 3 × 6 × 30/30, 9 Minuten Belastung.',
