@@ -41,6 +41,7 @@ The blog at `/blog/` is the one place for training knowledge and for what is new
 - Phone screenshots are 720 × 1600 WebP in `public/assets/blog/<slug>/<lang>/<name>.webp`.
 - They come from the app repo: `flutter test test/marketing/blog_screenshots_test.dart --dart-define=SHOT_OUT=<dir>` renders the real screens with sample data. Add the new screen there, then convert the PNG with `sharp` (resize to 720 wide, WebP). Never show a real rider's data.
 - `alt` says what can be seen, in the page's language.
+- An article with an Instagram carousel can show the carousel's drawings: mark the slides with `fig` in `scripts/social/carousel/posts/<slug>.json`, run `node render.mjs <slug> --figures` there (it writes `fig-<name>.webp`, 1080 wide, next to the screenshots) and set them as a section's `image`. A drawing of a study result carries its source; the `alt` text repeats the numbers. They do not replace the app screenshot.
 - `cardFocus` (0 top, 100 bottom) picks the part of the hero the overview card shows. Look at the card and choose a spot where the feature is visible.
 - A video only when it shows a movement or a flow: muted, self-hosted in `public/videos/`, with a poster. No YouTube embed, because it would need cookie consent.
 

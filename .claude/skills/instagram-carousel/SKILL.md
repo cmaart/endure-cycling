@@ -58,3 +58,13 @@ node publish.mjs <slug> --lang=en --publish
 ```
 
 The token lies in `~/.config/endure/instagram.env`. Never print that file or the token. After posting, add a row to the log in `docs/marketing/instagram.md`.
+
+## 7. Put the drawings into the article
+
+Give the slides whose drawing helps the article a `fig` name in the post file, then:
+
+```bash
+node render.mjs <slug> --figures     # public/assets/blog/<slug>/<lang>/fig-<name>.webp
+```
+
+Set each one as `image` on the matching section of the article (`width` 1080, the printed height, an `alt` that repeats the numbers), bump `dateModified`, build, look at the page, and show the user before pushing.

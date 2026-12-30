@@ -28,7 +28,8 @@
         ],
         "body": "It is the most oxygen your body can use per minute. Your FTP sits below it. Once the two get close, FTP only rises when the ceiling does.",
         "top": "VO2max",
-        "bottom": "FTP"
+        "bottom": "FTP",
+        "fig": "ceiling"
       },
       {
         "type": "study",
@@ -52,7 +53,8 @@
           }
         ],
         "note": "VO2max: no difference between the groups.",
-        "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports"
+        "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports",
+        "fig": "short-vs-long"
       },
       {
         "type": "intervals",
@@ -62,7 +64,8 @@
         ],
         "body": "30 seconds hard, 30 seconds easy. 3 sets of 6 to 10 repeats, with 5 minutes of easy riding between the sets.",
         "set": "Set",
-        "rest": "5 min easy"
+        "rest": "5 min easy",
+        "fig": "session"
       },
       {
         "type": "formats",
@@ -110,7 +113,8 @@
             "label": "Too easy",
             "note": "You could add five more repeats."
           }
-        ]
+        ],
+        "fig": "pacing"
       },
       {
         "type": "study",
@@ -134,7 +138,8 @@
           }
         ],
         "note": "ERG mode holds a fixed target. In SIM mode you set the power.",
-        "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform"
+        "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform",
+        "fig": "self-paced"
       },
       {
         "type": "ladder",
@@ -162,7 +167,8 @@
             "unit": "16 min of work"
           }
         ],
-        "note": "ENDURE: 30/30 at 125 % of FTP, 40/20 at 120 %."
+        "note": "ENDURE: 30/30 at 125 % of FTP, 40/20 at 120 %.",
+        "fig": "progression"
       },
       {
         "type": "app",
@@ -228,7 +234,8 @@
         ],
         "body": "So viel Sauerstoff kann dein Körper pro Minute nutzen. Deine FTP liegt darunter. Rückt sie nah heran, steigt sie erst weiter, wenn sich die Grenze bewegt.",
         "top": "VO2max",
-        "bottom": "FTP"
+        "bottom": "FTP",
+        "fig": "ceiling"
       },
       {
         "type": "study",
@@ -252,7 +259,8 @@
           }
         ],
         "note": "VO2max: kein Unterschied zwischen den Gruppen.",
-        "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports"
+        "cite": "Rønnestad et al. 2020, Scand J Med Sci Sports",
+        "fig": "short-vs-long"
       },
       {
         "type": "intervals",
@@ -262,7 +270,8 @@
         ],
         "body": "30 Sekunden hart, 30 Sekunden locker. 3 Serien zu 6 bis 10 Wiederholungen, dazwischen 5 Minuten locker fahren.",
         "set": "Serie",
-        "rest": "5 Min. locker"
+        "rest": "5 Min. locker",
+        "fig": "session"
       },
       {
         "type": "formats",
@@ -310,7 +319,8 @@
             "label": "Zu locker",
             "note": "Fünf Wiederholungen mehr wären noch drin."
           }
-        ]
+        ],
+        "fig": "pacing"
       },
       {
         "type": "study",
@@ -334,7 +344,8 @@
           }
         ],
         "note": "Der ERG-Modus hält eine feste Zielleistung. Im SIM-Modus bestimmst du die Leistung.",
-        "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform"
+        "cite": "Appelhans et al. 2025, Int J Sports Physiol Perform",
+        "fig": "self-paced"
       },
       {
         "type": "ladder",
@@ -362,7 +373,8 @@
             "unit": "16 Min. Belastung"
           }
         ],
-        "note": "ENDURE: 30/30 bei 125 % FTP, 40/20 bei 120 %."
+        "note": "ENDURE: 30/30 bei 125 % FTP, 40/20 bei 120 %.",
+        "fig": "progression"
       },
       {
         "type": "app",

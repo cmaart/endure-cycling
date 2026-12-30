@@ -16,6 +16,15 @@ const shot = (lang: Lang, file: string, alt: string) => ({
   alt,
 });
 
+// Drawings from the Instagram carousel of this article, rendered without the
+// slide frame: `node scripts/social/carousel/render.mjs vo2max-intervals --figures`.
+const fig = (lang: Lang, name: string, height: number, alt: string) => ({
+  src: `/assets/blog/vo2max-intervals/${lang}/fig-${name}.webp`,
+  width: 1080,
+  height,
+  alt,
+});
+
 const sources = [
   {
     label: 'Rønnestad et al. 2020, Superior performance improvements in elite cyclists following short-interval vs effort-matched long-interval training, Scand J Med Sci Sports',
@@ -52,6 +61,7 @@ export const vo2maxIntervals: BlogEntry = {
     sections: [
       {
         title: 'What do VO2max intervals train?',
+        image: fig('en', 'ceiling', 500, 'Drawing: FTP as a block that pushes up against the VO2max line above it'),
         body: [
           'VO2max is the most oxygen your body can take up and use per minute. It sets the ceiling for your endurance. Your threshold sits below it, and the closer the two get, the harder it becomes to raise your FTP until the ceiling moves as well.',
           `VO2max intervals push your breathing and your heart close to that ceiling and keep them there for some minutes in total. Nobody holds that effort for long in one go, which is why it is cut into pieces. If you want to know where you stand, the ${link('en', '/calculators/vo2max', 'VO2max calculator')} estimates your value from a hard 5-minute effort.`,
@@ -59,6 +69,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Why short intervals?',
+        image: fig('en', 'short-vs-long', 712, 'Result of the study by Rønnestad et al. 2020: 20-minute power rose by 4.7 % with 3 × 13 × 30/15 and fell by 1.4 % with 4 × 5 minutes, with no difference in VO2max between the groups'),
         body: [
           'With 30 or 40 seconds of work followed by a short, easy break, your legs recover a little while your oxygen uptake stays high. You collect more time at high power than in one long effort, and most riders find the session easier to get through mentally.',
           'The study most people quote compared 3 sets of 13 × 30/15 with 4 × 5 minutes at matched effort, in 18 elite cyclists over three weeks. The short-interval group gained 4.7 % in a 20-minute test on average, the long-interval group lost 1.4 %. VO2max itself changed about the same in both groups, and these were elite riders doing three hard sessions a week. Whether you would gain as much is an open question.',
@@ -78,6 +89,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'How hard should each repeat be?',
+        image: fig('en', 'pacing', 582, 'Two power patterns over a set: bars that fall away half way through mean too hard, even bars with room for five more repeats mean too easy'),
         body: [
           'As hard as you can repeat until the set is over. The last two or three repeats should cost you real effort, and you should still finish them at about the power of the first ones. If your power collapses half way through the set, you started too hard. If you could add five more repeats, you started too easy.',
           'In the ENDURE library the efforts are set to 125 % of FTP for 30/30 and 30/15 and to 120 % for 40/20, with the recoveries at 50 %. At an FTP of 250 W that is about 313 W and 300 W. Treat these numbers as a rough guide. How far above FTP a rider can go for 30 seconds differs a lot between people, so the same percentage is too easy for one and impossible for another. Riding above the target is fine.',
@@ -85,6 +97,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Why SIM mode instead of ERG mode?',
+        image: fig('en', 'self-paced', 757, 'Result of the study by Appelhans et al. 2025: 7 minutes above 90 % of VO2max at a fixed target, 19 minutes when the intervals were paced by feel'),
         body: [
           'In ERG mode the trainer holds a fixed target power. It needs a few seconds to get there and a few more to let go again. In a 10-minute threshold block you do not notice. In a 30-second effort that is a good part of the interval, and the recovery starts late too.',
           'In SIM mode the effort starts when you push and ends when you stop pushing. You also learn to pace yourself. In a study with twelve well-trained athletes, power, oxygen uptake and time above 90 % of VO2max were all higher when they paced the intervals themselves at maximal effort than when the target was fixed.',
@@ -93,6 +106,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'How do you ride a session?',
+        image: fig('en', 'session', 505, 'A session of three sets of ten 30-second efforts with 5 minutes of easy riding between the sets'),
         body: ['This is how 3 × 10 × 30/30 looks in practice. With warmup and cooldown it takes about 75 minutes.'],
         ordered: true,
         bullets: [
@@ -106,6 +120,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'How many sets, and how do you progress?',
+        image: fig('en', 'progression', 793, 'Progression in three steps: 3 × 6 × 30/30 with 9 minutes of work, 3 × 10 × 30/30 with 15 minutes, 3 × 8 × 40/20 with 16 minutes'),
         body: [
           'A normal session has at least 3 sets of 6, which is 9 minutes of hard work. From there, add repeats to the sets first and a fourth set later. Keep the effort the same when you do: every repeat as hard as you can still repeat at the end of the set. The watts depend on the format. With the longer effort and shorter break of 40/20 you ride a little lower than in 30/30, and the library sets 120 % of FTP for it instead of 125 %.',
         ],
@@ -186,6 +201,7 @@ export const vo2maxIntervals: BlogEntry = {
     sections: [
       {
         title: 'Was trainieren VO2max-Intervalle?',
+        image: fig('de', 'ceiling', 500, 'Zeichnung: die FTP als Block, der von unten gegen die VO2max-Linie drückt'),
         body: [
           'Die VO2max ist die größte Menge Sauerstoff, die dein Körper pro Minute aufnehmen und nutzen kann. Sie ist die Obergrenze deiner Ausdauer. Deine Schwelle liegt darunter, und je näher sie an diese Grenze rückt, desto schwerer steigt deine FTP weiter, bis sich auch die Grenze bewegt.',
           `VO2max-Intervalle bringen Atmung und Herz nah an diese Obergrenze und halten sie dort insgesamt einige Minuten. Am Stück schafft das niemand lange, deshalb teilt man die Belastung auf. Wo du stehst, schätzt der ${link('de', '/calculators/vo2max', 'VO2max-Rechner')} aus einer harten 5-Minuten-Belastung.`,
@@ -193,6 +209,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Warum kurze Intervalle?',
+        image: fig('de', 'short-vs-long', 712, 'Ergebnis der Studie von Rønnestad et al. 2020: Die 20-Minuten-Leistung stieg mit 3 × 13 × 30/15 um 4,7 % und sank mit 4 × 5 Minuten um 1,4 %, bei der VO2max gab es keinen Unterschied zwischen den Gruppen'),
         body: [
           'Bei 30 oder 40 Sekunden Belastung und einer kurzen, lockeren Pause erholen sich die Beine ein wenig, während die Sauerstoffaufnahme hoch bleibt. Du sammelst mehr Zeit mit hoher Leistung als in einem langen Stück, und für die meisten ist die Einheit im Kopf leichter zu schaffen.',
           'Die bekannteste Studie dazu verglich 3 Serien zu 13 × 30/15 mit 4 × 5 Minuten bei gleicher Anstrengung, mit 18 Elite-Radfahrern über drei Wochen. Die Gruppe mit kurzen Intervallen verbesserte sich im 20-Minuten-Test im Schnitt um 4,7 %, die andere verlor 1,4 %. Die VO2max selbst veränderte sich in beiden Gruppen ähnlich, und es waren Elitefahrer mit drei harten Einheiten pro Woche. Ob du genauso viel gewinnen würdest, ist offen.',
@@ -212,6 +229,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Wie hart fährst du jede Wiederholung?',
+        image: fig('de', 'pacing', 582, 'Zwei Leistungsverläufe über eine Serie: Balken, die in der Mitte einbrechen, bedeuten zu hart, gleichmäßige Balken mit Luft für fünf weitere Wiederholungen bedeuten zu locker'),
         body: [
           'So hart, wie du es bis zum Ende der Serie wiederholen kannst. Die letzten zwei, drei Wiederholungen sollen dich richtig fordern, und du fährst sie trotzdem noch ungefähr mit der Leistung der ersten. Bricht deine Leistung schon in der Mitte der Serie ein, bist du zu hart gestartet. Könntest du noch fünf Wiederholungen anhängen, war es zu locker.',
           'In der ENDURE-Bibliothek sind die Belastungen bei 30/30 und 30/15 auf 125 % der FTP eingestellt, bei 40/20 auf 120 %, die Pausen auf 50 %. Bei 250 W FTP sind das rund 313 W und 300 W. Nimm diese Werte als groben Richtwert. Wie weit jemand für 30 Sekunden über die FTP gehen kann, ist sehr verschieden. Derselbe Prozentwert ist für die eine zu leicht und für den anderen nicht fahrbar. Über dem Ziel zu fahren ist in Ordnung.',
@@ -219,6 +237,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Warum SIM-Modus und nicht ERG-Modus?',
+        image: fig('de', 'self-paced', 757, 'Ergebnis der Studie von Appelhans et al. 2025: 7 Minuten über 90 % der VO2max mit fester Zielleistung, 19 Minuten, wenn die Intervalle nach Gefühl gefahren wurden'),
         body: [
           'Im ERG-Modus hält der Trainer eine feste Zielleistung. Er braucht ein paar Sekunden, bis er dort ist, und noch ein paar, bis er wieder loslässt. In einem 10-Minuten-Block an der Schwelle merkst du davon nichts. Bei 30 Sekunden ist das ein guter Teil des Intervalls, und auch die Pause beginnt zu spät.',
           'Im SIM-Modus beginnt die Belastung, wenn du antrittst, und endet, wenn du aufhörst zu drücken. Nebenbei lernst du, dir die Kraft einzuteilen. In einer Studie mit zwölf gut trainierten Athleten waren Leistung, Sauerstoffaufnahme und die Zeit über 90 % der VO2max höher, wenn sie die Intervalle mit maximalem Einsatz selbst einteilten, als mit fester Vorgabe.',
@@ -227,6 +246,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Wie läuft eine Einheit ab?',
+        image: fig('de', 'session', 505, 'Eine Einheit aus drei Serien mit je zehn Belastungen von 30 Sekunden und 5 Minuten lockerem Fahren zwischen den Serien'),
         body: ['So sieht 3 × 10 × 30/30 in der Praxis aus. Mit Warmup und Cooldown dauert die Einheit rund 75 Minuten.'],
         ordered: true,
         bullets: [
@@ -240,6 +260,7 @@ export const vo2maxIntervals: BlogEntry = {
       },
       {
         title: 'Wie viele Serien, und wie steigerst du dich?',
+        image: fig('de', 'progression', 793, 'Steigerung in drei Schritten: 3 × 6 × 30/30 mit 9 Minuten Belastung, 3 × 10 × 30/30 mit 15 Minuten, 3 × 8 × 40/20 mit 16 Minuten'),
         body: [
           'Eine normale Einheit hat mindestens 3 Serien zu 6, das sind 9 Minuten harte Arbeit. Von dort aus kommen zuerst Wiederholungen dazu, später eine vierte Serie. Die Anstrengung bleibt dabei gleich: jede Wiederholung so hart, wie du sie am Ende der Serie noch wiederholen kannst. Die Wattzahl hängt vom Format ab. Mit der längeren Belastung und der kürzeren Pause bei 40/20 fährst du etwas niedriger als bei 30/30, die Bibliothek setzt dafür 120 % der FTP statt 125 %.',
         ],

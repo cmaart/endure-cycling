@@ -11,6 +11,11 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:var(--paper)}
 body{font-family:Plex,monospace;color:var(--ink);-webkit-font-smoothing:antialiased}
 .slide{position:absolute;inset:0;width:1080px;height:1350px;padding:80px;display:none;flex-direction:column;background:var(--paper);overflow:hidden}
 .slide.on{display:flex}
+/* Figure for the blog article: the drawing of a slide without the frame (render.mjs --figures) */
+.fig{position:absolute;left:0;top:0;width:1080px;padding:56px 80px 60px;display:none;background:var(--paper)}
+.fig.on{display:block}
+.fig .visual{margin:0;padding:0}
+.fig .cite{margin-top:26px}
 .dark{background:var(--ink);color:#fff;--rule:rgba(255,255,255,.2);--soft:rgba(255,255,255,.7)}
 .yellow{background:var(--yellow)}
 
@@ -226,6 +231,20 @@ for (const el of document.querySelectorAll('.slide')) {
   while ((h.scrollWidth > 920 || el.scrollHeight > 1350) && size > 90) h.style.fontSize = (size -= 2) + 'px';
   el.classList.remove('on');
 }
+// Slides with `fig` in the post file also give a figure for the article.
+copy.slides.forEach((s) => {
+  if (!s.fig) return;
+  const el = document.createElement('div');
+  el.className = `fig ${s.type} ${s.theme || themes[s.type] || ''}`;
+  el.dataset.name = s.fig;
+  el.innerHTML = `<div class="visual">${visuals[s.type](s)}</div>${cite(s)}`;
+  document.body.append(el);
+});
+window.figs = [...document.querySelectorAll('.fig')].map((el) => el.dataset.name);
+window.showFig = (name) => {
+  window.show(-1);
+  document.querySelectorAll('.fig').forEach((el) => el.classList.toggle('on', el.dataset.name === name));
+};
 window.count = total;
 window.show = (i) => document.querySelectorAll('.slide').forEach((el, n) => el.classList.toggle('on', n === i));
 // A slide whose content runs past its frame is a copy problem, so the render fails on it.
