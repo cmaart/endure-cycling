@@ -1,0 +1,125 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Sora;font-weight:600;src:url(/node_modules/@fontsource/sora/files/sora-latin-600-normal.woff2)}
+@font-face{font-family:Sora;font-weight:700;src:url(/node_modules/@fontsource/sora/files/sora-latin-700-normal.woff2)}
+@font-face{font-family:Sora;font-weight:800;src:url(/node_modules/@fontsource/sora/files/sora-latin-800-normal.woff2)}
+@font-face{font-family:Inter;font-weight:400;src:url(/node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(/node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(/node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2)}
+@font-face{font-family:Plex;font-weight:500;src:url(/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2)}
+@font-face{font-family:Plex;font-weight:600;src:url(/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+:root{--y:#FFE11A;--k:#0E0F12}
+body{width:1080px;height:100vh;overflow:hidden;background:#000;font-family:Sora;position:relative}
+.abs,.sc{position:absolute}.sc{inset:0}
+#bg{position:absolute;inset:0;overflow:hidden}#bg img{position:absolute;transform-origin:50% 60%}
+#sh{position:absolute;inset:0}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.h{position:absolute;left:70px;right:70px;font-weight:800;letter-spacing:-.045em;line-height:1.04;color:#fff;white-space:nowrap}
+.h .w{display:inline-block}
+.y{color:var(--y)}
+.ln{display:block;overflow:hidden;padding:.02em 0 .2em;margin-bottom:-.2em}
+.card{position:absolute;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 30px 90px #0009}
+.pill{position:absolute;font:600 60px/1 Plex;padding:36px 52px;background:#fff;color:#0b7a4b;border-radius:99px;box-shadow:0 20px 60px #0006;white-space:nowrap}
+.bar{position:absolute;bottom:0;border-radius:5px;transform-origin:50% 100%}
+.lb{font:600 44px/1 Plex;color:#16181d}
+.num{font-weight:800;letter-spacing:-.05em;line-height:1;color:#16181d;white-space:nowrap}
+.num small{font:600 .34em/1 Plex;letter-spacing:0;margin-left:.12em;color:#5f646d}
+#fw{position:absolute;left:50px;top:300px;width:840px;height:170px;overflow:hidden}
+#fd{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#16181d;border:6px solid #fff;box-shadow:0 2px 10px #0005}
+#iz{position:absolute;right:50px;top:50px;font:600 40px/1 Plex;padding:22px 32px;border-radius:99px;background:#dff0e6;color:#0b7a4b}
+#tg{position:absolute;right:50px;top:176px;font:600 46px/1 Plex;color:#5f646d;transform-origin:100% 50%}#tg b{color:#16181d;font-weight:600}
+.kp{position:absolute;width:460px;height:262px;border-radius:38px;background:#fff;box-shadow:0 20px 60px #0006;padding:34px 36px;transform-origin:50% 50%}
+.kp .lb{font-size:34px;color:#5f646d;white-space:nowrap}.kp .num{font-size:88px;margin-top:18px}
+.kp .dl{position:absolute;right:36px;top:118px;font:600 36px/1 Plex;color:#0b7a4b;white-space:nowrap}
+.kp .sp{position:absolute;left:36px;bottom:26px;width:388px;height:58px;overflow:hidden}
+#wb{position:absolute;left:50px;right:50px;bottom:50px;height:270px}
+#wf{position:absolute;top:-14px;bottom:0;right:0;background:#ffffffa6}
+#ph{position:absolute;top:-14px;bottom:0;width:7px;margin-left:-3px;border-radius:4px;background:#16181d}
+</style><body>
+<div id=bg><img id=v></div><div id=sh></div>
+<div id=stage>
+<img id=lg src=assets/lockup.png class=abs style="left:70px;top:270px;width:230px">
+<div class=sc id=s1><div class=h style="top:352px;font-size:166px" data-lines=hook data-cls="y y"></div></div>
+<div class=sc id=s2><div class=h style="top:350px;font-size:110px" data-lines=answer data-cls="- y"></div>
+<div class=card id=cd style="left:70px;right:70px;top:660px;height:590px;padding:46px 50px"><div class=lb>FTP</div>
+<div class=num style="margin-top:26px;font-size:176px"><span id=fn>279</span><small>W</small></div>
+<div id=fw><svg width=840 height=170 viewBox="0 0 840 170"><polygon id=fa fill=#16181d14></polygon><polyline id=fl fill=none stroke=#16181d stroke-width=7 stroke-linejoin=round stroke-linecap=round></polyline></svg></div><div id=fd></div>
+<div id=lab class=lb style="position:absolute;left:50px;bottom:44px;font-size:42px" data-t=ftpNote></div></div></div>
+<div id=yel class=abs style="left:0;right:0;height:2200px;background:var(--y)"></div><div class=sc id=s3><div class=h style="top:290px;font-size:106px;color:var(--k)" data-lines=indoor data-cls="- -"></div>
+<div class=card id=rc style="left:70px;right:70px;top:600px;height:620px;box-shadow:0 20px 50px #0003"><div class=num style="position:absolute;left:50px;top:44px;font-size:200px"><span id=pw>153</span><small>W</small></div>
+<div id=iz data-t=inZone></div><div id=tg><span data-t=target></span> <b id=tv>153 W</b></div>
+<div id=wb><div id=bars2 style="position:absolute;inset:0"></div><div id=wf></div><div id=ph></div></div></div></div>
+<div class=sc id=s4><div class=h style="top:350px;font-size:140px" data-lines=review data-cls="y y"></div>
+<div id=kp></div></div>
+<div class=sc id=s5><img src=assets/lockup.png id=l2 class=abs style="left:70px;top:290px;width:560px">
+<div class=h style="top:470px;font-size:124px" data-lines=claim data-cls="- -"></div>
+<div id=cta class=abs style="left:70px;top:800px;background:var(--y);color:var(--k);font-weight:800;font-size:56px;letter-spacing:-.03em;border-radius:99px;padding:36px 54px;white-space:nowrap" data-t=cta></div>
+
+<div id=bd class=abs style="left:70px;top:1010px;display:flex;gap:24px;align-items:center"></div></div>
+</div><script>
+// Copy comes from copy.json, injected by render.mjs as window.COPY. render(t) draws the frame at second t.
+const C=window.COPY,$=i=>document.getElementById(i),H=innerHeight,V=H>1500; // V: 9:16, otherwise 4:5
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=C[e.dataset.t]);
+document.querySelectorAll('[data-lines]').forEach(h=>{const cls=h.dataset.cls.split(' ');h.innerHTML=C[h.dataset.lines].map((l,i)=>`<span class=ln>${(h.dataset.lines=='hook'?l.split(' '):[l]).map(w=>`<span class="w ${cls[i]=='y'?'y':''}">${w}</span>`).join(' ')}</span>`).join('')});
+$('bd').innerHTML=C.badges.map(b=>`<img src=/public/assets/badges/${b} style="height:104px">`).join('');
+$('stage').style.top=(V?0:-190)+'px';
+const cl=x=>Math.min(1,Math.max(0,x)),o=(t,a,d)=>1-Math.pow(1-cl((t-a)/d),4),
+bk=(t,a,d)=>{const x=cl((t-a)/d)-1,c=1.5;return x<=-1?0:1+(c+1)*x*x*x+c*x*x},io=(t,a,d)=>{const x=cl((t-a)/d);return x<.5?8*x**4:1-(-2*x+2)**4/2};
+// fit lines to width
+document.fonts.ready.then(()=>{document.querySelectorAll('.h').forEach(h=>{let m=0;h.querySelectorAll('.ln').forEach(l=>{let w=0;const r=document.createRange();r.selectNodeContents(l);w=r.getBoundingClientRect().width;m=Math.max(m,w)});if(m>940)h.style.fontSize=parseFloat(getComputedStyle(h).fontSize)*940/m+'px'});window.ready=1});
+const show=(i,on)=>$(i).style.display=on?'block':'none';
+function words(s,t,starts){document.querySelectorAll('#'+s+' .w').forEach((w,i)=>{w.style.transform=`translateY(${(1-o(t,starts[i],.38))*125}%)`})}
+const pop=(i,t,a,ex='')=>{const k=bk(t,a,.42);$(i).style.opacity=cl((t-a)/.1);$(i).style.transform=`${ex} scale(${.7+.3*k}) translateY(${(1-k)*60}px)`};
+// The workout in scene 3: warm-up, 4 x 12 min sweet spot with 6 min rest, cool-down. [minutes, height, colour]
+const BR=[[4,.36,'#4CAF50'],[4,.46,'#4CAF50'],[4,.56,'#4CAF50'],...Array(4).fill(0).flatMap(()=>[[12,.82,'#FFC107'],[6,.5,'#2196F3']]),[8,.34,'#2196F3']],MIN=BR.reduce((a,b)=>a+b[0],0);
+{let x=0;for(const[w,h,c]of BR){const e=document.createElement('div');e.className='bar';e.style.cssText=`left:${x/MIN*100}%;width:calc(${w/MIN*100}% - 6px);height:${h*100}%;background:${c}`;$('bars2').append(e);x+=w}}
+// FTP over one year, traced from the app's FTP screen. [share of the year, watts]
+const FT=[[0,244],[.05,236],[.08,234],[.12,240],[.13,248],[.17,247],[.19,228],[.21,228],[.25,243],[.27,250],[.3,256],[.33,263],[.35,258],[.36,266],[.4,266],[.405,250],[.42,248],[.46,264],[.5,270],[.52,268],[.55,272],[.59,285],[.62,280],[.66,282],[.73,281],[.75,273],[.8,277],[.86,278],[.92,276],[.96,271],[1,279]];
+const fy=v=>(290-v)/70*160+5,pts=FT.map(([x,v])=>(x*840).toFixed(1)+','+fy(v).toFixed(1)).join(' ');
+$('fl').setAttribute('points',pts);$('fa').setAttribute('points','0,170 '+pts+' 840,170');
+const ftp=p=>{let i=1;while(i<FT.length-1&&FT[i][0]<p)i++;const[a,va]=FT[i-1],[b,vb]=FT[i];return va+(vb-va)*cl((p-a)/(b-a))};
+// Trend lines of the four tiles, oldest value first: VO2max over six months and FTP over one year follow the app's screens, the other two are drawn.
+const SP=[[58.9,59.1,59.3,59.6,60,60.1,59.9,60.3,60.6,60.8,60.8,60.7,60.4,60.1],FT.filter((_,i)=>i%2==0).map(p=>p[1]),[251,250,252,249,250,248,249,247,247,246,246,245],[2,-1,-4,-4,-2,-6,-5,-3,-6,-4,-2,-5,-1,5,10]];
+$('kp').innerHTML=C.kpis.map(([l,v,u,d],i)=>{const s=SP[i],lo=Math.min(...s),hi=Math.max(...s),up=i==2?-1:1; // a faster pace is a lower number, so that line is flipped
+ const pt=s.map((y,j)=>(j/(s.length-1)*384+2).toFixed(1)+','+(up>0?54-(y-lo)/(hi-lo)*50:4+(y-lo)/(hi-lo)*50).toFixed(1)).join(' ');
+ return `<div class=kp id=k${i} style="left:${70+i%2*480}px;top:${690+(i>>1)*278}px"><div class=lb>${l}</div><div class=dl>${d}</div><div class=num>${v}${u?`<small>${u}</small>`:''}</div><div class=sp><svg width=388 height=58><polyline points="${pt}" fill=none stroke=#16181d stroke-width=5 stroke-linejoin=round stroke-linecap=round /></svg></div></div>`}).join('');
+// Hook words: line one from the first frame, line two half a second later.
+const HOOK=C.hook.flatMap((l,i)=>l.split(' ').map((w,j,a)=>i?.45+j*.1:(j<a.length-1?-.3:.02)));
+// Per scene: source second (st), zoom (z), brightness (br), blur (bl) of the ride footage
+window.render=async t=>{
+ const sc=t<2?1:t<6?2:t<11.5?3:t<14.5?4:5;
+ let st,z,br=1,bl=0;
+ if(sc==1){st=7.6+t;z=1.02+.03*t+.12*(1-o(t,0,.5));br=1}
+ else if(sc==2){st=3.2+(t-2);z=1.25-.03*(t-2)+.25*(1-o(t,2,.45));br=.58;bl=8}
+ else if(sc==3){st=11;z=1;}
+ else if(sc==4){st=(t-11.5)*.65;z=1.03+.02*(t-11.5);const k=io(t,12,.45);br=1.05-.47*k;bl=8*k} // the tiles cover the rider, so the footage steps back
+ else{st=12+(t-14.5);z=1.12+.025*(t-14.5)+.15*(1-o(t,14.5,.45));br=.5;bl=4}
+ const f=Math.max(1,Math.min(483,Math.round(st*30)+1)),v=$('v');
+ const src='.cache/footage/'+String(f).padStart(4,'0')+'.jpg';
+ if(!v.src.endsWith(src)){v.src=src;await v.decode()}
+ const h=V?1920:1500,w=h*3413/1920,cx=(sc==4?.365:.40);
+ v.style.height=h+'px';v.style.width=w+'px';v.style.left=(540-w*cx)+'px';v.style.top=(V?0:sc==4?0:sc==1?-60:H-h)+'px';v.style.transformOrigin=`${cx*100}% ${sc==1?0:sc==4?100:55}%`;
+ v.style.transform=`scale(${z})`;v.style.filter=`brightness(${br}) contrast(1.08) saturate(.95) blur(${bl}px)`;
+ $('sh').style.background=sc==1||sc==4?'linear-gradient(180deg,#05080d99 0%,#05080d73 30%,#05080d00 50%,#05080d00 75%,#05080d88 100%)':'linear-gradient(180deg,#05080d66,#05080d33)';
+ // Yellow panel comes up into scene 3 and leaves upward into scene 4
+ const up=io(t,5.7,.4),out=io(t,11.35,.4);
+ $('yel').style.top=((1-up)*2100-out*2400)+'px';
+ const y3=t>=5.9&&t<11.7;
+ show('s1',t<2);show('s2',t>=2&&t<6.1);show('s3',y3);show('s4',t>=11.5&&t<14.5);show('s5',t>=14.5);show('lg',t<5.8||(t>=11.7&&t<14.5));
+ $('s3').style.transform=`translateY(${-out*H}px)`;$('s2').style.transform=`translateY(${-up*H*.25}px)`;
+ words('s1',t,HOOK);
+ words('s2',t,[2.02,2.25]);words('s3',t,[6,6.45]);words('s4',t,[11.65,11.8]);words('s5',t,[14.65,14.8]);
+ pop('cd',t,3);const fp=io(t,3.45,1.5);$('fw').style.width=Math.max(1,fp*840+4)+'px';$('fn').textContent=Math.round(ftp(fp));
+ $('fd').style.left=(50+fp*840)+'px';$('fd').style.top=(300+fy(ftp(fp)))+'px';$('fd').style.opacity=cl((t-3.4)/.1);$('lab').style.opacity=cl((t-4.6)/.2);
+ // Scene 3: the playhead crosses from the rest into the next interval, the target jumps and the rider's power follows
+ pop('rc',t,7);[...$('bars2').children].forEach((e,i)=>e.style.transform=`scaleY(${o(t,7.15+i*.03,.45)})`);
+ const tOn=8.6,m=27.5+cl((t-7.6)/3.6)*9,on=t>=tOn,tq=Math.floor(t*4)/4,jit=Math.round(1.4*Math.sin(tq*9.1)+.8*Math.sin(tq*23.7));
+ const ramp=o(t,tOn+.1,.9);$('pw').textContent=ramp<.985?Math.round(153+(ramp>0?0:jit)+92*ramp):245+jit;
+ $('tv').textContent=(on?245:153)+' W';$('tg').style.transform=`scale(${1+.14*(1-o(t,tOn,.4))*on})`;
+ $('ph').style.left=$('wf').style.left=m/MIN*100+'%';$('ph').style.opacity=$('wf').style.opacity=cl((t-7.5)/.15);pop('iz',t,tOn+1.05);$('iz').style.transformOrigin='100% 50%';
+ C.kpis.forEach((_,i)=>{const a=12.1+i*.2;pop('k'+i,t,a);const k=$('k'+i);k.querySelector('.sp').style.width=Math.max(1,io(t,a+.25,.7)*388)+'px';k.querySelector('.dl').style.opacity=cl((t-a-.8)/.15)});
+ const l=o(t,14.52,.4);$('l2').style.opacity=l;$('l2').style.transform=`translateY(${(1-l)*30}px)`;
+ pop('cta',t,15.5);$('cta').style.transformOrigin='0 50%';const pu=Math.max(0,Math.sin((t-16.5)*Math.PI*2))*.025*(t>16.5);$('cta').style.scale=1+pu;
+ for(const[i,a]of[['bd',16]]){const q=o(t,a,.4);$(i).style.opacity=q;$(i).style.transform=`translateY(${(1-q)*30}px)`}
+};
+</script>

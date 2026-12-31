@@ -123,6 +123,8 @@ It needs Chrome, ffmpeg and Python with numpy and scipy. Fonts and store badges 
 
 **Make a new ad:** copy the folder, keep the look and the order of the scenes, change the question and the proof. Scene times are set in `render(t)` in `ad.html`, the hits in `music.py` and the length in `DURATION` in `render.mjs`. Change all three together.
 
+**Second ad, "Ride short"** (`scripts/ads/ride-short/`): same length, scene times and look, for riders who are not looking for a coach. Question: another FTP test? Proof: the FTP trend from the rides, the trainer following the workout target, then four values with their trend (VO2max, FTP, run threshold pace, form) under the question "Is your training working?". It reads the ride clip from `coach-short/footage/`, and `--audio=<wav>` takes a finished mix in place of `music.py`.
+
 **Make a post:** render a still in 4:5. Good single frames are 1.5 s (hook), 5.2 s (coach card) and 11 s (moved workout). As a carousel, these frames plus the end card (17.5 s) tell the same story.
 
 ## Carousel from a blog article
@@ -193,3 +195,4 @@ The token and the account id are read from `~/.config/endure/instagram.env` (`IG
 | 2026-12-28 | Coach short v2, German, 18.5 s: one thought per scene, workout moves instead of a calendar card | Approved |
 | 2026-12-28 | Coach short v2, English | Delivered |
 | 2026-12-30 | First carousel from a blog article (VO2max intervals), German and English, 11 slides, two study slides with sources | Posted |
+| 2026-12-31 | Ride short, German and English, 18.5 s: FTP without a test, trainer control, is your training working; built from a copy of Coach short | Delivered |

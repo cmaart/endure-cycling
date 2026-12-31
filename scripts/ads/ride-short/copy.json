@@ -1,0 +1,38 @@
+{
+  "de": {
+    "hook": ["Schon wieder", "FTP-Test?"],
+    "answer": ["Deine FTP kommt", "aus deinen Fahrten."],
+    "ftpNote": "1 Jahr · ohne Test",
+    "indoor": ["Drinnen steuert ENDURE", "deinen Smart Trainer."],
+    "target": "ZIEL",
+    "inZone": "IN ZONE",
+    "review": ["Wirkt dein", "Training?"],
+    "kpis": [
+      ["VO₂max", "60.1", "", "▲ 1.2"],
+      ["FTP", "279", "W", "▲ 35 W"],
+      ["Lauf-Schwellenpace", "4:05", "/km", "▼ 6 s"],
+      ["Form (TSB)", "+10", "", "▲ 5"]
+    ],
+    "claim": ["Indoor-Training", "ohne FTP-Test."],
+    "cta": "14 Tage kostenlos testen",
+    "badges": ["app-store-badge-de.svg", "google-play-badge-de.svg"]
+  },
+  "en": {
+    "hook": ["Another", "FTP test?"],
+    "answer": ["Your FTP comes", "from your rides."],
+    "ftpNote": "1 year · no test",
+    "indoor": ["Indoors, ENDURE", "runs your trainer."],
+    "target": "TARGET",
+    "inZone": "IN ZONE",
+    "review": ["Is your training", "working?"],
+    "kpis": [
+      ["VO₂max", "60.1", "", "▲ 1.2"],
+      ["FTP", "279", "W", "▲ 35 W"],
+      ["Run threshold pace", "4:05", "/km", "▼ 6 s"],
+      ["Form (TSB)", "+10", "", "▲ 5"]
+    ],
+    "claim": ["Indoor training", "without an FTP test."],
+    "cta": "Try it free for 14 days",
+    "badges": ["app-store-badge.svg", "google-play-badge.svg"]
+  }
+}
