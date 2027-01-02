@@ -178,18 +178,6 @@ node publish.mjs vo2max-intervals --lang=de --publish
 
 The token and the account id are read from `~/.config/endure/instagram.env` (`IG_USER_ID`, `IG_ACCESS_TOKEN`; a system-user token of the Meta app with `instagram_basic` and `instagram_content_publish`). Nothing is posted without `--publish`, and `--publish` needs the team's approval of exactly these slides. `public/social/<slug>/` can be removed again once the post is live.
 
-## Paid ads: what the first test showed
-
-From 2026-12-28 to 2027-01-02 we ran "Coach short" and "Ride short" as paid Instagram ads in Austria and Germany, both in German and both linking to the website. **Verdict: not worth the money.** Both ads were stopped early.
-
-- The ads brought visits at a low price, but hardly any of those visitors signed up. Cheap clicks say nothing about whether an ad works. Judge a paid ad by sign-ups and paying riders.
-- "Ride short" did better than "Coach short": cheaper visits, and more people watched it to the end. The numbers are small, so this is a tendency. If we make another ad, start from "Ride short".
-- People who found the site through a Google search came in greater numbers and cost nothing. Articles, calculators and comparison pages come before paid ads.
-- Meta rejects App Store links in campaigns with the traffic goal. They only work with the app install goal.
-- What the test cannot show: it ran for six days, and Apple hides small download numbers, so single iPhone downloads may be missing.
-
-Do not start or propose paid ads again unless the team asks for it or something has changed that makes a different result likely. Posts and carousels without ad spend are not affected.
-
 ## Before publishing
 
 - [ ] Stills checked in every language and format: nothing cut off, no text over the helmet, safe areas free
@@ -208,4 +196,3 @@ Do not start or propose paid ads again unless the team asks for it or something 
 | 2026-12-28 | Coach short v2, English | Delivered |
 | 2026-12-30 | First carousel from a blog article (VO2max intervals), German and English, 11 slides, two study slides with sources | Posted |
 | 2026-12-31 | Ride short, German and English, 18.5 s: FTP without a test, trainer control, is your training working; built from a copy of Coach short | Delivered |
-| 2027-01-02 | Coach short and Ride short as paid ads, German | Stopped early, not worth the money (see "Paid ads: what the first test showed") |
